@@ -8,7 +8,7 @@
 ## 📌 Bài 1 (Đề Tham Khảo Hà Nội 2025 – Đề 4 – Khuyến Mãi Khung Giờ Vàng)
 > 📌 **Nguồn**: Trích từ [`math-question-registry.json`](../../../exams/math-question-registry.json) – Câu 3.1 (Đề số 4).
 
-Trong một đợt khuyến mãi, siêu thị giảm giá cho mặt hàng A là $20\%$ và mặt hàng B là $15\%$ so với giá niêm yết. Một khách hàng mua $2$ món hàng A và $1$ món hàng B phải trả số tiền là $362\,000$ đồng. Nhưng nếu mua hàng trong khung giờ vàng thì món A được giảm giá $30\%$ còn món B được giảm giá $25\%$ so với giá niêm yết. Một người mua $3$ món hàng A và $2$ món hàng B trong khung giờ vàng nên chỉ trả số tiền là $552\,000$ đồng. Tính giá niêm yết của mỗi mặt hàng A và B.
+Trong một đợt khuyến mãi, siêu thị giảm giá cho mặt hàng A là 20% và mặt hàng B là 15% so với giá niêm yết. Một khách hàng mua $2$ món hàng A và $1$ món hàng B phải trả số tiền là $362\,000$ đồng. Nhưng nếu mua hàng trong khung giờ vàng thì món A được giảm giá 30% còn món B được giảm giá 25% so với giá niêm yết. Một người mua $3$ món hàng A và $2$ món hàng B trong khung giờ vàng nên chỉ trả số tiền là $552\,000$ đồng. Tính giá niêm yết của mỗi mặt hàng A và B.
 
 ---
 

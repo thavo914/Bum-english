@@ -6,7 +6,7 @@
 ---
 
 ## 📌 Bài 1 (Dạng Phần Trăm – Sản Xuất Vượt Mức)
-Tháng đầu hai tổ sản xuất làm được $720$ dụng cụ. Sang tháng thứ hai, tổ $1$ làm vượt mức $12\%$, tổ $2$ làm vượt mức $15\%$ nên cả hai tổ đã làm được $819$ dụng cụ. Hỏi trong tháng đầu mỗi tổ làm được bao nhiêu dụng cụ?
+Tháng đầu hai tổ sản xuất làm được $720$ dụng cụ. Sang tháng thứ hai, tổ $1$ làm vượt mức 12%, tổ $2$ làm vượt mức 15% nên cả hai tổ đã làm được $819$ dụng cụ. Hỏi trong tháng đầu mỗi tổ làm được bao nhiêu dụng cụ?
 
 ---
 

@@ -9,7 +9,7 @@
 ## 📌 Bài 1 (Đề Tham Khảo Hà Nội 2025 – Đề 11 – Thuế VAT)
 > 📌 **Nguồn**: Trích từ [`math-question-registry.json`](../../../exams/math-question-registry.json) – Câu 3.1 (Đề số 11).
 
-Mai mua hai loại hàng và phải trả tổng cộng $165\,000$ đồng, trong đó đã tính $15\,000$ đồng là thuế giá trị gia tăng (viết tắt là VAT). Biết rằng thuế VAT với loại hàng thứ nhất là $12\%$, thuế VAT với loại hàng thứ hai là $9\%$. Hỏi nếu không kể thuế thì Mai phải trả bao nhiêu tiền cho mỗi loại hàng?
+Mai mua hai loại hàng và phải trả tổng cộng $165\,000$ đồng, trong đó đã tính $15\,000$ đồng là thuế giá trị gia tăng (viết tắt là VAT). Biết rằng thuế VAT với loại hàng thứ nhất là 12%, thuế VAT với loại hàng thứ hai là 9%. Hỏi nếu không kể thuế thì Mai phải trả bao nhiêu tiền cho mỗi loại hàng?
 
 ---
 
