@@ -45,5 +45,6 @@
 
 ## 3. Git & Version Control Rules
 - **Do Not Auto-Commit or Auto-Push**: Keep all files in the local working tree. Never commit or push without explicit instructions from the user.
-- **GitHub first for production**: Run `npm run build:ci` locally and `npm run test:browser` for UI changes. With explicit approval, commit and push to GitHub (`thavo914/Bum-english`, `main`). Every push to `main` triggers Cloudflare Workers Builds for `studyhub`.
-- **Only Workers Builds may deploy production**: Never run a live deploy from a local checkout. If CI fails, fix the cause and retry through Workers Builds or push an approved fix. Verify the build's commit SHA, the active Worker version and the Cloudflare Access login redirect before reporting success.
+- **GitHub first for production**: Run `npm run build:ci` locally and `npm run test:browser` for UI changes. With explicit approval, commit and push to GitHub (`thavo914/Bum-english`, `main`). Cloudflare Workers Builds watches `main` for `studyhub`.
+- **Only Workers Builds may deploy production**: Never run a live deploy from a local checkout. If an approved release does not trigger a build, follow the README to start Workers Builds from the same verified GitHub SHA. If CI fails, fix the cause and retry through Workers Builds or push an approved fix.
+- **Verify the release**: Match GitHub `main` to the successful build and active Worker version. Check the Cloudflare Access login redirect. Report whether the push triggered the build or it was started manually.

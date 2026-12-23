@@ -85,7 +85,7 @@ npm run test:browser
 
 ## Triển khai qua GitHub → Cloudflare Workers Builds
 
-**Mỗi lần đẩy hoặc hợp nhất vào [`main`](https://github.com/thavo914/Bum-english/tree/main) sẽ tự động cập nhật production.** Chạy các kiểm tra trên trước khi đưa mã lên GitHub. Không deploy trực tiếp từ máy cá nhân.
+**Workers Builds theo dõi nhánh [`main`](https://github.com/thavo914/Bum-english/tree/main) trên GitHub.** Chạy các kiểm tra trên trước khi đưa mã lên GitHub. Không deploy trực tiếp từ máy cá nhân.
 
 Trong Cloudflare → `studyhub` → **Settings → Build**, cấu hình cho nhánh `main`:
 
@@ -97,6 +97,22 @@ Trong Cloudflare → `studyhub` → **Settings → Build**, cấu hình cho nhá
 | Preview cho nhánh khác | Tắt |
 
 Workers Builds chỉ triển khai khi các bước kiểm thử và build thành công. Kiểm tra SHA trong **Builds** và thông điệp phiên bản trong **Deployments** trùng với commit trên GitHub. Mở trang bằng cửa sổ ẩn danh để kiểm tra chuyển hướng đăng nhập. Nếu build lỗi, xem log, sửa rồi đưa thay đổi lên GitHub hoặc thử lại chính build đó khi lỗi do hạ tầng.
+
+### Khi đã push nhưng không thấy build
+
+Kiểm tra quyền của [Cloudflare Workers and Pages](https://github.com/settings/installations) với `Bum-english` và nhánh `main` trong **Settings → Build**. Xem commit mới nhất trên GitHub và lịch sử build bằng PowerShell:
+
+```powershell
+$sha = (git ls-remote origin refs/heads/main).Split("`t")[0]
+$tag = (cf workers get studyhub | ConvertFrom-Json).id
+$sha
+(cf builds list --worker $tag | ConvertFrom-Json) |
+  Select-Object status, build_outcome, @{N='SHA'; E={$_.build_trigger_metadata.commit_hash}}
+```
+
+Chỉ khi `$sha` đúng là commit cần phát hành và chưa có build cho SHA đó, dùng `cf builds create $tag --branch main --commit-hash $sha`. Lệnh này yêu cầu Cloudflare tải mã từ GitHub và chạy quy trình trên. Sau đó đối chiếu lại SHA ở **Deployments**.
+
+### Cấu hình Worker và D1
 
 Worker `studyhub` sử dụng D1 `studyhub-progress`, không dùng DB bên ngoài dự án. `cloudflare.config.ts` xác định DB, issuer và audience của Access. Mọi request đi qua Worker trước Static Assets; Worker xác minh JWT, hostname và tài khoản. Preview URL bị tắt. Nếu tạo ứng dụng Access riêng sau này, cập nhật audience và issuer trong cấu hình theo ứng dụng mới trước khi deploy.
 
