@@ -100,14 +100,15 @@ Workers Builds chỉ triển khai khi các bước kiểm thử và build thành
 
 ### Khi đã push nhưng không thấy build
 
-Kiểm tra quyền của [Cloudflare Workers and Pages](https://github.com/settings/installations) với `Bum-english` và nhánh `main` trong **Settings → Build**. Xem commit mới nhất trên GitHub và lịch sử build bằng PowerShell:
+Kiểm tra quyền của [Cloudflare Workers and Pages](https://github.com/settings/installations) với `Bum-english` và nhánh `main` trong **Settings → Build**. Xem commit mới nhất và lịch sử build bằng PowerShell. Cột `Trigger` cho biết nguồn kích hoạt: `manual` là chạy thủ công, kể cả khi SHA trùng với `main`.
 
 ```powershell
 $sha = (git ls-remote origin refs/heads/main).Split("`t")[0]
 $tag = (cf workers get studyhub | ConvertFrom-Json).id
 $sha
 (cf builds list --worker $tag | ConvertFrom-Json) |
-  Select-Object status, build_outcome, @{N='SHA'; E={$_.build_trigger_metadata.commit_hash}}
+  Select-Object status, build_outcome, @{N='Trigger'; E={$_.build_trigger_metadata.build_trigger_source}},
+    @{N='SHA'; E={$_.build_trigger_metadata.commit_hash}}
 ```
 
 Chỉ khi `$sha` đúng là commit cần phát hành và chưa có build cho SHA đó, dùng `cf builds create $tag --branch main --commit-hash $sha`. Lệnh này yêu cầu Cloudflare tải mã từ GitHub và chạy quy trình trên. Sau đó đối chiếu lại SHA ở **Deployments**.
