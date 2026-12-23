@@ -42,7 +42,7 @@ nephew-study/
 
 ## Học trên web
 
-[studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev) dùng chính sách Cloudflare Access **All Workers** hiện có. Chỉ thành viên tài khoản Cloudflare được đăng nhập. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại và máy tính để học tiếp. Bấm biểu tượng đám mây để tải thay đổi từ máy kia.
+Mở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev). Trên màn hình **Log in to Study Hub**, Bum nhập địa chỉ Gmail đã được cấp quyền vào ô **Email**, bấm **Send login code**, mở Gmail lấy mã rồi nhập mã và bấm **Sign in**. Thành viên tài khoản Cloudflare chọn **Cloudflare**. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại và máy tính để học tiếp. Bấm biểu tượng đám mây để tải thay đổi từ máy kia.
 
 1. Mở **Hôm nay → Chọn tuần** để chọn riêng tuần Anh và Toán. Lần đầu trang đề xuất tuần mới nhất. Ngày học tính theo giờ Việt Nam.
 2. Chọn môn → **Bài học**, **Tài liệu** hoặc **Luyện đề**. Có thể tìm không dấu bằng `Ctrl+K`. Bài tập về nhà nằm dưới phần trên lớp.
@@ -123,7 +123,9 @@ Chỉ khi `$sha` đúng là commit cần phát hành và chưa có build cho SHA
 
 ### Cấu hình Worker và D1
 
-Worker `studyhub` sử dụng D1 `studyhub-progress`, không dùng DB bên ngoài dự án. `cloudflare.config.ts` xác định DB, issuer và audience của Access. Mọi request đi qua Worker trước Static Assets; Worker xác minh JWT, hostname và tài khoản. Preview URL bị tắt. Nếu tạo ứng dụng Access riêng sau này, cập nhật audience và issuer trong cấu hình theo ứng dụng mới trước khi deploy.
+Worker `studyhub` sử dụng D1 `studyhub-progress`. Mọi request đi qua Worker trước Static Assets; Worker xác minh JWT, hostname và tài khoản. Preview URL bị tắt. `ACCESS_AUD` trong `cloudflare.config.ts` phải khớp với ứng dụng Cloudflare Access **Study Hub** trên đúng hostname `studyhub.thangvo.workers.dev`. Khi chuyển ứng dụng Access, phối hợp đổi hostname với lần phát hành Worker tương ứng; khác audience sẽ trả về 403.
+
+**Study Hub** dùng hai chính sách Allow: **Cloudflare account members** và **Study Hub - Bum** (đúng địa chỉ email, yêu cầu One-time PIN). Chỉ gắn chính sách của Bum vào **Study Hub**. Quản lý địa chỉ trong Access, không lưu email trong mã nguồn. Để thu hồi quyền, gỡ chính sách của Bum khỏi ứng dụng và thu hồi phiên đăng nhập của người học.
 
 Sau khi `npm ci`, dùng CLI `cf` (có thể thay `cf` bằng `npx cf`). Khi có migration mới, thử `cf d1 migrations apply <id-D1-trong-cloudflare.config.ts> --local` trước, rồi mới áp dụng cùng lệnh bỏ `--local` cho D1 thật. Không cần migration khi chỉ thêm bài.
 

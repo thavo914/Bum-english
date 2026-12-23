@@ -6,7 +6,8 @@ import { generateKeyPair, exportJWK, SignJWT } from 'jose';
 
 const root = '.cloudflare/output/v1/workers/default';
 const config = JSON.parse(fs.readFileSync(`${root}/worker.config.json`));
-const issuer = 'https://test.invalid', audience = 'study-test';
+const issuer = 'https://test.invalid', audience = config.env.ACCESS_AUD.value;
+assert.match(audience, /^[0-9a-f]{64}$/);
 const { privateKey, publicKey } = await generateKeyPair('RS256');
 const keys = [{ ...await exportJWK(publicKey), kid: 'test', alg: 'RS256' }];
 const token = (user, aud = audience) => new SignJWT({ email: `${user}@test.invalid`, type: 'app' })
