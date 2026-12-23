@@ -1,4 +1,6 @@
 import { plain, vocabulary } from './markdown.js';
+import { quizSection } from './quiz.js';
+import { isWordType } from '../../public/js/word-types.js';
 
 const tidy = text => text.trim().replace(/\n---\s*$/, '');
 const answers = (title, content) => `<details>\n<summary>Đối chiếu đáp án · ${title}</summary>\n\n${content}\n\n</details>`;
@@ -37,6 +39,14 @@ function englishSections(body) {
 export function sections(doc, source, options, render, report) {
   let body = source;
   const extra = {};
+  if (options.quiz && ['assessment', 'exam'].includes(doc.kind)) {
+    const at = body.search(/^## .*ĐÁP ÁN/im);
+    if (at < 0) throw Error(`${doc.path}: thiếu phần đáp án`);
+    const paper = quizSection(doc, 'main', body.slice(0, at), body.slice(at), options.quiz, render);
+    if (Number.isInteger(options.written) && options.written > 0) doc.written = options.written;
+    if (Number.isInteger(options.minutes) && options.minutes > 0 && options.minutes <= 120) paper.minutes = options.minutes;
+    return paper;
+  }
   if (doc.subject === 'english' && doc.kind === 'exercises') {
     // The published speaking task is self-practice; keep the original files in Git.
     body = body.replace(/^Open ChatGPT.*$/gm, 'Practice the mission below with Leo:')
@@ -49,6 +59,24 @@ export function sections(doc, source, options, render, report) {
       if (rubric.length === 3) extra.rubric = rubric;
       body = tidy(body.slice(0, score.index));
     }
+    if (options.quiz) {
+      // New daily lessons give each part its own answers and submission.
+      const [intro, ...parts] = body.split(/(?=^## Part \d+\b)/m);
+      const fragments = {};
+      doc.steps = parts.map(part => {
+        const n = part.match(/^## Part (\d+)/)[1], id = `p${n}`;
+        const at = part.indexOf('<details>');
+        if (fragments[id] || at < 0) throw Error(`${doc.path}: trùng hoặc thiếu đáp án Part ${n}`);
+        const text = part.slice(0, at), answer = part.slice(at);
+        fragments[id] = options.quiz[id] ? quizSection(doc, id, text, answer, options.quiz[id], render)
+          : { html: render(text), answer: render(answer) };
+        return { id, label: `Part ${n}` };
+      });
+      if (!parts.length || Object.keys(options.quiz).some(id => !fragments[id]?.quiz)) throw Error(`${doc.path}: sai mã Part`);
+      const html = render(intro) + Object.entries(fragments).map(([id, part]) =>
+        `<div data-part="${id}">${part.html}${part.answer ?? ''}</div>`).join('');
+      return { html, fragments, ...extra };
+    }
   }
   if (doc.subject === 'english' && doc.kind === 'knowledge') {
     const rows = doc.day ? vocabulary(body, report) : options.words ?? [];
@@ -56,8 +84,9 @@ export function sections(doc, source, options, render, report) {
     const limits = { term: 160, meaningVi: 600, example: 1200, ipa: 1200, wordFamily: 1200 };
     extra.words = rows.filter((word, i) => {
       const valid = typeof word?.term === 'string' && /[\p{L}\p{N}]/u.test(word.term)
-        && Object.entries(word).every(([k, v]) => typeof v === 'string' && v.length <= limits[k]);
+        && Object.entries(word).every(([k, v]) => k === 'pos' || (typeof v === 'string' && v.length <= limits[k]));
       if (!valid) report('', `Bỏ mục luyện nghe ${i + 1}: kiểm tra từ, tên trường và độ dài`);
+      else if (!isWordType(word.pos)) throw Error(`${doc.path}: thiếu hoặc sai từ loại của “${word.term}”`);
       return valid;
     });
   }

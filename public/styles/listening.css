@@ -4,9 +4,37 @@
 }
 .voice:hover, .voice[data-speaking] { color: #fff; background: #2468da; }
 .listen-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); align-items: start; gap: 24px; }
-.listen-layout #book, #studio, #cards { min-width: 0; }
+.listen-layout #book, #studio, #daily-notes { min-width: 0; }
+.listen-sources {
+  display: flex; gap: 5px; padding: 5px; background: #e8eff4; border-radius: 16px;
+}
+.listen-sources a {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1;
+  padding: 11px 4px; border-radius: 12px; font-size: .94rem; font-weight: 750; color: #496078;
+}
+.listen-sources a:hover { background: #ffffffa6; }
+.listen-sources a[aria-current] { color: white; background: var(--teal); box-shadow: 0 2px 4px #07585226; }
+.daily { overflow: hidden; border-color: #cce9e8; }
+.daily-tools { background: linear-gradient(115deg, #e3faf3, #e8f5ff); padding: 9px 18px 16px; }
+.daily-links, .daily-pick { display: flex; align-items: center; gap: 16px; }
+.daily-links { margin-bottom: 6px; color: #365a69; font-size: .9rem; font-weight: 750; }
+.daily-links a { padding-block: 9px; }
+.daily-links a:hover, .daily-links [aria-current] { color: var(--teal); text-decoration: underline; text-underline-offset: 5px; }
+.daily-links .text-link { margin-left: auto; font-size: inherit; gap: 5px; }
+.daily-links .round { width: 36px; height: 36px; background: #ffffffbd; }
+.daily-pick { flex-wrap: wrap; justify-content: space-between; }
+.daily-pick select { font-weight: 700; flex: 1 1 200px; padding: 9px; }
+.daily small { color: #365a69; }
+.daily label { display: flex; align-items: center; gap: 5px; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.daily iframe { display: block; width: 100%; height: clamp(540px, 76dvh, 880px); border: 0; }
+.daily:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.daily:fullscreen iframe { flex: 1; min-height: 0; }
+#daily-notes .compare { padding: 20px; }
+#daily-notes .actions { display: grid; grid-template-columns: 1.45fr 1fr; }
+#daily-notes .primary { grid-column: 1 / -1; }
+.daily-progress, .stage + .text-link { margin-top: 14px; }
 #speech-error { color: #8d4e18; background: #fff5e7; border-radius: 12px; padding: 12px 16px; }
-#speech-error:empty, #cards:empty { display: none; }
+#speech-error:empty { display: none; }
 .trainer, .compare { padding: clamp(22px, 2.3vw, 32px); }
 .deck-picker, .modes, .sound, .play-options, .play-options button, .wave { display: flex; align-items: center; }
 .deck-picker { gap: 12px; }
@@ -15,7 +43,10 @@
 .modes { padding: 5px; border-radius: 14px; margin: 20px 0; background: #f0f5f8; }
 .modes a { padding: 9px; flex: 1; text-align: center; color: var(--muted); font-size: 15px; font-weight: 750; }
 .modes a.current { background: white; color: var(--teal); box-shadow: 0 2px 6px #15385610; border-radius: 10px; }
-.trainer h2, .compare h2 { margin: 18px 0; }
+.trainer h2 { margin: 18px 0; }
+.compare > p { font-size: .94rem; }
+.compare .field { margin-top: 18px; }
+.compare textarea { min-height: 78px; }
 .tally { margin: 0 2px 13px; font-size: 14px; }
 .tally progress { flex: 1; height: 7px; min-width: 0; appearance: none; border: none; border-radius: 6px; overflow: hidden; background: var(--line); }
 .tally progress::-webkit-progress-bar { background: var(--line); }
@@ -63,14 +94,8 @@
 .hearing-log p, .hearing-log details { font-size: .93rem; }
 .attempts { max-height: 410px; overflow: auto; margin: 14px 0; }
 #reviews .attempts { max-height: none; }
-.attempts details, .word-card { margin: 0; padding: 13px 3px; border-top: 1px solid var(--line); }
+.attempts details { margin: 0; padding: 13px 3px; border-top: 1px solid var(--line); }
 .attempts details[open] .heading { margin-top: 8px; }
-.word-card:first-of-type { margin-top: 14px; }
-.word-deck>summary { font-size: 18px; font-weight: 800; }
-.word-deck[open] { max-height: 60vh; overflow: auto; }
-.word-card details { margin: 6px 0 0; }
-.word-card summary { color: var(--teal); font-size: .9rem; }
-.word-card small { margin-left: 5px; }
 @media (max-width: 800px) {
   .listen-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   #exercise, #response { scroll-margin-bottom: calc(86px + env(safe-area-inset-bottom)); }
@@ -78,6 +103,23 @@
   .voice { width: 38px; height: 38px; }
 }
 @media (max-width: 550px) {
+  .listen-layout > .stack { gap: 10px; }
+  .listen-sources { gap: 3px; padding: 4px; }
+  .listen-sources a { font-size: clamp(.77rem, 3.6vw, .9rem); }
+  .listen-sources a:first-child { flex: 1.4; }
+  .listen-sources .icon { display: none; }
+  .daily-tools { padding: 5px 10px 6px; }
+  .daily-links { gap: 10px; font-size: clamp(.72rem, 3.25vw, .84rem); }
+  .daily-links .round { width: 32px; height: 32px; }
+  .daily-pick { gap: 7px; }
+  .daily-pick select { flex-basis: 100%; }
+  .daily iframe { height: clamp(410px, 68dvh, 620px); }
+  .daily label { min-height: 24px; font-size: .8rem; }
+  .compare > p { font-size: .88rem; }
+  .compare .actions { display: grid; grid-template-columns: 1.5fr 1fr; }
+  .compare .primary { grid-column: 1 / -1; }
+  .quick a:first-of-type { gap: 8px; }
+  .quick a:first-of-type small { white-space: nowrap; }
   .deck-picker { gap: 8px; flex-wrap: wrap; }
   .deck-picker select, .deck-picker select:first-child { max-width: none; flex-basis: 100%; padding: 10px; font-size: 16px; }
   .modes { margin: 13px 0; padding: 4px; }

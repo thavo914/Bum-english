@@ -11,7 +11,7 @@ Hôm nay Bum sẽ làm quen với các biến đổi Tính từ sang Trạng t�
 | Base Word | Type | IPA | Vietnamese Meaning | Word Family & Forms | Example Sentence |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **fluent** | *(adj)* | /ˈfluːənt/ | trôi chảy, lưu loát | • **fluently** *(adv)*: một cách trôi chảy<br>• **fluency** *(n)*: sự lưu loát | *Practicing 10 minutes daily with Leo helps Bum speak English **fluently**.* |
-| **present** | *(v/n)* | /prɪˈzent/ | thuyết trình / trình bày | • **presentation** *(n)*: bài thuyết trình<br>• **presenter** *(n)*: người thuyết trình | *Our squad is preparing a slide **presentation** about future AI gadgets.* |
+| **present** | *(v)* | /prɪˈzent/ | thuyết trình / trình bày | • **presentation** *(n)*: bài thuyết trình<br>• **presenter** *(n)*: người thuyết trình | *Our squad is preparing a slide **presentation** about future AI gadgets.* |
 | **collaborate** | *(v)* | /kəˈlæbəreɪt/ | hợp tác, làm việc nhóm | • **collaboration** *(n)*: sự cộng tác<br>• **collaborative** *(adj)*: có tính hợp tác | *Group homework requires good **collaboration** among all teammates.* |
 | **project** | *(n)* | /ˈprɒdʒekt/ | dự án, bài tập lớn | • **class project** *(collocation)*: dự án môn học ở lớp | *I am working on a robotics **project** with Khoa and Duy.* |
 | **effective** | *(adj)* | /ɪˈfektɪv/ | hiệu quả | • **effectively** *(adv)*: một cách hiệu quả<br>• **ineffective** *(adj)*: không hiệu quả | *Making a bulleted study plan is an **effective** way to manage exam revision.* |

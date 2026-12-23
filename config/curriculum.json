@@ -3,25 +3,18 @@
   "overrides": {
     "english/lessons/week-05-linearthinking-exam-reading/01-knowledge.md": {
       "words": [
-        { "term": "fake", "ipa": "/feɪk/", "meaningVi": "giả, không có thật", "example": "That video looks fake." },
-        { "term": "spread", "ipa": "/spred/", "meaningVi": "lan truyền", "example": "News can spread fast online." },
-        { "term": "protect", "ipa": "/prəˈtekt/", "meaningVi": "bảo vệ", "example": "We can protect our local language." },
-        { "term": "in person", "ipa": "/ɪn ˈpɜːsən/", "meaningVi": "trực tiếp, mặt đối mặt", "example": "I prefer talking to my friends in person." },
-        { "term": "delivery", "ipa": "/dɪˈlɪvəri/", "meaningVi": "việc giao hàng", "example": "The shop offers free delivery." }
+        { "term": "fake", "pos": "adj", "ipa": "/feɪk/", "meaningVi": "giả, không có thật", "example": "That video looks fake." },
+        { "term": "spread", "pos": "v", "ipa": "/spred/", "meaningVi": "lan truyền", "example": "News can spread fast online." },
+        { "term": "protect", "pos": "v", "ipa": "/prəˈtekt/", "meaningVi": "bảo vệ", "example": "We can protect our local language." },
+        { "term": "in person", "pos": "adv phrase", "ipa": "/ɪn ˈpɜːsən/", "meaningVi": "trực tiếp, mặt đối mặt", "example": "I prefer talking to my friends in person." },
+        { "term": "delivery", "pos": "n", "ipa": "/dɪˈlɪvəri/", "meaningVi": "việc giao hàng", "example": "The shop offers free delivery." }
       ]
     },
-    "english/lessons/week-06-future-tech-linearthinking/01-knowledge.md": {
-      "title": "Future Tech 2045 & Linearthinking",
-      "words": [
-        { "term": "future", "ipa": "/ˈfjuːtʃə(r)/", "meaningVi": "tương lai", "example": "What will cars look like in the future?" },
-        { "term": "mirror", "ipa": "/ˈmɪrə(r)/", "meaningVi": "gương", "example": "I look in the mirror before school." },
-        { "term": "pick up", "ipa": "/pɪk ʌp/", "meaningVi": "cầm lên, nhấc lên", "example": "Can you pick up the phone from the floor?" },
-        { "term": "drone", "ipa": "/drəʊn/", "meaningVi": "máy bay không người lái", "example": "A drone brings the milk to our house." },
-        { "term": "save energy", "ipa": "/seɪv ˈenədʒi/", "meaningVi": "tiết kiệm năng lượng", "example": "Turn off the lights to save energy." }
-      ]
+    "english/lessons/week-06-future-tech-linearthinking/day-04/01-knowledge.md": {
+      "originalPath": "english/lessons/week-06-future-tech-linearthinking/01-knowledge.md"
     },
-    "english/lessons/week-06-future-tech-linearthinking/02-exercises.md": {
-      "title": "Luyện đọc hiểu và sắp xếp hội thoại"
+    "english/lessons/week-06-future-tech-linearthinking/day-04/02-exercises.md": {
+      "originalPath": "english/lessons/week-06-future-tech-linearthinking/02-exercises.md"
     },
     "math/lessons/week-07-tong-on-toan-dien-lap-he-phuong-trinh/01-kien-thuc-va-phuong-phap.md": {
       "title": "Tổng ôn lập hệ phương trình",

@@ -1,3 +1,11 @@
+---
+quiz: 28
+written: 12
+minutes: 90
+---
+<details>
+<summary>Thông tin đề thi · TP.HCM 2025</summary>
+
 **SỞ GIÁO DỤC VÀ ĐÀO TẠO**
 
 **KỲ THI TUYỂN SINH LỚP 10 THPT NĂM HỌC 2025 – 2026**
@@ -16,6 +24,8 @@ Ngày thi: 06 tháng 6 năm 2025
 
 Thời gian làm bài: 90 phút (Không tính thời gian phát đề)
 
+</details>
+
 I. Choose the word / phrase / sentence (A, B, C or D) that best fits the space or best answers the question
 
 given in each sentence. (3.5 pts) (Từ câu 1 đến câu 14, thí sinh chỉ viết mẫu tự A, B, C hoặc D đại diện cho
@@ -24,17 +34,17 @@ câu trả lời đúng vào Phần ANSWERS.)
 
 **1.** Which word has the underlined part pronounced differently from that of the others?
 
-A. delayed
-B. frightened
-C. remembered
-D. attacked
+A. delay<u>ed</u>
+B. frighten<u>ed</u>
+C. remember<u>ed</u>
+D. attack<u>ed</u>
 
 **2.** Which word has the underlined part pronounced differently from that of the others?
 
-A. plane
-B. training
-C. lack
-D. table
+A. pl<u>a</u>ne
+B. tr<u>a</u>ining
+C. l<u>a</u>ck
+D. t<u>a</u>ble
 
 **3.** Which word has a different stress pattern from that of the others?
 
@@ -55,7 +65,9 @@ D. serious
 Sophie: You should ______ in the dictionary for their meanings.
 
 A. look them for
-B. look them up   C. look them at   D. look them on
+B. look them up
+C. look them at
+D. look them on
 
 **6.** Taylor: When do people celebrate Father’s Day in America?
 
@@ -98,7 +110,7 @@ D. although
 Ms Mai: I love a town or city _____ has quiet streets and a lot of museums.
 
 A. who
-B. who m
+B. whom
 C. that
 D. whose
 
@@ -209,26 +221,44 @@ Lan
 **17.**
 
 A. on
+B. as
+C. with
+D. like
 
 **18.**
 
 A. got
+B. listed
+C. joined
+D. taken
 
 **19.**
 
 A. Some of
+B. Some
+C. A lot
+D. Few
 
 **20.**
 
 A. cookers
+B. travels
+C. pastimes
+D. recipes
 
 **21.**
 
 A. learning
+B. hearing
+C. listening
+D. finding
 
 **22.**
 
 A. harder
+B. better
+C. worse
+D. weaker
 
 IV. Read the following passage. Decide whether the statements from 23 to 26 are True or False and choose
 
@@ -268,7 +298,7 @@ relationships. Therefore, teenagers should take up a sport they enjoy!
 
 **24.** Sports have some bad effects on teens’ concentration in class.
 
-**25.** Palying sports is stressful because of its competition.
+**25.** Playing sports is stressful because of its competition.
 
 **26.** Building relationships is one of the benefits of playing sports.
 
@@ -386,5 +416,36 @@ Thực hiện: Ban chuyên môn Loigiaihay.com
 **39.** written to her grandparents since last April
 
 **40.** awful weather that we couldn’t go picnicking as planned
+
+### Giải thích trắc nghiệm
+
+- **Câu 1: D** *Attacked* kết thúc bằng /kt/: sau /k/ vô thanh, -ed đọc /t/. Ba từ còn lại có đuôi /d/.
+- **Câu 2: C** *Lack* có nguyên âm /æ/. Trong *plane, training, table* âm cần so là /eɪ/.
+- **Câu 3: A** *Answer* nhấn âm đầu, còn *repeat, surprise, decide* nhấn âm sau.
+- **Câu 4: B** *Tradition* nhấn âm hai; *brilliant, dangerous, serious* nhấn âm đầu.
+- **Câu 5: B** Tra từ là *look up*. Khi tân ngữ là đại từ, đặt giữa hai phần: *look them up*.
+- **Câu 6: A** Một Chủ nhật cụ thể dùng *on the third Sunday*. *In* chỉ riêng tháng, chẳng hạn *in June*.
+- **Câu 7: C** Câu hỏi hỏi trải nghiệm, nhưng câu trả lời nói về một chuyến đi đã kết thúc. Dùng quá khứ đơn của *go*: *went*.
+- **Câu 8: B** Khi chọn giữa núi và biển, *I prefer the mountain* có nghĩa “Mình thích núi hơn”.
+- **Câu 9: C** Đã chuẩn bị kỹ nhưng máy chiếu lại hỏng. *But* nối hai ý tương phản này.
+- **Câu 10: C** *A town or city* chỉ nơi chốn nhưng chỗ trống là chủ ngữ của *has*. Dùng *that*, không dùng *who* chỉ người.
+- **Câu 11: D** Vẻ vui mừng và chuyến đi sắp tới khớp với *excited about* (háo hức về).
+- **Câu 12: A** *A perfect day for a walk* = một ngày lý tưởng để đi bộ. Dùng *for* trước cụm danh từ nói về hoạt động.
+- **Câu 13: A** Danny rủ đi mua sắm. *Let’s do it!* nhận lời và câu trước giải thích Emma cũng cần mua đồ.
+- **Câu 14: C** Ben nói phim bắt đầu lúc 7:15. Đó là câu trả lời cho *What time ... start?*, không phải *How long* hỏi thời lượng.
+- **Câu 15: A** Dấu cấm trên hình người nhảy xuống nước nghĩa là không được nhảy, không phải chỉ cần cẩn thận.
+- **Câu 16: C** Ưu đãi cần cả hai điều kiện: mua trà sữa và đúng thứ Ba. Món tặng là bánh quy.
+- **Câu 17: B** *As a hobby* = với vai trò một sở thích. *Like* chỉ sự giống nhau.
+- **Câu 18: C** *Join a club* là gia nhập câu lạc bộ. Sau *have* dùng phân từ *joined*.
+- **Câu 19: A** Trước nhóm đã xác định *the elderly* dùng *some of* để chỉ một số người trong nhóm ấy.
+- **Câu 20: D** Những thứ giúp làm phong phú thực đơn là *recipes* (công thức món ăn), không phải *cookers* (bếp nấu).
+- **Câu 21: C** *Enjoy talking ... and listening to ...*: hai động từ cùng dạng -ing, và *listen* đi với *to*.
+- **Câu 22: B** Hoạt động tình nguyện giúp cộng đồng tốt hơn: *make ... better*. *Worse* nghĩa là tệ hơn.
+- **Câu 23: T** Ngay câu đầu có *attracted to screen-based activities* như game và mạng xã hội. *Fond of* cũng diễn tả yêu thích.
+- **Câu 24: F** *Focus more easily in class* là tập trung dễ hơn. Câu hỏi nói tác động xấu, ngược với bài.
+- **Câu 25: F** Bài viết nói thể thao *reduce stress* (giảm căng thẳng), không nói tính cạnh tranh gây căng thẳng.
+- **Câu 26: T** Kết bài có *build better relationships*, đúng với ý xây dựng quan hệ qua thể thao.
+- **Câu 27: B** Đoạn giữa và kết bài cùng nêu lợi ích về sức khỏe, tinh thần và quan hệ mà thể thao đem lại cho thiếu niên.
+- **Câu 28: A** Tìm ý **không được nhắc**. Tập trung, thư giãn và phát triển thể chất đều có trong bài; chế độ ăn cân bằng thì không.
 
 </details>

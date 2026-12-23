@@ -35,12 +35,18 @@ try {
   const db = await mf.getD1Database('DB');
   await db.prepare(fs.readFileSync('migrations/0001_progress.sql', 'utf8')).run();
   const a = await token('a'), b = await token('b');
-  for (const path of ['/', '/index.html', '/js/app.js', '/api/catalog', '/api/media?id=x', '/_library/docs/x.json']) {
+  for (const path of ['/', '/index.html', '/js/app.js', '/api/catalog', '/api/vocabulary', '/api/media?id=x', '/_library/docs/x.json']) {
     assert.equal((await call(path)).status, 403, path);
   }
   assert.equal((await call('/', await token('a', 'different-app'))).status, 403);
-  assert.equal((await call('/', a)).status, 200);
-  const { docs } = await (await call('/api/catalog', a)).json();
+  const index = await call('/', a);
+  assert.equal(index.status, 200);
+  assert.match(index.headers.get('content-security-policy'), /frame-src https:\/\/dailydictation\.com;/);
+  const bank = await (await call('/api/vocabulary', a)).json();
+  const [card] = bank;
+  assert.ok(card.word.meaningVi && card.word.pos && card.practice.exampleVi);
+  const { docs, newCardLimit } = await (await call('/api/catalog', a)).json();
+  assert.equal(newCardLimit, 10);
   const doc = docs.find(d => d.pdf);
   assert.ok((await (await call(`/api/document?id=${doc.id}`, a)).json()).html);
   assert.equal((await call(`/_library/docs/${doc.id}.json`, a)).status, 404);
@@ -52,8 +58,40 @@ try {
   const change = { key: 'week:math', value: 7, baseRevision: 0, scope, mutationId: crypto.randomUUID() };
   assert.equal((await call('/api/study/sync', a, change)).status, 200);
   assert.equal((await call('/api/study/sync', b, change)).status, 403);
+  const time = { key: `active:2026-12-23:${crypto.randomUUID()}`, value: [[3600, 3620, 'math']],
+    baseRevision: 0, scope, mutationId: crypto.randomUUID() };
+  assert.equal((await call('/api/study/sync', a, time)).status, 200);
+  assert.equal((await call('/api/study/sync', a, time)).status, 200);
+  const paper = docs.find(d => d.path.endsWith('/test-week-06.md'));
+  const quiz = { key: `quiz:${paper.id}:main`, value: { choices: 'BD' + '-'.repeat(18), submitted: true },
+    baseRevision: 0, scope, mutationId: crypto.randomUUID() };
+  assert.equal((await call('/api/study/sync', a, quiz)).status, 200);
+  const transcript = { key: `transcript:${crypto.randomUUID()}`, value: { text: 'I am going to play soccer.', source: 'dd-451', part: 0 },
+    baseRevision: 0, scope, mutationId: crypto.randomUUID() };
+  const at = Date.parse('2026-12-23T16:57:00Z');
+  const review = { key: `review:${card.id}`, value: [[at, 3]], baseRevision: 0, scope, mutationId: crypto.randomUUID() };
+  assert.equal((await call('/api/study/sync', a, transcript)).status, 200);
+  assert.equal((await call('/api/study/sync', a, review)).status, 200);
   assert.equal((await read(b)).rows.length, 0);
-  assert.equal((await read(a)).rows[0].value, 7);
+  const { rows } = await read(a);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(rows.find(r => r.key === transcript.key).value, transcript.value);
+  assert.deepEqual(rows.find(r => r.key === review.key).value, review.value);
+  assert.deepEqual(rows.find(r => r.key === quiz.key).value, quiz.value);
+  assert.deepEqual(rows.find(r => r.key === time.key).value, time.value);
+  assert.equal(rows.find(r => r.key === change.key).value, 7);
+  // Two devices compete for the last slot. Repeating an existing card is still allowed.
+  const rate = (index, time = at) => ({ ...review, key: `review:${bank[index].id}`, value: [[time, 2]], mutationId: crypto.randomUUID() });
+  for (let i = 1; i < 9; i++) assert.equal((await call('/api/study/sync', a, rate(i))).status, 200);
+  const concurrent = await Promise.all([9, 10].map(i => call('/api/study/sync', a, rate(i))));
+  assert.deepEqual(concurrent.map(r => r.status).sort(), [200, 409]);
+  assert.equal((await concurrent.find(r => r.status === 409).json()).error, 'daily-limit');
+  assert.equal((await call('/api/study/sync', a, review)).status, 200);
+  const repeat = { ...review, baseRevision: 1, mutationId: crypto.randomUUID(), value: [...review.value, [at + 60000, 2]] };
+  assert.equal((await call('/api/study/sync', a, repeat)).status, 200);
+  assert.equal((await call('/api/study/sync', a, { ...rate(0), baseRevision: 2 })).status, 409);
+  assert.equal((await call('/api/study/sync', a, rate(11, at + 180000))).status, 200);
+  assert.equal((await call('/api/study/sync', b, { ...rate(11), scope: (await read(b)).scope })).status, 200);
   console.log('Worker: Access, assets, D1 and two isolated profiles OK.');
 } finally {
   await mf.dispose();

@@ -3,6 +3,7 @@ import { openStore } from './store.js';
 import { home, library, progress, review, searchBox, chooseWeeks } from './pages.js';
 import { reader } from './reader.js';
 import { speaker } from './words.js';
+import { trackStudy } from './study-time.js';
 
 const main = $('#main');
 const routes = [
@@ -21,19 +22,23 @@ function failure(message) {
 }
 
 async function start() {
-  const { docs, version } = await (await fetch('/api/catalog')).json();
+  const { docs, version, daily, newCardLimit } = await (await fetch('/api/catalog')).json();
   const store = await openStore(version, () => show(window.scrollY));
+  const study = trackStudy(store);
   let controller, today, speech, firstLoad = true;
-  const context = () => ({ docs, store, main, today, speech, refresh: () => show(window.scrollY), signal: controller.signal });
+  const context = () => ({ docs, daily, newCardLimit, store, main, today, speech,
+    studyShortcut: study.shortcut, refresh: () => show(window.scrollY), signal: controller.signal });
   async function show(position = 0) {
+    study.pause();
     controller?.abort();
     controller = new AbortController();
     const { signal } = controller;
-    speech = speaker(main, signal);
+    speech = speaker(main, signal, study.audioStarted);
     today = dayKey();
     const [path, query] = location.hash.slice(1).split('?');
     const params = new URLSearchParams(query);
-    const [page = 'today', id] = path === 'dictation' ? ['english', 'listening'] : path.split('/');
+    const shortcut = { dictation: 'listening', vocab: 'vocabulary', transcript: 'transcript' };
+    const [page = 'today', id] = Object.hasOwn(shortcut, path) ? ['english', shortcut[path]] : path.split('/');
     const section = page === 'read' ? docs.find(d => d.id === id)?.subject : page || 'today';
     const title = routes.find(r => r[0] === section)?.[2] ?? 'Hôm nay';
     document.title = `${title} · Bum Study Hub`;

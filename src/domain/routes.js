@@ -1,10 +1,10 @@
-import { progress } from './progress.js';
+import { newCardLimit, progress } from './progress.js';
 
 export const security = {
   'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://dailydictation.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 };
 
 function legacy(pathname) {
@@ -18,14 +18,15 @@ function legacy(pathname) {
 
 // The same path gate is used for the filesystem and the Worker asset binding.
 export async function route({ url, method, json, owner, query, manifest, asset }) {
-  const { docs, version, media, assets, aliases } = manifest;
+  const { docs, version, media, assets, aliases, daily, vocabulary } = manifest;
   const { pathname, searchParams } = url;
   if (method === 'POST' && ['/api/study/progress', '/api/study/sync'].includes(pathname)) {
     const data = await json().catch(() => null);
-    return progress(pathname.split('/').at(-1), data, { owner, query, docs });
+    return progress(pathname.split('/').at(-1), data, { owner, query, docs, daily, vocabulary });
   }
   if (method !== 'GET' && method !== 'HEAD') return new Response(null, { status: 405 });
-  if (pathname === '/api/catalog') return Response.json({ version, docs });
+  if (pathname === '/api/catalog') return Response.json({ version, docs, daily, newCardLimit });
+  if (pathname === '/api/vocabulary') return Response.json(vocabulary);
   const id = searchParams.get('id');
   if (pathname === '/api/document' && docs.some(doc => doc.id === id)) return asset(`/_library/docs/${id}.json`);
   if (pathname === '/api/media') {

@@ -1,3 +1,10 @@
+---
+quiz: 50
+minutes: 60
+---
+<details>
+<summary>Thông tin đề thi · Mã 108</summary>
+
 SỞ GD&ĐT THỪA THIÊN HUẾ
 
 **KỲ THI TUYỂN SINH VÀO 10**
@@ -13,6 +20,8 @@ NĂM HỌC 2023 – 2024
 Thời gian: 60 phút (không kể thời gian phát đề)
 
 Mã đề: 108
+
+</details>
 
 *Mark the letter A, B, C or D on your answer sheet to indicate the sentence that best COMBINES each pair*
 
@@ -32,7 +41,7 @@ D. If his English were good, he couldn't understand the essay.
 
 A. The exercise was so long that I couldn’t do it in thirty minutes.
 
-B. The exercise was long enough for me to do is thiry minnes
+B. The exercise was long enough for me to do it in thirty minutes.
 
 C. The exercise was very long, so I had to do it in thirty minutes.
 
@@ -48,7 +57,7 @@ C. Neither Peter nor Tom likes jazz music.
 
 D. Both Peter and Tom like jazz music.
 
-**Question 4:** Albert decided to buy a motorbike. Hir car was solen last week.
+**Question 4:** Albert decided to buy a motorbike. His car was stolen last week.
 
 A. Albert decided to buy a motorbike instead of a car last week.
 
@@ -56,7 +65,7 @@ B. Albert, whose car was stolen last week, decided to buy a motorbike.
 
 C. Albert decided to buy a motorbike like his stolen car last week.
 
-D. Alben decided to buy a motorbike before his car was stolen last week.
+D. Albert decided to buy a motorbike before his car was stolen last week.
 
 *Mark the letter A, B, C, or D on your answer sheet to indicate the most suitable response to compete each*
 
@@ -95,7 +104,7 @@ B. meteorite
 C. rocket
 D. space craft
 
-**Question 8:** Last winter, my mum ______ a woll sweater for me by using two bamboo needles.
+**Question 8:** Last winter, my mum ______ a wool sweater for me by using two bamboo needles.
 
 A. carved
 B. moulded
@@ -194,11 +203,11 @@ By Mark Rotherm, aged 13
 
 This spring, our teacher suggested we should get involved in a green project and plant some trees
 
-(14)____ the school Everyone thought it was a great idea, but we found that choosing trees was quite
+(14)____ the school. Everyone thought it was a great idea, but we found that choosing trees was quite
 
 (15)_____. If we wanted them to grow properly, they had to be the right type. Our teacher suggested that we
 
-should (16) _____ trees that grew naturally in our part of the word. That way, they would be used to local
+should (16) _____ trees that grew naturally in our part of the world. That way, they would be used to local
 
 conditions.
 
@@ -208,47 +217,71 @@ they have room to grow, with (17)_____  space for their branches. We tried to av
 
 were very active. Finally, we found a quiet corner close to the school garden – perfect!
 
-Once we'd planted the trees, we knew we had to look after them cefully. We all (19)____ to check the
+Once we'd planted the trees, we knew we had to look after them carefully. We all (19)____ turns to check the
 
 leaves regularly. In case they turned yellow too soon, that could mean the tree was (20)____.
 
 We all knew that we wouldn't be at the school any more by the time the trees grew tall, and that was a
 
-bit sad.(21) ____, we'd planted them to benefit not only the environment, but also future students. We knew
+bit sad. (21) ____, we'd planted them to benefit not only the environment, but also future students. We knew
 
-they'd get an each pleasure from them as we had. And that thought sally cheered us up!
+they'd get as much pleasure from them as we had. And that thought really cheered us up!
 
 **Question 14:**
 
 A. on
+B. to
+C. about
+D. around
 
 **Question 15:**
 
-A. complicated B. easy
+A. complicated
+B. easy
+C. lucky
+D. interested
 
 **Question 16:**
 
 A. look for
+B. turn down
+C. apply for
+D. pass down
 
 **Question 17:**
 
 A. few
+B. number of
+C. many
+D. plenty of
 
 **Question 18:**
 
 A. who
+B. whom
+C. where
+D. why
 
 **Question 19:**
 
 A. set
+B. made
+C. took
+D. gave
 
 **Question 20:**
 
 A. healthy
+B. strong
+C. sick
+D. lazy
 
 **Question 21:**
 
 A. Because
+B. Although
+C. However
+D. Therefore
 
 *Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in*
 
@@ -257,10 +290,16 @@ the position of the primary stress in each of the following questions from 22 to
 **Question 22:**
 
 A. tonight
+B. wedding
+C. flower
+D. candle
 
 **Question 23:**
 
-A. important B. popular
+A. important
+B. popular
+C. romantic
+D. attractive
 
 *Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from*
 
@@ -268,25 +307,37 @@ the other three in pronunciation in each of the following questions from 24 to 2
 
 **Question 24:**
 
-A. gift
+A. <u>g</u>ift
+B. <u>g</u>old
+C. <u>g</u>uest
+D. <u>g</u>ym
 
 **Question 25:**
 
-A. display
+A. d<u>i</u>splay
+B. sm<u>i</u>le
+C. l<u>i</u>ghten
+D. dec<u>i</u>de
 
 **Question 26:**
 
-A. widened
+A. widen<u>ed</u>
+B. annoy<u>ed</u>
+C. wound<u>ed</u>
+D. play<u>ed</u>
 
 **Question 27:**
 
-A. misses
+A. miss<u>es</u>
+B. go<u>es</u>
+C. watch<u>es</u>
+D. chang<u>es</u>
 
 Mark the A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each
 
 of the following questions from 28 to 31.
 
-**Question 28:** Like other forms of energy, natural gas may be used to heat homes, cooking food and even run
+**Question 28:** <u>Like</u> other forms of energy, natural gas <u>may be</u> used to <u>heat</u> homes, <u>cooking</u> food and even run
 
 automobiles.
 
@@ -295,21 +346,21 @@ B. may be
 C. cooking
 D. heat
 
-**Question 29:** I can't go out tonight because I have many housework to do.
+**Question 29:** I can't <u>go out</u> tonight <u>because</u> I have <u>many</u> housework <u>to do</u>.
 
 A. to do
 B. many
 C. go out
 D. because
 
-**Question 30:** The well from which the villagers used to get water are now empty.
+**Question 30:** The well <u>from which</u> the villagers <u>used to</u> get water <u>are</u> now <u>empty</u>.
 
 A. from which
 B. are
 C. empty
 D. used to
 
-**Question 31:** He suggested that we must make an important decision of our life at the age of eighteen.
+**Question 31:** He suggested <u>that</u> we <u>must</u> make an important <u>decision</u> of our life <u>at</u> the age of eighteen.
 
 A. that
 B. must
@@ -447,14 +498,14 @@ D. the
 
 meaning to the underlined and bold part in each of the following questions from 47 to 48.
 
-**Question 47:** There are some differences in vocabulary between British English and American English.
+**Question 47:** There are some <u>differences</u> in vocabulary between British English and American English.
 
 A. simplicities
 B. similarities
 C. difficulties
 D. disadvantages
 
-**Question 48:** If you want to pay a more reasonable price, remember to book the tour two weeks in advance.
+**Question 48:** If you want to pay a more reasonable price, remember to book the tour two weeks <u>in advance</u>.
 
 A. formerly
 B. afterwards
@@ -465,14 +516,14 @@ D. forwards
 
 meaning to the underlined and bold part in each of the following questions from 49 to 50.
 
-**Question 49:** Young children do not fully know that many household objects are dangerous.
+**Question 49:** Young children do not fully know that many household objects are <u>dangerous</u>.
 
 A. unsure
 B. impossible
 C. unsafe
 D. inexpensive
 
-**Question 50:** We should join hands to protect our environment.
+**Question 50:** We should <u>join hands</u> to protect our environment.
 
 A. work together
 B. make friends
@@ -889,17 +940,9 @@ gian cho cành cây.
 
 - **Giải thích:**
 
-A. set (v): bố trí, để, đặt lại cho đúng
+*Take turns to do something* = thay phiên nhau làm việc gì. Câu đang kể lại chuyện đã qua nên dùng **took turns to check**. Bản luyện bổ sung *turns* bị thiếu sau ô số 19 trong PDF.
 
-B. made (v): làm
-
-C. took (v): lấy
-
-D. gave (v): cho, đưa
-
-- **Tạm dịch: Tất cả chúng tôi đều đem đi kiểm tra lá thường xuyên. Trong trường hợp chúng chuyển sang**
-
-màu vàng quá sớm,...
+- **Tạm dịch:** Chúng tôi thay phiên nhau kiểm tra lá cây thường xuyên.
 
 - **Choose C.**
 
@@ -917,7 +960,7 @@ C. sick (adj): ốm
 
 D. lazy (adj): lười biếng
 
-- **Tạm dịch: Tất cả chúng tôi đều đem đi kiểm tra lá thường xuyên. Nếu chúng chuyển sang màu vàng quá**
+- **Tạm dịch: Chúng tôi thay phiên nhau kiểm tra lá cây thường xuyên. Nếu chúng chuyển sang màu vàng quá**
 
 sớm thì có thể cây đã bị bệnh.
 
@@ -1057,7 +1100,7 @@ Phương án B phát âm là /z/, các phương án còn lại phát âm là /ɪ
 
 - **Giải thích:**
 
-- used to + V-infinitive: đã từng thường xuyên làm gì...
+- *May be used to heat* = có thể được dùng để sưởi ấm. Ba động từ song song sau *to* phải cùng ở dạng nguyên mẫu: *heat, cook, run*.
 
 Sửa: cooking => cook
 

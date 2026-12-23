@@ -1,3 +1,7 @@
+---
+quiz: 30
+minutes: 45
+---
 # 🎯 CEFR A1–A2 Diagnostic Entrance Test (Bài Test Đầu Vào Tiếng Anh)
 ### Dành riêng cho Bum (14 tuổi – THCS Lớp 8/9)
 

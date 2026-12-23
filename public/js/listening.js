@@ -1,12 +1,22 @@
 import { $, all, esc, icon, notify, docLink, teachingWeek, weekly } from './common.js';
-import { audioButton, saveWord } from './words.js';
+import { audioButton, saveWord, wordInfo } from './words.js';
 import { compareDictation, recordAttempt, tokens } from './dictation.js';
+import { openTranscript } from './transcript.js';
 
 const route = '#english/listening';
+const wordDictation = `${route}?source=words`;
+const custom = `${route}?source=custom`;
 const sourceOf = row => row.key.split(':')[1];
 const newest = (a, b) => b.updated - a.updated;
 const option = (value, label, selected) =>
   `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(label)}</option>`;
+const dailyLink = (lesson, label) =>
+  `<a class="text-link" href="${route}?daily=${lesson.id}">${icon('headphones')}${esc(label)} · ${esc(lesson.title)}</a>`;
+
+export function dailyCount({ daily, store }) {
+  const done = daily.filter(lesson => store.get(`daily:${lesson.id}:done`)).length;
+  return `${done}/${daily.length} bài`;
+}
 
 function feedback({ correct, missing, extra, wrong }) {
   const tags = (label, values, tag) => values.length
@@ -25,17 +35,21 @@ export function notebook(ctx, root) {
     ${rows.length ? `<div class="attempts">${rows.map(({ key, value }, i) => {
       const [, source, id] = key.split(':');
       const doc = docs.find(d => d.id === source);
+      const daily = ctx.daily.find(d => d.id === source);
       return `<details><summary>${esc(value.attempt || 'Đã xem đáp án')} ${value.corrected ? '<small>· Đã sửa</small>' : ''}</summary>
         <p lang="en">${esc(value.answer)}${audioButton(value.answer, 'Nghe đáp án')}</p>
         <div class="diff"></div>
         ${doc ? `<a class="text-link" href="${docLink(doc)}">${icon('book-open')}${esc(doc.title)}</a>` : ''}
+        ${daily ? dailyLink(daily, 'DailyDictation') : ''}
+        <button class="text-link" data-analyze="${i}">${icon('file-text')}Phân tích câu</button>
         <div class="heading"><a class="secondary small" href="${route}?retry=${id}">${icon('refresh-cw')}Làm lại</a>
           <button class="round" data-remove="${i}" aria-label="Xóa câu">${icon('trash-2')}</button></div>
       </details>`;
-    }).join('')}</div>` : '<p>Khi em gõ sai, từ hoặc câu đó sẽ được lưu ở đây để em nghe lại.</p>'}
+    }).join('')}</div>` : '<p>Bấm “Lưu câu” để ôn lại câu khó. Khi luyện từ vựng, các lỗi nghe sẽ tự lưu vào đây.</p>'}
     ${pending ? `<a class="secondary small" href="${route}?source=errors">${icon('headphones')}Luyện lại ${pending} mục</a>` : ''}
-    <a class="text-link" href="${route}?source=custom">${icon('plus')}So câu từ DailyDictation hoặc nguồn khác</a>
-    ${root.id === 'reviews' ? `<a class="text-link" href="${route}">${icon('headphones')}Luyện nghe theo bài</a>` : ''}
+    ${root.id === 'reviews' ? `<a class="text-link" href="${route}">${icon('headphones')}Luyện nghe DailyDictation</a>
+      <a class="text-link" href="${wordDictation}">${icon('book-open')}Luyện nghe từ vựng</a>
+      <a class="text-link" href="${custom}">${icon('plus')}Tự nhập câu nghe</a>` : ''}
   </section>`;
   all('.attempts details', root).forEach((entry, i) => {
     entry.ontoggle = () => {
@@ -45,6 +59,10 @@ export function notebook(ctx, root) {
       entry.ontoggle = null;
     };
   });
+  all('[data-analyze]', root).forEach(button => button.onclick = () => {
+    const row = rows[button.dataset.analyze];
+    openTranscript(ctx, row.value.answer, sourceOf(row));
+  });
   all('[data-remove]', root).forEach(button => button.onclick = () => {
     if (!confirm('Xóa mục này khỏi sổ nghe sai?')) return;
     store.set(rows[button.dataset.remove].key, null);
@@ -52,15 +70,80 @@ export function notebook(ctx, root) {
   });
 }
 
-function manual(ctx, root) {
+function dailyPlayer(ctx, root, selection) {
+  const { store, daily } = ctx;
+  const lesson = daily.find(d => d.id === selection);
+  const library = selection === 'library';
+  const url = lesson?.url ?? (library ? 'https://dailydictation.com/exercises' : 'https://dailydictation.com/');
+  const title = lesson?.title ?? (library ? 'Kho bài nghe' : 'Trang chủ');
+  const done = id => store.get(`daily:${id}:done`);
+  root.innerHTML = `<section class="panel daily" aria-label="DailyDictation">
+    <div class="daily-tools">
+      <div class="daily-links">
+        <a href="${route}?daily=home"${!lesson && !library ? ' aria-current="page"' : ''}>Trang chủ</a>
+        <a href="${route}?daily=library"${library ? ' aria-current="page"' : ''}>Kho bài nghe</a>
+        <a class="text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Mở tab mới${icon('external-link')}</a>
+        ${document.fullscreenEnabled ? '<button class="round" id="daily-expand"></button>' : ''}
+      </div>
+      <div class="daily-pick">
+        <select id="daily-lesson" aria-label="Chọn bài DailyDictation"></select>
+        ${lesson ? `<label><input type="checkbox" id="daily-done">Đã luyện bài này</label>` : ''}
+        <small id="daily-count" aria-live="polite"></small>
+      </div>
+    </div>
+    <iframe title="DailyDictation · ${esc(title)}" src="${esc(url)}${lesson ? '#dictation-layout' : ''}"
+      referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+  </section>`;
+  const picker = $('#daily-lesson', root), check = $('#daily-done', root);
+  function update() {
+    picker.innerHTML = (lesson ? '' : '<option value="" disabled selected>Chọn bài gợi ý A1–A2</option>') +
+      daily.map(d => option(d.id, `${d.level} · ${d.title} · ${d.parts} đoạn${done(d.id) ? ' ✓' : ''}`, d === lesson)).join('');
+    if (check) check.checked = !!done(lesson.id);
+    $('#daily-count', root).textContent = `Đã luyện ${dailyCount(ctx)}`;
+  }
+  picker.onchange = () => { location.hash = `${route}?daily=${picker.value}`; };
+  // The cross-origin player owns its answers. Only the learner marks a lesson done here.
+  if (lesson) {
+    store.set('daily:current', lesson.id);
+    check.onchange = () => {
+      store.set(`daily:${lesson.id}:done`, check.checked);
+      update();
+    };
+  }
+  update();
+  const expand = $('#daily-expand', root);
+  if (expand) {
+    const panel = $('.daily', root);
+    function showSize() {
+      const full = document.fullscreenElement === panel;
+      expand.innerHTML = icon(full ? 'minimize' : 'maximize');
+      expand.title = full ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+      expand.setAttribute('aria-label', expand.title);
+    }
+    panel.onfullscreenchange = showSize;
+    showSize();
+    expand.onclick = async () => {
+      try {
+        if (document.fullscreenElement === panel) await document.exitFullscreen();
+        else await panel.requestFullscreen();
+      } catch { notify('Không mở được toàn màn hình. Em có thể chọn Mở tab mới.'); }
+    };
+  }
+  manual(ctx, $('#daily-notes'), lesson);
+}
+
+function manual(ctx, root, lesson) {
+  const embedded = root.id === 'daily-notes';
+  const draftKey = lesson && `daily:${lesson.id}:draft`;
+  const draft = draftKey && ctx.store.get(draftKey);
   const field = (id, title, placeholder) => `<label class="field">${title}
     <textarea id="${id}" lang="en" spellcheck="false" maxlength="1200" placeholder="${placeholder}"></textarea></label>
     <button class="text-link" data-from="${id}" disabled>${icon('bookmark')}Lưu cụm đã chọn</button>`;
   root.innerHTML = `<section class="panel block compare">
-    <a class="text-link" href="${route}">${icon('arrow-left')}Nghe theo bài học</a>
-    <h2>So câu nghe từ nguồn khác</h2>
-    <p>Nghe một câu, gõ lại rồi dán câu gốc để so từng từ. Bôi đen cụm hay để lưu vào sổ từ.</p>
-    <a class="text-link" href="https://dailydictation.com/exercises/english-conversations" target="_blank" rel="noopener noreferrer">Mở DailyDictation ở tab riêng ${icon('external-link')}</a>
+    <h2>${embedded ? 'Ghi lại câu khó' : 'Tự nhập câu nghe'}</h2>
+    <p>${embedded ? 'Bấm <b lang="en">Check</b> trong DailyDictation. Chép câu em gõ và đáp án vào đây để so từng từ.'
+      : 'Nhập câu gốc để nghe bằng giọng đọc của máy. Gõ câu em nghe được để kiểm tra.'}</p>
+    <button class="text-link" id="analyze-line">${icon('file-text')}Phân tích transcript</button>
     ${field('heard', 'Câu em nghe được', 'Gõ câu tiếng Anh…')}
     ${field('original', 'Đáp án gốc', 'Dán câu gốc…')}
     <div class="diff" aria-live="polite"></div>
@@ -68,6 +151,9 @@ function manual(ctx, root) {
       <button class="secondary small" id="clear">Câu mới</button><button class="primary" id="save-line">Lưu câu</button></div>
     </section>`;
   const attempt = $('#heard'), answer = $('#original');
+  attempt.value = draft?.attempt ?? '';
+  answer.value = draft?.answer ?? '';
+  $('#analyze-line').onclick = () => openTranscript(ctx, answer.value, lesson?.id);
   function compare() {
     const ready = tokens(attempt.value).length && tokens(answer.value).length;
     $('#save-line').disabled = !ready;
@@ -78,10 +164,16 @@ function manual(ctx, root) {
     const input = $(`#${button.dataset.from}`);
     const selected = () => input.value.slice(input.selectionStart, input.selectionEnd).trim();
     const update = () => { button.disabled = !selected() || selected().length > 160; };
-    input.oninput = () => { update(); compare(); };
+    input.oninput = () => {
+      update();
+      compare();
+      if (draftKey) {
+        ctx.store.set(draftKey, attempt.value || answer.value ? { attempt: attempt.value, answer: answer.value } : null);
+      }
+    };
     input.onselect = input.onselectionchange = update;
     button.onmousedown = event => event.preventDefault();
-    button.onclick = () => saveWord(ctx.store, null, { term: selected(), example: answer.value || input.value });
+    button.onclick = () => saveWord(ctx.store, lesson, { term: selected(), example: answer.value || input.value });
   });
   $('#listen-original').onclick = e => ctx.speech.play(answer.value, e.currentTarget);
   $('#clear').onclick = () => {
@@ -93,30 +185,11 @@ function manual(ctx, root) {
   };
   $('#save-line').onclick = () => {
     const { correct } = compareDictation(attempt.value, answer.value);
-    recordAttempt(ctx.store, 'dictation', attempt.value.trim(), answer.value.trim(), correct, true);
+    recordAttempt(ctx.store, lesson?.id ?? 'dictation', attempt.value.trim(), answer.value.trim(), correct, true);
     notebook(ctx, $('#book'));
     notify('Đã lưu câu vào sổ nghe sai.');
   };
   compare();
-}
-
-function cards(ctx, words, saved) {
-  const box = $('#cards');
-  box.innerHTML = `<details class="panel block word-deck">
-    <summary>Thẻ từ vựng · ${words.length}</summary>
-    ${words.map(({ word: w }, i) => `<div class="word-card">
-      <div class="heading"><span><strong lang="en">${esc(w.term)}</strong>${audioButton(w.term, `Nghe từ ${w.term}`)}
-        <small>${esc(w.ipa)}</small></span>
-        ${saved ? '' : `<button class="round" data-keep="${i}" aria-label="Lưu ${esc(w.term)}">${icon('bookmark')}</button>`}</div>
-      <details><summary>Xem nghĩa và ví dụ</summary>
-        <p>${esc(w.meaningVi)}</p>
-        ${w.example ? `<p lang="en">${esc(w.example)}${audioButton(w.example, 'Nghe câu ví dụ')}</p>` : ''}
-        ${w.wordFamily ? `<small>${esc(w.wordFamily)}</small>` : ''}
-      </details></div>`).join('')}</details>`;
-  all('[data-keep]', box).forEach(btn => btn.onclick = () => {
-    const { word, doc } = words[btn.dataset.keep];
-    saveWord(ctx.store, doc, word);
-  });
 }
 
 const bars = `<span class="wave" aria-hidden="true">${[8,16,10,23,36,18,30,48,24,14,32,54,40,20,10]
@@ -127,7 +200,7 @@ function practice(ctx, queue, mode, progressKey) {
   const root = $('#exercise');
   if (!queue.length) {
     root.innerHTML = `<div class="empty"><h2>${mode === 'retry' ? 'Không còn mục cần ôn' : 'Chưa có từ phù hợp'}</h2>
-      <p>Em có thể chọn một tuần hoặc lưu từ và câu ví dụ trong bài học.</p><a class="primary" href="${route}">Nghe theo bài học</a></div>`;
+      <p>Em có thể chọn một tuần hoặc lưu từ và câu ví dụ trong bài học.</p><a class="primary" href="${wordDictation}">Nghe theo bài học</a></div>`;
     return;
   }
   // A saved-word deck can change order between visits. Only resume at the same item.
@@ -157,6 +230,7 @@ function practice(ctx, queue, mode, progressKey) {
   function show() {
     speech.stop();
     const { answer, doc, word, source, key } = queue[index];
+    const daily = mode === 'retry' && ctx.daily.find(d => d.id === source);
     const isWord = mode === 'term';
     root.innerHTML = `<div class="heading tally"><strong>${isWord ? 'Từ' : 'Câu'} ${index+1}/${queue.length}</strong>
       <progress max="${queue.length}" value="${answered}" aria-label="Tiến độ lượt nghe"></progress><small>${score} đúng</small>
@@ -166,6 +240,7 @@ function practice(ctx, queue, mode, progressKey) {
         <div class="play-options"><button id="repeat">${icon('play')}Nghe</button>
           <button id="slow">${icon('turtle')}Nghe chậm</button></div>
       </div>
+      ${daily ? dailyLink(daily, 'Nghe bản gốc') : ''}
       <form id="listen-form">
         <label class="field">Em nghe được gì?
           <${isWord ? 'input' : 'textarea'} id="listen-input" lang="en" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
@@ -207,9 +282,10 @@ function practice(ctx, queue, mode, progressKey) {
         ${attempt ? `<p>Em gõ: <span lang="en">${esc(attempt)}</span></p>` : ''}
         ${reveal && !attempt ? '<strong>Đã xem đáp án</strong>' : feedback(result)}
         <p class="answer" lang="en">${esc(answer)}${audioButton(answer, 'Nghe đáp án')}</p>
-        ${word ? `<p>${isWord ? '' : `<b>${esc(word.term)}</b> `}${esc(word.ipa)} · ${esc(word.meaningVi)}</p>
+        ${word ? `<p>${isWord ? '' : `<b lang="en">${esc(word.term)}</b> · `}${esc(word.meaningVi)}</p>
+          ${wordInfo(word)}
           ${isWord && word.example ? `<p lang="en">${esc(word.example)}${audioButton(word.example, 'Nghe câu ví dụ')}</p>` : ''}
-          ${word.wordFamily ? `<small>${esc(word.wordFamily)}</small>` : ''}` : ''}
+          ${word.wordFamily ? `<small>Họ từ và cụm liên quan: ${esc(word.wordFamily)}</small>` : ''}` : ''}
         ${!correct ? '<small class="logged">Đã ghi vào sổ nghe sai.</small>' : ''}
       </div>
       <div class="actions">
@@ -232,19 +308,32 @@ function practice(ctx, queue, mode, progressKey) {
   show();
 }
 
-export async function listening(ctx, params, header) {
+export async function listening(ctx, params, header, last) {
   const { main, docs, store, signal } = ctx;
-  document.title = 'Luyện nghe · Bum Study Hub';
   const source = params.get('source'), retry = params.get('retry');
-  main.innerHTML = `${header}<div class="listen-layout"><div class="stack">
-    <div id="speech-error" role="status"></div><div id="studio"></div>
-    </div><aside class="stack"><div id="cards"></div><div id="book"></div></aside></div>`;
+  const review = retry || source === 'errors';
+  const wordsMode = source === 'words' || source === 'saved' || params.has('lesson') || params.has('week') || params.has('mode');
+  const active = review ? 'retry' : source === 'custom' ? 'custom' : wordsMode ? 'words' : 'daily';
+  const links = [
+    ['daily', route, 'headphones', 'DailyDictation'],
+    ['words', last?.unfinished ? last.href : wordDictation, 'book-open', 'Nghe từ/câu'],
+    ['custom', custom, 'pen-line', 'Tự nhập']
+  ];
+  main.innerHTML = `${header}<div class="listen-layout"${active === 'daily' ? '' : ' data-study="listening"'}><div class="stack">
+    <nav class="listen-sources" aria-label="Nguồn luyện nghe">${links.map(([id, href, symbol, label]) =>
+      `<a href="${href}"${active === id ? ' aria-current="page"' : ''}>${icon(symbol)}${label}</a>`).join('')}</nav>
+    <div id="speech-error" role="status"></div><div id="studio" class="stack"></div>
+    </div><aside class="stack">${active === 'daily' ? '<div id="daily-notes"></div>' : ''}
+      <div id="book"></div></aside></div>`;
   notebook(ctx, $('#book'));
   const root = $('#studio');
-  if (source === 'custom') return manual(ctx, root);
-  if (retry || source === 'errors') {
+  if (active === 'daily') {
+    return dailyPlayer(ctx, root, params.get('daily') ?? store.get('daily:current'));
+  }
+  if (active === 'custom') return manual(ctx, root);
+  if (review) {
     const rows = store.entries('dictation').filter(row => retry ? row.key.split(':')[2] === retry : !row.value.corrected);
-    root.innerHTML = `<section class="panel block trainer"><a class="text-link" href="${route}">${icon('arrow-left')}Nghe theo bài học</a>
+    root.innerHTML = `<section class="panel block trainer"><a class="text-link" href="#review/listening">${icon('arrow-left')}Sổ nghe sai</a>
       <h2>Luyện lại từ sổ nghe sai</h2><div id="exercise"></div></section>`;
     return practice(ctx, rows.map(row => ({ answer: row.value.answer, source: sourceOf(row) })), 'retry');
   }
@@ -275,22 +364,22 @@ export async function listening(ctx, params, header) {
     <div class="deck-picker"><select id="listen-week" aria-label="Bộ từ">
       ${weekly(decks, 'english').map(n => option(n, `Tuần ${n}`, !saved && n === doc.week)).join('')}
       ${option('saved', `Từ đã lưu (${own.length})`, saved)}</select>
-      ${saved ? '<a href="#review/words" class="text-link">Mở sổ từ vựng</a>' : `<select id="listen-day" aria-label="Bài nghe">
+      ${saved ? '<a href="#english/vocabulary?deck=saved" class="text-link">Mở sổ từ vựng</a>' : `<select id="listen-day" aria-label="Bài nghe">
         ${decks.filter(d => d.week === doc.week).map(d => option(d.id, (d.day ? `Ngày ${d.day} · ` : '') + d.title, d === doc)).join('')}</select>`}
     </div>
     <div class="modes"><a class="${sentence ? '' : 'current'}" href="${base}">Nghe từ</a>
       ${examples.length ? `<a class="${sentence ? 'current' : ''}" href="${base}&mode=sentence">Nghe câu</a>` : ''}</div>
     <div id="exercise"></div>
-    ${saved ? '' : `<a class="text-link original" href="${docLink(doc)}">${icon('book-open')}Mở bài học gốc</a>`}
+    ${saved ? '' : `<div class="actions original"><a class="text-link" href="${docLink(doc)}">${icon('book-open')}Mở bài học gốc</a>
+      <a class="text-link" href="#english/vocabulary?deck=${doc.id}">${icon('wallet-cards')}Thẻ từ vựng</a></div>`}
   </section>`;
   $('#listen-week').onchange = e => {
     const value = e.target.value;
     location.hash = `${route}?${value === 'saved' ? 'source=saved' : `week=${value}`}${suffix}`;
   };
   if (!saved) $('#listen-day').onchange = e => { location.hash = `${route}?lesson=${e.target.value}${suffix}`; };
-  if (words.length) cards(ctx, words, saved);
   const mode = sentence ? 'example' : 'term';
   const queue = (sentence ? examples : words.filter(item => tokens(item.word.term).length))
-    .map(item => ({ ...item, answer: item.word[mode].trim() }));
+    .map(item => ({ ...item, answer: item.word[mode].replace(/\s+\/\s+/g, ' ').trim() }));
   practice(ctx, queue, mode, `listening:${saved ? 'saved' : doc.id}:${mode}`);
 }

@@ -1,0 +1,69 @@
+.quiz-intro h1 { font-size: 1.36rem; }
+.quiz-intro p { font-size: .93rem; line-height: 1.7; margin: 8px 0 18px; color: #465f77; }
+.quiz-bar {
+  position: sticky; top: 79px; z-index: 3; margin: 0 -8px 18px; padding: 9px 12px;
+  background: #edf6ff; border: 1px solid #d3e6ff; border-radius: 15px; box-shadow: 0 4px 14px #1a47700a;
+}
+.quiz-count { display: flex; align-items: center; gap: 8px; color: #1755a9; font-size: .92rem; font-weight: 760; }
+.quiz-count[aria-expanded="true"] .icon:last-child { transform: rotate(180deg); }
+.quiz-submit { font-size: .9rem; min-height: 40px; padding: 7px 17px; }
+.quiz-map:not([hidden]), .quiz-summary>div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.quiz-map { max-height: 33dvh; overflow: auto; padding: 4px; }
+.quiz-map button, .quiz-summary [data-index] {
+  border: 1px solid #c5d5e4; background: white; color: #44627e; border-radius: 10px;
+  width: 39px; height: 39px; font-size: .9rem; font-weight: 700;
+}
+.quiz-map .picked { color: white; background: #2468da; border-color: #2468da; }
+.quiz-map .right { color: #087361; background: #dbfaf3; border-color: #9fdfd4; }
+.quiz-map .wrong, .quiz-summary .wrong { color: #ae3c29; background: #fff0eb; border-color: #ffc3b3; }
+.quiz-map button:hover, .quiz-summary [data-index]:hover { border-color: #2468da; }
+.quiz-summary, .quiz-item, .markdown:has(.quiz-bar) :is(h1,h2,h3) { scroll-margin-top: 72px; }
+.quiz-summary { margin-bottom: 22px; border-radius: 14px; padding: 18px; background: #eaf9f6; font-size: .94rem; }
+.quiz-summary p { margin: 5px 0; }
+.quiz-summary .show-key { margin-top: 12px; }
+.quiz-item { padding: 18px 0; border-top: 1px solid var(--line); }
+.quiz-item>:first-child { margin-top: 0; }
+.quiz-item:focus, .quiz-summary:focus { outline: none; }
+.quiz-options { min-width: 0; border: 0; margin: 0; padding: 0; }
+.quiz-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.quiz-choices label {
+  padding: 10px 13px; border: 1px solid #dce5ee; border-radius: 12px; cursor: pointer;
+  display: flex; gap: 10px; align-items: center; position: relative; line-height: 1.55; font-size: .94em;
+}
+.quiz-choices label:has(:focus-visible) { outline: 3px solid #17ad9b; outline-offset: 2px; }
+.quiz-choices label:has(:enabled):hover { border-color: #7cafe3; }
+.quiz-choices input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; padding: 0; }
+.quiz-choices input+span {
+  background: #eff4f8; color: #41617d; width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; font-weight: 800; font-size: .85rem; flex: none;
+}
+.quiz-choices p, .quiz-reason p { margin: 0; }
+.quiz-choices label:has(:checked) { border-color: #3376d8; background: #edf5ff; }
+.quiz-choices :checked+span { background: #2468da; color: white; }
+.quiz-options:disabled label { cursor: default; }
+.quiz-options:disabled label:has(:checked):not(.correct) { background: #fff2ed; border-color: #ee917b; }
+.quiz-options:disabled :checked+span { background: #bf4932; }
+.quiz-options:disabled .correct { background: #e6f9f3; border-color: #53bca8; }
+.quiz-options .correct input+span { background: var(--teal); color: white; }
+.quiz-reason { margin-top: 11px; font-size: .92em; line-height: 1.65; border-radius: 12px; background: #fff8eb; padding: 13px 16px; }
+.quiz-reason>strong { color: #985116; display: block; margin-bottom: 4px; }
+.quiz-reason ul { margin: 0; }
+.quiz-right { color: #067362; font-size: .92rem; font-weight: 700; }
+.quiz-right .icon { margin-right: 5px; }
+.quiz-bottom { margin: 18px 0; }
+.quiz-bottom>.primary { width: 100%; }
+@media (max-width: 1100px) {
+  .quiz-bar { top: 70px; }
+}
+@media (max-width: 640px) {
+  .quiz-bar { padding: 7px 9px; }
+  .quiz-bar .heading { gap: 5px; }
+  .quiz-choices { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .quiz-choices label { padding: 8px 10px; }
+  .quiz-count { font-size: .8rem; gap: 4px; }
+  .quiz-submit { padding: 7px 11px; font-size: .82rem; }
+  .quiz-summary, .quiz-reason { padding: 12px; }
+}
+@media (max-width: 550px) {
+  .quiz-bar { top: 63px; }
+}

@@ -23,6 +23,7 @@
     "lucide-static": "^1.95.0",
     "marked": "^18.4.4",
     "sanitize-html": "^2.19.0",
+    "ts-fsrs": "5.2.3",
     "yaml": "^2.8.2"
   },
   "devDependencies": {

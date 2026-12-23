@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { analyze, plain, render } from './markdown.js';
+import { analyze, plain, render, reviewExamples } from './markdown.js';
 import { sections } from './sections.js';
 import curriculum from '../../config/curriculum.json' with { type: 'json' };
 import missions from '../../config/leo.json' with { type: 'json' };
+import dictations from '../../config/dailydictation.json' with { type: 'json' };
 
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 20);
 const collator = new Intl.Collator('vi', { numeric: true });
@@ -74,11 +75,27 @@ function metadata(file, kind, parsed, opts) {
 
 export function catalog({ root = '.', check = false, output } = {}) {
   const files = new Map(), sources = new Map(), ids = new Set();
+  const redirects = { ...curriculum.aliases };
   const docs = [], media = [], warnings = new Set(), excluded = [];
+  const daily = dictations.map(({ title, level, parts, path: slug }) => {
+    const match = /^(english-conversations|short-stories)\/[a-z0-9-]+\.(\d+)$/.exec(slug);
+    if (!match || ids.has(`dd-${match[2]}`)) throw Error(`Bài DailyDictation không hợp lệ hoặc trùng: ${slug}`);
+    const id = `dd-${match[2]}`;
+    ids.add(id);
+    return { id, title, level, parts, format: match[1] === 'short-stories' ? 'Truyện ngắn' : 'Hội thoại',
+      url: `https://dailydictation.com/exercises/${slug}/listen-and-type` };
+  });
   const skip = (file, reason) => excluded.push(`${file}: ${reason}`);
   const version = createHash('sha256');
+  let examples = new Map();
   for (const subject of ['english', 'math']) for (const raw of walk(root, subject, skip)) {
     const file = normalize(raw);
+    if (file === 'english/flashcards/smart-review.md') {
+      const body = fs.readFileSync(path.join(root, raw), 'utf8');
+      examples = reviewExamples(body);
+      version.update(file).update(body);
+      continue;
+    }
     const ext = path.extname(file).toLowerCase();
     const kind = classify(file, ext);
     if (!kind) {
@@ -103,6 +120,7 @@ export function catalog({ root = '.', check = false, output } = {}) {
       }
       if (kind === 'other') warnings.add(`${file}:1: Tài liệu chưa phân loại`);
       entry = metadata(file, kind, parsed, opts);
+      if (opts.originalPath && opts.originalPath !== file) redirects[opts.originalPath] = file;
       sources.set(file, { ...parsed, opts });
       docs.push(entry);
     }
@@ -110,10 +128,11 @@ export function catalog({ root = '.', check = false, output } = {}) {
     ids.add(entry.id);
     files.set(file, entry);
   }
-  for (const [from, to] of Object.entries(curriculum.aliases)) {
+  for (const [from, to] of Object.entries(redirects)) {
     if (!files.has(to) || files.has(from)) throw Error(`${from}: alias không hợp lệ`);
     files.set(from, files.get(to));
   }
+  const vocabulary = [];
   let words = 0;
   for (const doc of docs) {
     const { body, source, opts } = sources.get(doc.path);
@@ -125,10 +144,23 @@ export function catalog({ root = '.', check = false, output } = {}) {
     const content = sections(doc, body, opts, compile, report);
     if (doc.subject === 'english' && doc.kind === 'exercises') {
       content.leo = missions[doc.day ? `${doc.week}.${doc.day}` : doc.week];
+      if (opts.dictation) {
+        if (!daily.some(d => d.id === opts.dictation)) throw Error(`${doc.path}: bài nghe không tồn tại`);
+        content.dictation = opts.dictation;
+      }
     }
     if (content.words?.length) {
       doc.wordCount = content.words.length;
       if (doc.day) words += doc.wordCount;
+      for (const word of content.words) {
+        // Reordering a Markdown table must not reset a card's review history.
+        const term = word.term.trim().toLowerCase();
+        const id = hash(`${doc.id}:${term}`);
+        if (vocabulary.some(card => card.id === id)) throw Error(`${doc.path}: trùng thẻ ${word.term}`);
+        const key = `${doc.week}${doc.day ? `.${doc.day}` : ''}:${term}`;
+        vocabulary.push({ id, docId: doc.id, word, practice: examples.get(key) });
+        examples.delete(key);
+      }
     }
     const stem = path.posix.basename(doc.path, '.md');
     doc.pdf = media.find(m => m.ext === '.pdf' && path.posix.basename(m.path, '.pdf') === stem &&
@@ -141,7 +173,8 @@ export function catalog({ root = '.', check = false, output } = {}) {
     }
     output?.(`docs/${doc.id}.json`, JSON.stringify(content));
   }
-  const aliases = Object.fromEntries(Object.keys(curriculum.aliases).map(key => [key, files.get(key).id]));
-  const manifest = { version: version.update(JSON.stringify([curriculum, missions])).digest('hex').slice(0, 16), docs, media, aliases };
+  for (const key of examples.keys()) warnings.add(`english/flashcards/smart-review.md: chưa tìm thấy thẻ ${key}`);
+  const aliases = Object.fromEntries(Object.keys(redirects).map(key => [key, files.get(key).id]));
+  const manifest = { version: version.update(JSON.stringify([curriculum, missions, daily])).digest('hex').slice(0, 16), docs, media, aliases, daily, vocabulary };
   return { manifest, warnings: [...warnings], excluded, words };
 }

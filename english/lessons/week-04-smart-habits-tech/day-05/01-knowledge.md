@@ -12,7 +12,7 @@ Bộ 5 từ vựng cao cấp giúp Bum nâng tầm diễn đạt và chạm tớ
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **mastery** | *(n)* | /ˈmɑːstəri/ | sự thành thạo, làm chủ | • **master** *(v/n)*: làm chủ / bậc thầy | *Achieving **mastery** of English grammar requires daily practice drills.* |
 | **transform** | *(v)* | /trænsˈfɔːm/ | biến đổi, chuyển hóa | • **transformation** *(n)*: sự biến đổi ngoạn mục | *A disciplined routine brings a positive **transformation** to Bum's life.* |
-| **discipline** | *(n/v)* | /ˈdɪsəplɪn/ | kỷ luật | • **disciplined** *(adj)*: có tính kỷ luật | *A **disciplined** gamer knows exactly when to stop and study.* |
+| **discipline** | *(n/v)* | /ˈdɪsəplɪn/ | tính kỷ luật / rèn kỷ luật | • **disciplined** *(adj)*: có tính kỷ luật | *A **disciplined** gamer knows exactly when to stop and study.* |
 | **productive** | *(adj)* | /prəˈdʌktɪv/ | năng suất, hiệu quả | • **productivity** *(n)*: năng suất làm việc/học tập | *Putting your smartphone in another room boosts your study **productivity**.* |
 | **milestone** | *(n)* | /ˈmaɪlstəʊn/ | cột mốc quan trọng | • **reach a milestone** *(collocation)*: đạt được cột mốc | *Scoring 9 points on the Grade 10 English mock exam is an awesome **milestone**.* |
 

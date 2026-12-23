@@ -1,7 +1,10 @@
 import { $, all, esc, fold, icon, modal, notify, dayKey, isoDay, addDays, displayDate, subjects, labels, docLink,
   docRow, weekLabel, schedule, teachingWeek, weekly, isDone } from './common.js';
-import { audioButton } from './words.js';
-import { listening, notebook } from './listening.js';
+import { dailyCount, listening, notebook } from './listening.js';
+import { vocabulary, wordLibrary } from './vocabulary.js';
+import { transcript } from './transcript.js';
+import { studyDays } from './study-time.js';
+import { timeGoal, timeReport } from './time-report.js';
 
 const subjectsList = Object.keys(subjects);
 const findDoc = (docs, row) => docs.find(d => d.id === row.key.split(':')[1]);
@@ -46,13 +49,14 @@ export function chooseWeeks({ docs, store, refresh }) {
   };
 }
 
-function activity({ docs, store, today }) {
+function activity({ docs, store, today }, times = studyDays(store)) {
   const monday = addDays(today, 1 - isoDay(today));
   const weekRows = type => store.entries(type).filter(r => r.value && dayKey(r.updated) >= monday && dayKey(r.updated) <= today);
   const done = weekRows('done'), stars = weekRows('star').length;
   const finished = docs.filter(d => d.week && d.kind !== 'overview' && isDone(d, store)
     && done.some(r => r.key.split(':')[1] === d.id)).length;
   const dates = new Set(done.map(r => dayKey(r.updated)));
+  for (const [date, values] of times) if (values.total >= 60) dates.add(date);
   const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((name, i) => {
     const date = addDays(monday, i);
     return `<div class="${date === today ? 'now' : ''} ${dates.has(date) ? 'studied' : ''}" title="${esc(displayDate(date))}${dates.has(date) ? ' · Đã học' : ''}">
@@ -60,6 +64,7 @@ function activity({ docs, store, today }) {
   }).join('');
   return `<section class="panel activity"><div class="heading"><h2>Tuần này</h2><a href="#progress" aria-label="Xem tiến độ tuần này">${icon('arrow-right')}</a></div>
     <div class="days">${days}</div>
+    ${timeGoal(times, today)}
     <div class="stats">
       <div><span class="stat-icon">${icon('book-open-check')}</span><span><strong>${finished}</strong><small>Bài đã học</small></span></div>
       <div><img src="/art/star.svg" alt=""><span><strong>${stars}</strong><small>Sao đạt được</small></span></div>
@@ -109,12 +114,10 @@ export function home(ctx) {
   const due = store.entries('mistake').filter(m => !m.value.done && m.value.due <= today);
   const intro = next?.active ? `Học tiếp ${subjects[next.doc.subject]} · ${weekLabel(next.doc)}${next.step !== 'main' ? ` · ${next.doc.steps.find(s => s.id === next.step)?.label}` : ''}`
     : next ? 'Sẵn sàng chinh phục bài học hôm nay chưa?' : 'Đã hoàn thành bài học tuần này. Cùng ôn lại nhé!';
-  const last = lastListening(ctx);
   const shortcuts = [
-    [last?.unfinished ? last.href : '#english/listening', 'headphones', 'Luyện nghe từ vựng',
-      last?.unfinished ? `${last.answered}/${last.total}` : ''],
+    ['#english/listening', 'headphones', 'Nghe DailyDictation', dailyCount(ctx)],
     ['#review/mistakes', 'notebook-pen', 'Sổ lỗi sai', due.length ? `${due.length} cần ôn` : ''],
-    ['#review/words', 'wallet-cards', 'Từ vựng đã lưu', ''],
+    ['#english/vocabulary', 'wallet-cards', 'Ôn từ vựng', ''],
     ['#math/resources?filter=formula', 'sigma', 'Công thức Toán', '']
   ];
   main.innerHTML = `<section class="hero">
@@ -145,13 +148,23 @@ export function library(ctx, subject, tab = 'lessons', params) {
   const filter = params.get('filter');
   const list = docs.filter(d => d.subject === subject && group(d) === tab);
   const lessons = tab === 'lessons';
-  const tabs = { lessons: 'Bài học', ...(subject === 'english' && { listening: 'Luyện nghe' }),
+  const english = subject === 'english';
+  const tabs = { lessons: 'Bài học', ...(english && { listening: 'Luyện nghe', vocabulary: 'Từ vựng', transcript: 'Transcript' }),
     resources: 'Tài liệu', exams: 'Luyện đề' };
-  const listen = subject === 'english' && tab === 'listening';
-  const header = `<div class="page-head ${subject}"><span class="tile">${icon(listen ? 'headphones' : subject === 'math' ? 'calculator' : 'languages')}</span>
-    <h1>${listen ? 'Luyện nghe' : subjects[subject]}</h1>${listen ? '' : `<button class="secondary" id="weeks">${icon('sliders-horizontal')}Chọn tuần</button>`}</div>
-    <div class="tabs">${Object.entries(tabs).map(([key,label]) => `<a class="${tab === key ? 'current' : ''}" href="#${subject}/${key}${key === 'listening' && lessons ? `?week=${week}` : ''}">${label}</a>`).join('')}</div>`;
-  if (listen) return listening(ctx, params, header);
+  const tool = english && ['listening', 'vocabulary', 'transcript'].includes(tab);
+  const title = tool ? (tab === 'transcript' ? 'Phân tích transcript' : tabs[tab]) : subjects[subject];
+  const symbol = tool ? { listening: 'headphones', vocabulary: 'wallet-cards', transcript: 'file-text' }[tab] :
+    english ? 'languages' : 'calculator';
+  const header = `<div class="page-head ${subject}"><span class="tile">${icon(symbol)}</span>
+    <h1>${title}</h1>${tool ? '' : `<button class="secondary" id="weeks">${icon('sliders-horizontal')}Chọn tuần</button>`}</div>
+    <div class="tabs${english ? ' english-tabs' : ''}">${Object.entries(tabs).map(([key,label]) =>
+      `<a${tab === key ? ' class="current" aria-current="page"' : ''} href="#${subject}/${key}">${label}</a>`).join('')}</div>`;
+  if (tool) {
+    document.title = `${title} · Bum Study Hub`;
+    if (tab === 'transcript') return transcript(ctx, params, header);
+    if (tab === 'vocabulary') return vocabulary(ctx, params, header);
+    return listening(ctx, params, header, lastListening(ctx));
+  }
   const groups = lessons ? weekly(docs, subject).map(n => [n, `Tuần ${n}`])
     : [...new Set(list.map(d => d.kind))].map(kind => [kind, labels[kind]]);
   const select = (id, name) => `<a href="#${subject}/${tab}${id ? `?${lessons ? 'week' : 'filter'}=${id}` : ''}"
@@ -164,8 +177,17 @@ export function library(ctx, subject, tab = 'lessons', params) {
   const input = $('#filter');
   function showList() {
     const matches = input.value.trim() ? search(list, input.value) : list.filter(d => lessons ? d.week === week : !filter || d.kind === filter);
-    const order = lessons ? ['Tổng quan', 'Trên lớp', 'Bài về nhà'] : Object.values(labels);
-    const section = d => lessons && d.kind !== 'homework' && d.kind !== 'overview' ? 'Trên lớp' : labels[d.kind];
+    const days = lessons && !input.value.trim() ? [...new Set(matches.filter(d => d.day).map(d => `Buổi ${d.day}`))] : [];
+    const order = lessons ? ['Tổng quan', ...days, 'Trên lớp', 'Bài về nhà', 'Kiểm tra cuối tuần'] : Object.values(labels);
+    if (days.length) {
+      const test = docs.find(d => d.path === `${subject}/assessments/test-week-${String(week).padStart(2, '0')}.md`);
+      if (test) matches.push(test);
+    }
+    const section = d => {
+      if (!lessons || ['homework', 'overview'].includes(d.kind)) return labels[d.kind];
+      if (d.kind === 'assessment') return 'Kiểm tra cuối tuần';
+      return days.length && d.day ? `Buổi ${d.day}` : 'Trên lớp';
+    };
     $('#list').innerHTML = order.map(name => {
       const items = matches.filter(d => section(d) === name);
       return items.length ? `<h3 class="section-name">${name}</h3><div class="panel list">
@@ -188,24 +210,22 @@ export function review(ctx, tab = 'mistakes') {
   const tabs = { mistakes: 'Sổ lỗi sai', words: 'Từ vựng đã lưu', listening: 'Sổ nghe sai' };
   main.innerHTML = `<div class="page-head"><h1>Ôn lại</h1></div><div class="tabs">
     ${Object.entries(tabs).map(([key, label]) => `<a class="${tab === key ? 'current' : ''}" href="#review/${key}">${label}</a>`).join('')}</div>
-    <div id="reviews" class="stack"></div>`;
+    <div id="reviews" class="stack"${tab === 'listening' ? ' data-study="listening"' : ''}></div>`;
   if (tab === 'listening') return notebook(ctx, $('#reviews'));
-  const items = store.entries(words ? 'word' : 'mistake').sort((a,b) => words ? b.updated - a.updated :
+  if (words) return wordLibrary(ctx, $('#reviews'), [], 'saved');
+  const items = store.entries('mistake').sort((a,b) =>
     Number(a.value.done) - Number(b.value.done) || a.value.due.localeCompare(b.value.due));
-  $('#reviews').innerHTML = `${words && items.length ? `<div><a class="primary" href="#english/listening?source=saved">${icon('headphones')}Luyện nghe từ đã lưu</a></div>` : ''}
-    ${items.map(({ key, value: v }, i) => {
+  $('#reviews').innerHTML = items.map(({ key, value: v }, i) => {
       const doc = findDoc(docs, items[i]);
       const tag = v.done ? 'Đã thử lại' : v.due <= today ? 'Đến hạn' : `Ôn ngày ${v.due}`;
-      return `<section class="panel block"><div class="heading">
-        <h2>${esc(words ? v.term : v.reason)}${words ? audioButton(v.term, `Nghe từ ${v.term}`) : ''}</h2><button class="round" data-delete="${i}" aria-label="Xóa">${icon('trash-2')}</button></div>
-        ${words ? `<p>${esc(v.ipa)}</p><details><summary>Xem nghĩa và ví dụ</summary><p>${esc(v.meaningVi)}</p><p>${esc(v.example)}${audioButton(v.example, 'Nghe câu ví dụ')}</p><p>${esc(v.wordFamily)}</p></details>` :
-          `<p>${esc([v.code, tag].filter(Boolean).join(' · '))}</p><p>${esc(v.fix)}</p>`}
-        <div class="actions">${doc ? `<a class="text-link" href="${docLink(doc, words ? undefined : key.split(':')[2])}">${icon('arrow-left')}${esc(doc.title)}</a>` : '<a class="text-link" href="#english/listening">Luyện nghe</a>'}
-        ${words ? '' : `<button class="secondary small" data-retry="${i}">${v.done ? 'Ôn lại lần nữa' : 'Đã sửa được'}</button>`}</div></section>`;
-    }).join('') || `<section class="panel empty"><span class="tile">${icon(words ? 'bookmark' : 'notebook-pen')}</span>
-      <h2>${words ? 'Chưa có từ nào được lưu' : 'Chưa có lỗi cần ôn'}</h2>
-      <p>${words ? 'Trong bài học, chọn một từ hoặc cụm từ rồi nhấn “Lưu để ôn”.' : 'Khi làm bài, nhấn “Ghi lỗi” để hẹn ngày thử lại.'}</p>
-      <a class="primary" href="#today">Về bài học hôm nay ${icon('arrow-right')}</a></section>`}`;
+      return `<section class="panel block" data-study="${doc?.subject ?? ''}"><div class="heading">
+        <h2>${esc(v.reason)}</h2><button class="round" data-delete="${i}" aria-label="Xóa">${icon('trash-2')}</button></div>
+        <p>${esc([v.code, tag].filter(Boolean).join(' · '))}</p><p>${esc(v.fix)}</p>
+        <div class="actions"><a class="text-link" href="${doc ? docLink(doc, key.split(':')[2]) : '#today'}">${icon('arrow-left')}${esc(doc?.title ?? 'Hôm nay')}</a>
+        <button class="secondary small" data-retry="${i}">${v.done ? 'Ôn lại lần nữa' : 'Đã sửa được'}</button></div></section>`;
+    }).join('') || `<section class="panel empty"><span class="tile">${icon('notebook-pen')}</span>
+      <h2>Chưa có lỗi cần ôn</h2><p>Khi làm bài, nhấn “Ghi lỗi” để hẹn ngày thử lại.</p>
+      <a class="primary" href="#today">Về bài học hôm nay ${icon('arrow-right')}</a></section>`;
   all('[data-delete]').forEach(btn => btn.onclick = () => {
     if (confirm('Xóa mục ôn này?')) { store.set(items[btn.dataset.delete].key, null); refresh(); }
   });
@@ -217,12 +237,16 @@ export function review(ctx, tab = 'mistakes') {
 }
 
 export function progress(ctx) {
-  const { main, docs, store } = ctx;
+  const { main, docs, store, today, daily } = ctx;
+  const times = studyDays(store);
   const last = lastListening(ctx);
-  const pending = store.entries('dictation').filter(row => !row.value.corrected).length;
+  const heard = store.entries('dictation');
+  const pending = heard.filter(row => !row.value.corrected).length;
+  const dailyLines = heard.filter(row => daily.some(d => d.id === row.key.split(':')[1])).length;
   const notes = store.entries('notes').filter(r => r.value.trim()).sort((a,b) => b.updated - a.updated);
   main.innerHTML = `<div class="page-head"><h1>Tiến độ</h1><button class="secondary" id="export">${icon('download')}Xuất JSON</button></div>
     <div class="dashboard"><div class="stack">
+      <section class="panel block" id="time-report"></section>
       ${subjectsList.map(s => `<section class="panel block ${s}"><h2>${subjects[s]}</h2>
         ${weekly(docs, s).map(n => {
           const list = docs.filter(d => d.week === n && d.subject === s && d.kind !== 'overview');
@@ -231,10 +255,11 @@ export function progress(ctx) {
           return `<a class="week-progress" href="#${s}/lessons?week=${n}"><strong>Tuần ${n}</strong>
             <progress value="${done}" max="${list.length}"></progress><span>${done}/${list.length} bài</span><span>${icon('star')} ${stars}</span></a>`;
         }).join('')}</section>`).join('')}</div>
-      <aside class="stack">${activity(ctx)}
+      <aside class="stack">${activity(ctx, times)}
       <section class="panel block"><h2>Luyện nghe</h2>
+        <a class="text-link daily-progress" href="#english/listening">${icon('headphones')}DailyDictation · ${dailyCount(ctx)} · ${dailyLines} câu đã lưu</a>
         ${last ? `<p>${esc(last.title)}</p><p>Đã làm ${last.answered}/${last.total} · ${last.correct} đúng ngay lần đầu</p>` : ''}
-        <div class="actions"><a class="text-link" href="${last?.href ?? '#english/listening'}">${icon('headphones')}${last ? last.unfinished ? 'Nghe tiếp' : 'Luyện lại' : 'Nghe theo bài'}</a>
+        <div class="actions"><a class="text-link" href="${last?.href ?? '#english/listening?source=words'}">${icon('book-open')}${last?.unfinished ? 'Nghe tiếp từ vựng' : 'Nghe từ vựng'}</a>
           <a class="text-link" href="#review/listening">Sổ nghe sai · ${pending} cần ôn</a></div>
       </section>
       <section class="panel block"><h2>Ghi chú của mình</h2>
@@ -242,5 +267,6 @@ export function progress(ctx) {
         const doc = findDoc(docs, row);
         return `<a class="note" href="${doc ? docLink(doc, row.key.split(':')[2]) : '#progress'}"><strong>${esc(doc?.title)}</strong><p>${esc(row.value)}</p></a>`;
       }).join('') || '<p>Ghi chú trong bài sẽ hiện ở đây.</p>'}</section></aside></div>`;
+  timeReport($('#time-report'), times, today);
   $('#export').onclick = store.download;
 }

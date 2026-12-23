@@ -8,11 +8,11 @@ Hôm nay chúng ta sẽ giải cứu cái bụng đói sau giờ học bằng ch
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **snack** | /snæk/ | món ăn vặt, đồ ăn nhẹ | *Are there any good **snacks** left in your school bag?* |
-| **canteen** | /kænˈtiːn/ | căng-tin trường học | *The school **canteen** is always crowded during recess.* |
-| **crispy** | /ˈkrɪs.pi/ | giòn rụm, giòn tan | *I love eating **crispy** fried chicken with french fries.* |
-| **bubble tea** | /ˈbʌb.əl tiː/ | trà sữa trân châu | *Let's buy a cup of brown sugar **bubble tea** after school.* |
-| **delicious** | /dɪˈlɪʃ.əs/ | thơm ngon, ngon tuyệt | *This warm cheese pizza slice is totally **delicious**.* |
+| **snack** *(n)* | /snæk/ | món ăn vặt, đồ ăn nhẹ | *Are there any good **snacks** left in your school bag?* |
+| **canteen** *(n)* | /kænˈtiːn/ | căng-tin trường học | *The school **canteen** is always crowded during recess.* |
+| **crispy** *(adj)* | /ˈkrɪs.pi/ | giòn rụm, giòn tan | *I love eating **crispy** fried chicken with french fries.* |
+| **bubble tea** *(noun phrase)* | /ˈbʌb.əl tiː/ | trà sữa trân châu | *Let's buy a cup of brown sugar **bubble tea** after school.* |
+| **delicious** *(adj)* | /dɪˈlɪʃ.əs/ | thơm ngon, ngon tuyệt | *This warm cheese pizza slice is totally **delicious**.* |
 
 ---
 

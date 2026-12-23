@@ -1,3 +1,7 @@
+---
+quiz: 30
+minutes: 45
+---
 # 🎯 CEFR A1–A2 Progress Test: Week 2 Checkpoint (Bài Test Đánh Giá Tuần 2)
 ### Dành riêng cho Bum (14 tuổi – THCS Lớp 8/9)
 > **Mục tiêu**: Đánh giá sự tiến bộ sau **Tuần 1 (Myself, Tech & Gaming)** và giải mã triệt để các bẫy ngữ pháp của **Tuần 2 (Squad Battles, Gear Upgrade & Hangouts)**.

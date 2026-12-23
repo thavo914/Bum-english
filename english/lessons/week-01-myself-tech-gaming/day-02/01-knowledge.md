@@ -8,11 +8,11 @@ Today we level up by talking about our desk setup, gaming gear, and tech gadgets
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **headset** | /ˈhed.set/ | tai nghe chụp tai (có micro) | *I wear a gaming **headset** during voice chat.* |
-| **wireless** | /ˈwaɪə.ləs/ | không dây | *A **wireless** mouse gives you more desk space.* |
-| **keyboard** | /ˈkiː.bɔːd/ | bàn phím máy tính | *My mechanical **keyboard** has RGB lights.* |
-| **screen** | /skriːn/ | màn hình hiển thị | *This monitor has a curved **screen**.* |
-| **battery** | /ˈbæt.ər.i/ | pin sạc | *My controller ran out of **battery**.* |
+| **headset** *(n)* | /ˈhed.set/ | tai nghe chụp tai (có micro) | *I wear a gaming **headset** during voice chat.* |
+| **wireless** *(adj)* | /ˈwaɪə.ləs/ | không dây | *A **wireless** mouse gives you more desk space.* |
+| **keyboard** *(n)* | /ˈkiː.bɔːd/ | bàn phím máy tính | *My mechanical **keyboard** has RGB lights.* |
+| **screen** *(n)* | /skriːn/ | màn hình hiển thị | *This monitor has a curved **screen**.* |
+| **battery** *(n)* | /ˈbæt.ər.i/ | pin sạc | *My controller ran out of **battery**.* |
 
 ---
 

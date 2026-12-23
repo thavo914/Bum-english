@@ -64,8 +64,12 @@ export function modal(title, body) {
 
 export function docRow(doc, store, subtitle, href = docLink(doc)) {
   const done = isDone(doc, store);
+  const count = doc.quizzes?.main?.length;
+  const attempt = count && store.get(`quiz:${doc.id}:main`);
+  const format = `${count} câu trắc nghiệm${doc.written ? ` + ${doc.written} tự luận` : ''}`;
+  const badge = count ? ` · ${attempt?.submitted ? 'Đã nộp' : attempt ? `Đã chọn ${attempt.choices.replaceAll('-', '').length}/${count}` : format}` : '';
   return `<a class="doc-row ${doc.subject}" href="${href}">
     <span class="tile ${done ? 'complete' : ''}">${icon(done ? 'circle-check' : doc.kind === 'exam' ? 'files' : 'book-open')}</span>
-    <span><small>${done ? 'Đã học · ' : ''}${esc(subtitle || [subjects[doc.subject], weekLabel(doc), labels[doc.kind]].filter(Boolean).join(' · '))}</small>
+    <span><small>${done ? 'Đã học · ' : ''}${esc(subtitle || [subjects[doc.subject], weekLabel(doc), labels[doc.kind]].filter(Boolean).join(' · '))}${badge}</small>
       <strong>${esc(doc.title)}</strong></span>${icon('chevron-right')}</a>`;
 }

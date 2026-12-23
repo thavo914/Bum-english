@@ -13,7 +13,7 @@ Hôm nay chúng ta sẽ tìm hiểu bộ từ vựng gắn liền với việc c
 | **habit** | *(n)* | /ˈhæbɪt/ | thói quen | • **break the habit of V-ing**: bỏ thói quen làm gì<br>• **form a habit**: hình thành thói quen | *It is difficult to **break the habit** of checking your phone constantly.* |
 | **scroll** | *(v)* | /skrəʊl/ | cuộn màn hình | • **doomscrolling** *(n)*: thói quen cắm mặt lướt mạng vô thức | *Stop **scrolling** through social media feeds and go get some sleep!* |
 | **undesirable** | *(adj)* | /ˌʌndɪˈzaɪərəbl/ | không mong muốn, có hại | • **desire** *(v/n)*: khao khát / ước muốn<br>• **desirable** *(adj)*: đáng mơ ước | *Staying up late to game causes many **undesirable** effects on your eyes.* |
-| **addict** | *(v/n)* | /ˈædɪkt/ | người nghiện / làm cho nghiện | • **addiction** *(n)*: sự nghiện ngập<br>• **addictive** *(adj)*: dễ gây nghiện | *Short video algorithms are designed to be extremely **addictive**.* |
+| **addict** | *(n)* | /ˈædɪkt/ | người nghiện | • **addict** *(v)* /əˈdɪkt/: làm cho nghiện<br>• **addiction** *(n)*: sự nghiện ngập<br>• **addictive** *(adj)*: dễ gây nghiện | *Short video algorithms are designed to be extremely **addictive**.* |
 | **balanced** | *(adj)* | /ˈbælənst/ | cân bằng, điều độ | • **balance** *(n/v)*: sự cân bằng / giữ thăng bằng | *A **balanced** lifestyle allows you to enjoy gaming without hurting school grades.* |
 
 ---

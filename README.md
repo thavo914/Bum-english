@@ -13,7 +13,9 @@ nephew-study/
 │   ├── lessons/                     # Bài học hàng ngày (Hệ thống 2-file: Knowledge + Exercises)
 │   │   ├── week-01-myself-tech-gaming/
 │   │   ├── week-02-school-life-friends/
-│   │   └── week-03-past-adventures-stories/
+│   │   ├── week-03-past-adventures-stories/
+│   │   ├── …
+│   │   └── week-06-future-tech-linearthinking/  # 5 buổi Life in 2045
 │   ├── exams/                       # Bộ đề thi vào 10 môn Tiếng Anh (PDF + Markdown + Ngân hàng câu hỏi)
 │   ├── assessments/                 # Bài kiểm tra đánh giá & Sổ tay lỗi sai (MISTAKE_LOG.md)
 │   └── flashcards/                  # Bộ flashcards từ vựng
@@ -50,12 +52,50 @@ Mở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev). Trên
 4. Trong bài Anh, bấm vào từ trong bảng hoặc chọn cụm rồi **Lưu để ôn**. Luyện nói với Leo bằng câu hỏi biên soạn, nói trực tiếp hoặc gõ câu trả lời. Không cần mic hoặc API AI.
 5. **Ghi lỗi** để hẹn ngày thử lại trong **Ôn lại**. **Tiến độ → Xuất JSON** tải bản sao cá nhân sau khi lưu xong. Khi hiện **Cần thử lại**, bấm để gửi lại hoặc chọn bản ghi khi hai thiết bị cùng sửa. Tệp JSON hiện là bản sao, chưa có chức năng nhập lại.
 
-### Luyện nghe theo từ vựng
+### Tuần 6 và Luyện đề tiếng Anh
 
-1. Mở **Tiếng Anh → Luyện nghe** (`#english/listening`), chọn tuần và bài hoặc **Từ đã lưu**. Trong bài Anh, bấm biểu tượng loa để nghe từng từ và câu ví dụ, hoặc **Luyện nghe** để mở đúng bộ từ của bài.
-2. Chọn **Nghe từ** hoặc **Nghe câu**, bấm loa hoặc **Nghe chậm**, gõ tiếng Anh rồi nhấn **Kiểm tra**. Trang chỉ ra từ thiếu, thừa và cần sửa; bỏ qua viết hoa và dấu câu thông thường. Điểm tính theo lần gõ đầu tiên. Giọng đọc tiếng Anh do trình duyệt và thiết bị cung cấp, ưu tiên giọng cài trên máy. Không cần micro hay khóa API.
-3. **Hôm nay → Luyện nghe từ vựng** mở tiếp lượt đang làm. Vị trí và điểm lưu riêng theo bộ từ và chế độ. Nếu gõ sai hoặc xem đáp án trước, vào **Ôn lại → Sổ nghe sai** để nghe lại từng mục hoặc luyện cả nhóm. **Tiến độ → Xuất JSON** bao gồm các mục này.
-4. Với **DailyDictation hoặc nguồn khác**, mở nguồn nghe ở tab riêng. Gõ câu nghe được, dán câu gốc vào Study Hub rồi bấm **Lưu câu**. Bôi đen một cụm trong ô nhập và chọn **Lưu cụm đã chọn** để thêm vào sổ từ.
+- Vào **Tiếng Anh → Bài học → Tuần 6** (`#english/lessons?week=6`). [Life in 2045](english/lessons/week-06-future-tech-linearthinking/week-overview.md) có 5 buổi: dự đoán và kế hoạch, nhà thông minh, lịch xe, đọc hiểu Huế 2026, viết và nói tổng hợp. Mỗi buổi có hai phần chấm riêng (Part 1 và Part 4), câu viết có lời giải, bài nghe, Leo và bảng ba sao. [Đề cuối tuần](english/assessments/test-week-06.md) gồm 20 câu trắc nghiệm và 10 câu tự luận trong 45 phút.
+- **Tiếng Anh → Luyện đề** (`#english/exams`) có 9 đề thi và 5 bài kiểm tra. Chọn A–D hoặc True/False ngay dưới từng câu. Bấm **Đã chọn** để mở bảng số câu và chuyển nhanh. Với đề có tự luận, viết ở **Nháp của mình** cuối đề hoặc trên giấy.
+- Bấm **Nộp bài** để xem số câu đúng, sai, bỏ trống và tỉ lệ đúng trên **toàn bộ phần trắc nghiệm**. Câu bỏ trống không được điểm. Bấm số câu trong bảng kết quả để xem lựa chọn, đáp án đúng và giải thích tiếng Việt. **Đối chiếu đáp án cuối bài** để tự chấm phần viết. Đồng hồ bấm giờ thủ công theo thời lượng của đề.
+- Lựa chọn và trạng thái nộp của lượt hiện tại được lưu riêng theo tài khoản, đề và phần. **Làm lại** xóa lựa chọn và kết quả của lượt đó, giữ nháp và ghi chú. Đánh dấu **Hoàn thành** độc lập với nộp bài.
+- Có thể **Mở PDF gốc** để đối chiếu. Đề TP.HCM 2026 dùng đáp án tham khảo do Study Hub biên soạn. Đề Cần Thơ trong tệp 2026 có nội dung luyện tập thay hai hình bị thiếu ở câu 14–15. Các điều chỉnh khác với bảng đáp án PDF được ghi trong lời giải (Cần Thơ 2026 câu 13, Huế 2026 câu 14).
+
+### Luyện nghe
+
+1. **Hôm nay → Nghe DailyDictation** hoặc **Tiếng Anh → Luyện nghe** (`#english/listening`) nhúng [DailyDictation](https://dailydictation.com/) ngay trong trang. Chọn **Trang chủ**, **Kho bài nghe** hoặc một trong 6 bài gợi ý A1–A2. Nghe, gõ, bấm **Check** và **Replay** trong khung. Có thể mở toàn màn hình trên trình duyệt hỗ trợ hoặc **Mở tab mới**.
+2. Để ôn câu khó, chép câu đã gõ và đáp án từ **Full transcript** vào **Ghi lại câu khó**. Xem từ thiếu, thừa và cần sửa. Bấm **Lưu câu** để đưa câu vào **Ôn lại → Sổ nghe sai**. Bôi đen cụm rồi bấm **Lưu cụm đã chọn** hoặc bấm **Phân tích transcript** để chuyển đáp án gốc sang trang riêng.
+3. Mỗi bài gợi ý có nháp riêng. **Câu mới** xóa nháp hiện tại. Tích **Đã luyện bài này** để cập nhật **Tiến độ**. Khi quay lại sẽ mở bài gợi ý gần nhất. Study Hub không đọc câu trả lời, điểm hay thời gian bên trong khung DailyDictation.
+4. **Nghe từ/câu** (`#english/listening?source=words`) cho phép chọn tuần, bài hoặc từ đã lưu. Chọn **Nghe từ** hoặc **Nghe câu**, nghe thường hoặc chậm rồi gõ đáp án. Điểm tính theo lần đầu; vị trí và điểm lưu riêng theo bộ từ và chế độ. Trong bài Anh, bấm biểu tượng loa để nghe hoặc **Luyện nghe** để vào đúng bộ từ.
+5. **Tự nhập** (`#english/listening?source=custom`) dành cho câu tự soạn hoặc nguồn khác. Giọng đọc tiếng Anh của trình duyệt dùng để nghe lại câu và luyện từ vựng. Không cần micro hay khóa API.
+
+### Từ vựng · Smart Review
+
+- Mở **Hôm nay → Ôn từ vựng** hoặc **Tiếng Anh → Từ vựng** (`#english/vocabulary`). **Smart Review** mặc định bắt đầu bằng **Flashcard**. Có thể chọn thủ công từng dạng ở **Kiểu ôn**.
+
+| Dạng | Cách học |
+|---|---|
+| Flashcard | Nghe phát âm, nhớ nghĩa rồi nhấn **Space** hoặc **Hiện đáp án**. Xem nghĩa, Plain English, cấu trúc, ví dụ và nghe cả câu. |
+| Multiple Choice | Chọn một trong bốn nghĩa lấy từ kho thẻ. Xem đáp án và đối chiếu ngay với cách dùng đúng. |
+| Điền từ | Điền cụm bị ẩn trong câu. Nhấn **Enter** để so với cụm gốc. |
+| Active Recall · Việt → Anh | Nói bản tiếng Anh trước, có thể gõ nháp. So với câu mẫu theo cụm `/`. Cách nói khác vẫn có thể đúng. |
+| Tự đặt câu | Dùng từ đang ôn để nói một câu về chính mình, sau đó nghe và so với ví dụ. |
+
+- Sau khi xem đáp án, tự chấm bằng **1 · Again** (quên, quay về lật thẻ), **2 · Hard** (nghĩ lâu, giữ dạng), **3 · Good** (nhớ ngay) hoặc **4 · Easy** (dùng tự nhiên). Good và Easy tiến một bước trong Smart Review. Mỗi nút hiển thị khoảng ôn kế tiếp do FSRS tính với mục tiêu 90%. Chọn đáp án trắc nghiệm chưa ghi điểm FSRS.
+- Thanh tiến độ đếm số lượt đã chấm trong buổi. Ôn thẻ đến hạn trước, sau đó ưu tiên thẻ đã lưu và tuần đang học. Mỗi tài khoản được học **10 thẻ mới/ngày** theo giờ Việt Nam. Chỉ lần tự chấm đầu tiên của mỗi thẻ tính vào hạn mức. Lịch ôn dựng lại từ lịch sử đánh giá riêng của tài khoản.
+- **Kho thẻ** (`#english/vocabulary?deck=all`) tìm không dấu, lọc theo tuần hoặc nguồn kết hợp với **từ loại**, nghe từ và câu, lưu, sửa hoặc xóa thẻ cá nhân. Ví dụ: chọn **Tuần 6 → phrasal verb** để ôn *turn off* và hai cách dùng *pick up*. **Ôn tự do** giữ nhóm đã lọc và không đổi lịch FSRS.
+- Từ loại nằm cạnh phiên âm: **predict** · **v** (động từ) · /prɪˈdɪkt/. Mở đáp án để xem họ từ: *prediction (n), predictable (adj)*. Thẻ **n/v** xuất hiện cả khi lọc danh từ lẫn động từ.
+- Khi **Thêm thẻ** hoặc lưu từ bài nghe, em có thể chọn từ loại ngay hoặc lọc **Chưa phân loại** để bổ sung sau. Có sẵn ví dụ *keep me in the loop* (**idiom** · thành ngữ). Có thể bổ sung Plain English, cấu trúc và bản dịch để tập nói cả câu. Nếu thiếu bản dịch, Việt → Anh dùng nghĩa của từ.
+
+### Phân tích transcript
+
+Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.000 ký tự tiếng Anh hoặc bấm **Dùng ví dụ**. Trình duyệt chia lời thoại theo phần, mở rộng dạng viết tắt và cụm đã biên soạn, gợi ý mối quan hệ giữa các vế, ngắt nhịp `/` và đặt câu hỏi luyện nói. Chọn cụm tô màu để xem nghĩa hoặc bôi đen cụm bất kỳ trong một câu để lưu thẻ kèm ngữ cảnh. **Lịch sử phân tích** cho tìm, tiếp tục đúng phần và xóa bài; thẻ đã lưu độc lập với bài. Cả phân tích và ôn tập dùng dữ liệu cục bộ, không gọi Gemini. Văn bản, vị trí, thẻ và lịch sử ôn đồng bộ theo tài khoản và có trong **Tiến độ → Xuất JSON**.
+
+### Thời gian học trên Study Hub
+
+- **Hôm nay** hiển thị mục tiêu 60 phút/ngày, tổng từ thứ Hai và số ngày liên tiếp học ít nhất 1 phút. Trong **Tiến độ → Thời gian học**, chọn 7 hoặc 30 ngày, bấm vào một ngày để xem Tiếng Anh, Luyện nghe và Toán. Mốc nửa đêm theo giờ Việt Nam.
+- Thời gian chỉ được ghi nhận giữa hai thao tác học cách nhau **tối đa 90 giây** ở trang đang hiện và có tiêu điểm: cuộn bài, nhập câu trả lời, bấm kiểm tra, ôn bài hoặc nghe giọng đọc. Nếu hai thao tác cách nhau 5 phút, bỏ cả 5 phút. Chuyển tab hoặc cửa sổ sẽ ngắt lượt ngay. Mở web, rê chuột hay chạy đồng hồ 25 phút không tự cộng thời gian. Đọc lâu hoặc làm bài trên giấy có thể được ghi nhận ít hơn thực tế.
+- DailyDictation có thống kê riêng. Màn DailyDictation và tab ngoài không cộng giờ vào Study Hub. **Tiến độ → Luyện nghe** hiển thị số bài đã tự đánh dấu và số câu còn lưu trong sổ. Luyện từ vựng, câu tự nhập hoặc làm lại lỗi ngay trong Study Hub thuộc mục **Luyện nghe**.
+- Các khoảng đã xác nhận được gom để lưu sau 30 giây hoặc khi rời bài. Bản sao JSON có khóa `active:ngày:mã-lô` và các bộ `[giây bắt đầu, giây kết thúc, môn]` tính từ đầu ngày. Bấm biểu tượng đám mây để nhận thêm dữ liệu từ máy khác. Báo cáo chỉ tính một lần những giây trùng nhau giữa các tab và thiết bị.
 
 ## Chạy local
 
@@ -79,8 +119,13 @@ Mở [http://127.0.0.1:3001](http://127.0.0.1:3001). Dữ liệu SQLite trong vo
 
 - Giữ workflow trong `.antigravity/workflows/`. Thêm Markdown vào `english/lessons/week-NN-…` hoặc `math/lessons/week-NN-…`. Hỗ trợ cặp tệp ngay dưới tuần, `day-NN/`, các phần đánh số, `week-overview.md` và `homework/thu-4.md` đến `thu-7.md`. Khởi động lại server hoặc `docker compose restart app` sau khi cập nhật học liệu. Bản online cập nhật qua GitHub `main`.
 - Đường dẫn tương đối tính từ tệp Markdown. Chỉ những tài liệu được phân loại trong `src/content/catalog.js` mới vào gói web. Đề kiểm tra mới trong `assessments/` cần được duyệt trước khi thêm vào danh sách. Học liệu gốc vẫn là nguồn chuẩn.
-- Có thể đặt `id` ổn định trong YAML đầu tệp. Nếu đổi tên, khai báo `aliases` từ đường dẫn cũ sang mới và đặt `overrides[đường_dẫn_mới].originalPath` bằng đường dẫn đầu tiên trong `config/curriculum.json` để giữ khóa tiến độ sinh tự động. `overrides` cũng hỗ trợ `title`, `weekday` (1 = thứ hai), `rubric` gồm ba tiêu chí và `hints` theo mã bài. `config/leo.json` dùng khóa `tuần.ngày` hoặc `tuần`.
-- Bộ nghe lấy từ bảng có cột IPA trong `day-NN/01-knowledge.md` (100 dòng ở tuần 1–4). Với bài theo tuần, khai báo `words` ở `overrides` của `01-knowledge.md` như tuần 5–6 (mỗi tuần 5 mục). Mỗi mục có `term`, `ipa`, `meaningVi`, `example` bằng tiếng Anh và có thể thêm `wordFamily`. Giữ nguyên dạng từ trong câu, ví dụ từ gốc `health` nhưng trong câu là `unhealthy`.
+- Có thể đặt `id` ổn định trong YAML đầu tệp. Nếu đổi tên, đặt `overrides[đường_dẫn_mới].originalPath` bằng đường dẫn đầu tiên trong `config/curriculum.json` để giữ khóa tiến độ và tự chuyển hướng đường dẫn cũ. Khai báo thêm `aliases` cho các tên trung gian. Hai tệp tuần 6 cũ chuyển sang buổi 4, giữ khóa bài, nháp và bộ nghe. `overrides` cũng hỗ trợ `title`, `weekday` (1 = thứ hai), `rubric` gồm ba tiêu chí và `hints` theo mã bài. `config/leo.json` dùng khóa `tuần.ngày` hoặc `tuần`.
+- Bộ nghe lấy từ bảng có cột IPA trong `day-NN/01-knowledge.md` (125 dòng ở tuần 1–4 và 6). Ghi từ loại ngay trong ô từ gốc, ví dụ `**predict** *(v)*`, `**pick up** *(phrasal verb)*`, hoặc dùng cột `Type` riêng. Chọn theo nghĩa trong bài; ghi các từ liên quan ở cột `Word Family`. [Danh sách nhãn](public/js/word-types.js) dùng chung cho học liệu và thẻ cá nhân.
+- Với bài theo tuần, khai báo `words` ở `overrides` của `01-knowledge.md` như tuần 5. Mỗi mục có `term`, `pos`, `ipa`, `meaningVi`, `example` và có thể thêm `wordFamily`. Giữ nguyên dạng từ trong câu, ví dụ từ gốc `health` nhưng trong câu là `unhealthy`. Nhãn `pos` tách khỏi `term`, nên việc sửa từ loại không đổi mã thẻ, phát âm hay đáp án điền từ.
+- Bổ sung câu tập nói trong [english/flashcards/smart-review.md](english/flashcards/smart-review.md): `tuần.ngày` (hoặc `tuần`), từ gốc, Plain English, cấu trúc, câu mẫu chứa nguyên cụm và bản dịch. Dùng ` / ` giữa các cụm đọc, không ngắt giữa các từ của đáp án. Kho thẻ được tạo tại `/api/vocabulary`; ID phụ thuộc mã bài và từ, không phụ thuộc thứ tự bảng hoặc câu mẫu.
+- Đề mới: dùng YAML `quiz: 20` (số câu tự chấm), `written: 10` (nếu có tự luận) và `minutes: 45`. Viết `#### Question 1`, nội dung và bốn dòng `- A. ...` đến `- D. ...`. Sau `## ĐÁP ÁN` đặt lời giải dạng `- **Câu 1: B** Vì ...` trong `<details>`. Câu True/False dùng `T` hoặc `F` và không cần liệt kê hai lựa chọn. Đánh số liên tiếp, xếp tự luận sau phần trắc nghiệm. Build kiểm tra số câu, lựa chọn, lời giải và đối chiếu bảng đáp án nếu có.
+- Bài tập chia theo buổi: xem [mẫu buổi 1](english/lessons/week-06-future-tech-linearthinking/day-01/02-exercises.md). Khai báo `quiz: { p1: 5, p4: 2 }` và `dictation: dd-451` trong YAML. Mỗi `## Part N` có một `<details>` riêng. Chỉ phần có mã trong `quiz` được chấm tự động.
+- Chọn bài DailyDictation trong `config/dailydictation.json`. `path` là phần giữa `/exercises/` và `/listen-and-type` của bài hội thoại hoặc truyện ngắn. Số cuối đường dẫn là mã lưu tiến độ, ví dụ `.451` → `dd-451`.
 - Tuần 7 Toán ghi 6 bài trên lớp ở tổng quan nhưng có 14 bài trong tệp chính. Website giữ đủ, phân biệt với 8 bài về nhà. Với tài liệu OCR lỗi, dùng **Mở PDF gốc**.
 
 ```bash
@@ -125,7 +170,9 @@ Chỉ khi `$sha` đúng là commit cần phát hành và chưa có build cho SHA
 
 Worker `studyhub` sử dụng D1 `studyhub-progress`. Mọi request đi qua Worker trước Static Assets; Worker xác minh JWT, hostname và tài khoản. Preview URL bị tắt. `ACCESS_AUD` trong `cloudflare.config.ts` phải khớp với ứng dụng Cloudflare Access **Study Hub** trên đúng hostname `studyhub.thangvo.workers.dev`. Khi chuyển ứng dụng Access, phối hợp đổi hostname với lần phát hành Worker tương ứng; khác audience sẽ trả về 403.
 
-**Study Hub** dùng hai chính sách Allow: **Cloudflare account members** và **Study Hub - Bum** (đúng địa chỉ email, yêu cầu One-time PIN). Chỉ gắn chính sách của Bum vào **Study Hub**. Quản lý địa chỉ trong Access, không lưu email trong mã nguồn. Để thu hồi quyền, gỡ chính sách của Bum khỏi ứng dụng và thu hồi phiên đăng nhập của người học.
+Để vào [Study Hub](https://studyhub.thangvo.workers.dev), Bum chọn **Google ・ Study Hub** rồi chọn tài khoản Google đã được cấp quyền. Nếu cần, nhập cùng địa chỉ email và chọn **Send login code** để nhận mã dùng một lần.
+
+Ứng dụng Access **Study Hub** dùng ba chính sách Allow: **Cloudflare account members**, **Study Hub - Bum (Google)** và **Study Hub - Bum** (One-time PIN). Hai chính sách của Bum đều giới hạn đúng địa chỉ email và phương thức đăng nhập tương ứng, chỉ gắn vào ứng dụng này. Quản lý email và thông tin OAuth trong Access, không lưu vào mã nguồn. Để thu hồi quyền, gỡ cả hai chính sách của Bum và thu hồi phiên đăng nhập của người học.
 
 Sau khi `npm ci`, dùng CLI `cf` (có thể thay `cf` bằng `npx cf`). Khi có migration mới, thử `cf d1 migrations apply <id-D1-trong-cloudflare.config.ts> --local` trước, rồi mới áp dụng cùng lệnh bỏ `--local` cho D1 thật. Không cần migration khi chỉ thêm bài.
 

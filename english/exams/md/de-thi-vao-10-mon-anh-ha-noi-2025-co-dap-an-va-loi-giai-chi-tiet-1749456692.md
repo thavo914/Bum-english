@@ -1,3 +1,10 @@
+---
+quiz: 40
+minutes: 60
+---
+<details>
+<summary>Thông tin đề thi · Mã 011</summary>
+
 **SỞ GIÁO DỤC VÀ ĐÀO TẠO**
 
 **KỲ THI TUYỂN SINH VÀO LỚP 10 THPT**
@@ -24,17 +31,25 @@ Lưu ý: - Thí sinh làm bài vào Phiếu trả lời trắc nghiệm và khô
 
 - Giám thị coi thi không giải thích gì thêm.
 
+</details>
+
 *Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other*
 
 three in pronunciation in each of the following questions.
 
 **Question 1.**
 
-A. beloved
+A. belov<u>ed</u>
+B. develop<u>ed</u>
+C. touch<u>ed</u>
+D. focus<u>ed</u>
 
 **Question 2.**
 
-A. fashion
+A. f<u>a</u>shion
+B. <u>a</u>ncient
+C. <u>a</u>ngel
+D. d<u>a</u>nger
 
 *Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.*
 
@@ -68,7 +83,8 @@ D. encourage
 A. I think I should join something else.
 B. That club is too hard for them to try.
 
-C. Don’t give up! You’ll have another chance. D. Maybe you should try something more challenging.
+C. Don’t give up! You’ll have another chance.
+D. Maybe you should try something more challenging.
 
 **Question 7.** Her daughter didn’t ______ eat chips when she was younger.
 
@@ -106,10 +122,16 @@ of primary stress in each of the following questions.
 **Question 11.**
 
 A. electrical
+B. delivery
+C. diversity
+D. generation
 
 **Question 12.**
 
 A. culture
+B. event
+C. distance
+D. value
 
 *Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct*
 
@@ -144,18 +166,30 @@ availability.
 **Question 13.**
 
 A. in
+B. of
+C. at
+D. on
 
 **Question 14.**
 
 A. much of
+B. little of
+C. a few
+D. a lot
 
 **Question 15.**
 
 A. performance
+B. entrance
+C. allowance
+D. instance
 
 **Question 16.**
 
 A. wider
+B. bigger
+C. lesser
+D. further
 
 *Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions*
 
@@ -217,26 +251,44 @@ influence on teenagers.
 **Question 19.**
 
 A. do music has
+B. does music have
+C. does music has
+D. do music have
 
 **Question 20.**
 
 A. with others whom
+B. with others
+C. with others who
+D. whom with others
 
 **Question 21.**
 
 A. Therefore
+B. Besides
+C. However
+D. Moreover
 
 **Question 22.**
 
 A. hurt also can
+B. hurt can also
+C. can also hurt
+D. also hurt can
 
 **Question 23.**
 
 A. play
+B. run
+C. send
+D. ought
 
 **Question 24.**
 
 A. ought
+B. shouldn’t
+C. ought not
+D. should
 
 *Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original*
 
@@ -427,8 +479,12 @@ C. at items closely, touch them, and even try them on
 D. through hundreds of products and order them with a few clicks
 
 **Question 37.** ______
-Question 38. ______
-Question 39. ______ Question 40. _______
+
+**Question 38.** ______
+
+**Question 39.** ______
+
+**Question 40.** ______
 
 ---
 **------------------- HẾT -------------------**
@@ -453,5 +509,48 @@ Thực hiện: Ban chuyên môn Loigiaihay.com
 | 11. D | 12. B | 13. D | 14. C | 15. A | 16. D | 17. A | 18. C | 19. B | 20. C |
 | 21. C | 22. C | 23. A | 24. D | 25. B | 26. A | 27. C | 28. B | 29. B | 30. A |
 | 31. D | 32. C | 33. B | 34. D | 35. B | 36. C | 37. B | 38. C | 39. D | 40. A |
+
+### Giải thích trắc nghiệm
+
+- **Câu 1: A** *Beloved* (yêu dấu) có đuôi /ɪd/. Trong *developed, touched, focused*, đuôi -ed đọc /t/ sau âm vô thanh.
+- **Câu 2: A** Chữ *a* trong *fashion* đọc /æ/. Trong *ancient, angel, danger*, âm đó là /eɪ/.
+- **Câu 3: B** Mẫu *two of the + so sánh nhất + danh từ số nhiều* chọn hai lễ hội trong nhóm nổi tiếng nhất.
+- **Câu 4: C** Marie học tiếng Pháp tự nhiên qua giao tiếp: *picked up French*. *Brought up* là nuôi nấng hoặc nêu vấn đề.
+- **Câu 5: A** Sau *words of* cần danh từ. *Encouragement* là sự động viên; *encourage* là động từ.
+- **Câu 6: C** Emily buồn vì phỏng vấn không tốt. *Don’t give up!* động viên bạn thử lại khi có cơ hội.
+- **Câu 7: C** Đã có *didn’t* nên dùng nguyên mẫu: *didn’t use to eat*. Không chia quá khứ hai lần.
+- **Câu 8: D** Một trong những sự kiện cụ thể của công ty: *one of the events*. *A/an* không đứng trước danh từ số nhiều.
+- **Câu 9: B** Lịch thi đã ấn định dùng hiện tại đơn. *Our English test* số ít → *starts*, dù sự kiện diễn ra thứ Hai tới.
+- **Câu 10: D** Chủ ngữ *the cost* số ít → *if the cost decreases*. Kết quả dự đoán: *more people will use it*.
+- **Câu 11: D** *Generation* nhấn âm ba (gene-RA-tion). *Electrical, delivery, diversity* đều nhấn âm hai.
+- **Câu 12: B** *Event* nhấn âm hai. *Culture, distance, value* nhấn âm đầu.
+- **Câu 13: D** Ngày cụ thể dùng *on July 20th*. Nếu chỉ có tháng thì mới dùng *in July*.
+- **Câu 14: C** *Questions* là danh từ đếm được số nhiều. *A few questions* nghĩa là một vài câu hỏi; *a lot* còn thiếu *of*.
+- **Câu 15: A** Bạn học nhận xét cách em thể hiện trong phỏng vấn: *comment on your performance*.
+- **Câu 16: D** *For further information* là cụm thường dùng cuối thông báo, nghĩa là “để biết thêm thông tin”.
+- **Câu 17: A** Câu đầu phải bao quát nhiều lợi ích của giao tiếp trực tiếp. *It* ở câu sau thay cho *face-to-face communication*.
+- **Câu 18: C** *These non-verbal signals* nối với ánh mắt, cử chỉ (b). *Also* thêm lợi ích về quan hệ (a), rồi (c) giải thích vì sao gần gũi hơn.
+- **Câu 19: B** Câu hỏi với danh từ không đếm được *music*: **does music have ...?** Sau *does* không dùng *has*.
+- **Câu 20: C** *Connect with others* = kết nối với người khác. *Who* làm chủ ngữ cho *like the same music*.
+- **Câu 21: C** Đoạn chuyển từ tác dụng tốt sang nguy cơ. *However* chỉ sự đối lập; *besides* và *moreover* lại bổ sung cùng chiều.
+- **Câu 22: C** Đặt *also* giữa động từ khuyết thiếu và động từ chính: *can also hurt* = cũng có thể gây hại.
+- **Câu 23: A** Cụm *play an important role in* nghĩa là đóng vai trò quan trọng trong việc gì.
+- **Câu 24: D** Lời khuyên tích cực dùng *should talk*. Nếu chọn *ought* thì phải thêm *to*.
+- **Câu 25: B** *Remind us of ...* = *make us remember ...*. Cả hai cách đều diễn tả ảnh gợi lại kỷ niệm.
+- **Câu 26: A** Đổi về lời trực tiếp của Linh: *she* → *I*, *there* → *here*, *had to* → *Do I have to ...?*
+- **Câu 27: C** *Look forward to* kết thúc bằng giới từ *to*, nên sau đó là *presenting*, không phải *present*.
+- **Câu 28: B** *The contestant* là một người. Cả động từ trong mệnh đề *who guesses* và động từ chính *stays* đều thêm đuôi số ít.
+- **Câu 29: B** Thông báo có giá cho túi nhựa: khách phải trả tiền nếu lấy túi, không phải túi miễn phí.
+- **Câu 30: A** Emma nhờ người nhận báo cho huấn luyện viên rằng mình vắng. Lịch nha sĩ chỉ giải thích lý do.
+- **Câu 31: D** *Boost your self-confidence* là tăng sự tự tin, gần nghĩa *improve*. Các từ còn lại diễn tả giảm hoặc làm xấu đi.
+- **Câu 32: C** Cả bài nói cách ngôn ngữ kết nối mọi người và thay đổi qua thời gian. Ngôn ngữ ký hiệu chỉ là một ví dụ.
+- **Câu 33: B** Đề hỏi **trái nghĩa**. *Indispensable* là không thể thiếu; *unimportant* là không quan trọng.
+- **Câu 34: D** *Very different from* trong bài tương ứng với *differs from*. Ba đáp án kia đều nói giống nhau.
+- **Câu 35: B** Đọc câu bắt đầu bằng *When a language dies*: mất ngôn ngữ cũng làm mất một phần văn hóa và lịch sử.
+- **Câu 36: C** Dẫn chứng *hand movements and facial expressions* khớp với dùng tay và nét mặt để truyền đạt ý nghĩa.
+- **Câu 37: B** Cần câu giới thiệu nhiều loại cửa hàng trước khi bài liệt kê nơi mua sắm mà từng nhóm yêu thích.
+- **Câu 38: C** Ghép *look at items closely*. Chạm và thử đồ là lợi ích của mua tại cửa hàng, khớp ví dụ quần áo ngay sau đó.
+- **Câu 39: D** Ghép *look through hundreds of products*. Chi tiết đặt hàng bằng vài cú nhấp chuột phù hợp mua trực tuyến.
+- **Câu 40: A** *However* báo hiệu bất lợi. Không thể sờ hay thử hàng là bất lợi đầu tiên, sau đó mới đến giao hàng chậm.
 
 </details>

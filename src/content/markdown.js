@@ -105,7 +105,8 @@ export function render(text, file, files, report = () => {}, check = false) {
 export function vocabulary(body, report) {
   const table = new Marked().lexer(body).find(t => t.type === 'table' && t.header.some(cell => /IPA/i.test(cell.text)));
   if (!table) return [];
-  const columns = { term: /^(?:base )?word$|Từ gốc/i, ipa: /IPA/i, meaningVi: /meaning|nghĩa/i,
+  const columns = { term: /^(?:base )?word$|Từ gốc/i, pos: /^(?:type|pos|part of speech)$|loại từ|từ loại/i,
+    ipa: /IPA/i, meaningVi: /meaning|nghĩa/i,
     example: /example|ví dụ/i, wordFamily: /word family/i };
   return table.rows.map(row => {
     const word = {};
@@ -113,8 +114,33 @@ export function vocabulary(body, report) {
       const i = table.header.findIndex(cell => match.test(plain(cell.text)));
       if (i >= 0) word[key] = plain(row[i].text);
     }
-    word.term = word.term?.replace(/\s*\([^()]+\)$/, '');
+    // Lessons use either "**predict** *(v)*" or a separate Type column.
+    // The label is never part of the spoken term, card ID or cloze answer.
+    const inline = word.term?.match(/\s*\(([^()]+)\)$/);
+    if (inline) word.term = word.term.slice(0, inline.index);
+    const type = word.pos?.match(/^\(([^()]+)\)/)?.[1] || word.pos || inline?.[1];
+    if (type) {
+      const pos = type.trim().toLowerCase();
+      word.pos = pos === 'phr v' ? 'phrasal verb' : pos === 'v - past' ? 'v' : pos === 'v/n' ? 'n/v' : pos;
+    }
     if (!word.term || !word.meaningVi || !word.example) report(row[0].text, 'Dòng từ vựng thiếu trường');
     return word;
   });
+}
+
+// A term may be taught in more than one lesson with a different sense or pattern.
+export function reviewExamples(body) {
+  const examples = new Map();
+  for (const table of new Marked().lexer(body).filter(t => t.type === 'table')) {
+    for (const row of table.rows) {
+      const [session, term, plainEn, pattern, sentence, exampleVi] = row.map(cell => plain(cell.text));
+      const key = `${session}:${term?.toLowerCase()}`;
+      if (row.length !== 6 || !session || !term || !plainEn || !pattern || !exampleVi ||
+          !sentence.toLowerCase().includes(term.toLowerCase()) || examples.has(key)) {
+        throw Error(`Smart Review · ${key}: kiểm tra dòng trùng, các cột và từ cần điền trong câu mẫu`);
+      }
+      examples.set(key, { plain: plainEn, pattern, sentence, exampleVi });
+    }
+  }
+  return examples;
 }

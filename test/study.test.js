@@ -5,10 +5,14 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { catalog } from '../src/content/catalog.js';
 import { render } from '../src/content/markdown.js';
+import { quizSection } from '../src/content/quiz.js';
 import { progress } from '../src/domain/progress.js';
 import { route } from '../src/domain/routes.js';
 import { dayKey, schedule, fold } from '../public/js/common.js';
 import { compareDictation } from '../public/js/dictation.js';
+import { analyzePart, glossary as transcriptWords, phrasePattern, selectedPhrase, transcriptParts } from '../public/js/language.js';
+import { isWordType } from '../public/js/word-types.js';
+import { gapFeedback, question, reviewMaterial, reviewQueue, reviewStage } from '../public/js/review.js';
 
 const built = new Map();
 const { manifest, warnings } = catalog({ output(file, data) {
@@ -30,9 +34,6 @@ test('Reads day pairs, weekly exceptions and real homework; no answer duplicates
   const health = built.get(w4.id).words.find(w => w.term === 'health');
   assert.match(health.wordFamily, /unhealthy/);
   assert.match(health.example, /unhealthy/);
-  const w6 = docs.find(d => d.subject === 'english' && d.kind === 'exercises' && d.week === 6);
-  assert.equal(w6.steps.length, 5);
-  assert.match(built.get(w6.id).fragments.p2.html, /How to Keep in Shape[\s\S]+Extraordinary Animal Migrations/);
   const math = docs.filter(d => d.subject === 'math' && d.week <= 7);
   assert.equal(math.filter(d => d.week === 3 && d.kind === 'lesson').length, 4);
   const assignments = math.filter(d => d.kind === 'homework');
@@ -49,9 +50,78 @@ test('Reads day pairs, weekly exceptions and real homework; no answer duplicates
   assert.ok(new Set(docs.map(d => d.topic).filter(Boolean)).size >= 12);
 });
 
+test('Week 6 has five sessions, keeps the previous study keys and links to the real reading passage', () => {
+  const lessons = docs.filter(d => d.subject === 'english' && d.week === 6 && d.kind === 'knowledge');
+  assert.deepEqual(lessons.map(d => d.day), [1, 2, 3, 4, 5]);
+  const vocab = lessons.map(d => built.get(d.id).words.map(w => w.term));
+  const targets = new Set(vocab.slice(0, 4).flat());
+  assert.equal(targets.size, 20);
+  assert.ok(vocab[4].every(term => targets.has(term)));
+  for (const lesson of lessons) {
+    const exercises = docs.find(d => d.sessionId === lesson.sessionId && d.kind === 'exercises');
+    const { fragments, leo, rubric, dictation } = built.get(exercises.id);
+    assert.deepEqual(exercises.steps.map(s => s.id), ['p1', 'p2', 'p3', 'p4', 'p5']);
+    assert.equal(fragments.p1.quiz.questions.length, 5);
+    assert.equal(fragments.p4.quiz.questions.length, 2);
+    assert.match(fragments.p2.answer, /<details>/);
+    assert.doesNotMatch(fragments.p2.answer, /Câu 1:/);
+    assert.equal(leo.length, 3);
+    assert.equal(rubric.length, 3);
+    assert.ok(manifest.daily.some(d => d.id === dictation));
+  }
+  const legacy = 'english/lessons/week-06-future-tech-linearthinking/';
+  assert.equal(lessons[3].id, 'english-6cee983822f95ccf374b');
+  assert.equal(manifest.aliases[legacy + '01-knowledge.md'], lessons[3].id);
+  assert.equal(manifest.aliases[legacy + '02-exercises.md'], 'english-544464ee178f33b2cebf');
+  const [, paper, section] = built.get(lessons[3].id).html.match(/#read\/([^?"]+)\?at=([^"]+)/);
+  assert.ok(built.get(paper).html.includes(`id="s-${section}"`));
+  const assessment = built.get(docs.find(d => d.path.endsWith('/test-week-06.md')).id);
+  assert.equal(assessment.minutes, 45);
+  assert.equal(assessment.quiz.questions.length, 20);
+  assert.match(assessment.html, /<ol start="29">/);
+  assert.match(assessment.quiz.solutions, /Bus E2 leaves at 7:45/);
+});
+
+test('Exam compilation keeps passages, signs, phonetics, shared choices and separate written sections', () => {
+  const papers = docs.filter(d => d.subject === 'english' && ['exam', 'assessment'].includes(d.kind));
+  for (const paper of papers) {
+    const { quiz, html } = built.get(paper.id);
+    assert.ok(quiz?.questions.length, paper.path);
+    assert.doesNotMatch(html, /<h2[^>]*>[^<]*ĐÁP ÁN|Giải thích trắc nghiệm/);
+    assert.equal([...html.matchAll(/data-question=/g)].length, quiz.questions.length);
+    for (const q of quiz.questions) {
+      assert.ok(q.options[('TF'.includes(q.correct) ? 'TF' : 'ABCD').indexOf(q.correct)]);
+      assert.match(q.explanation, /[À-ỹ]/u, `${paper.path}: câu ${q.number}`);
+    }
+  }
+  const read = name => built.get(papers.find(d => d.path.includes(name)).id);
+  assert.doesNotMatch(JSON.stringify(read('placement-test').quiz.questions.map(q => q.options)), / chon\)| [+\-?]/);
+  const hanoi = read('ha-noi-2025');
+  assert.match(hanoi.quiz.questions[0].options[0], /<u>ed<\/u>/);
+  assert.match(hanoi.html, /data-question="29"[^]*?<img[^]*?\/api\/media/);
+  assert.match(hanoi.html, /Items are then delivered/);
+  for (const q of hanoi.quiz.questions.slice(36)) assert.match(q.options[3], /hundreds of products/);
+  const saigon = read('ho-chi-minh-2026');
+  assert.deepEqual(saigon.quiz.questions[22].options, ['True', 'False']);
+  assert.equal(saigon.quiz.questions[22].correct, 'F');
+  assert.match(saigon.html, /Brenda wishes she/);
+  assert.match(saigon.quiz.solutions, /had her own locker/);
+  const cantho = read('can-tho-2026');
+  assert.equal(cantho.quiz.questions.length, 28);
+  assert.match(cantho.html, /B. PHẦN TỰ LUẬN/);
+  assert.match(cantho.quiz.questions[12].explanation, /bảng cuối PDF/i);
+});
+
+test('Compilation fails instead of silently grading a missing option or mismatched key', () => {
+  const compile = (source, solutions) => quizSection({ path: 'test.md' }, 'main', source, solutions, 1, s => s);
+  const solution = '- **Câu 1: A** Vì đây là kế hoạch.';
+  assert.throws(() => compile('#### Question 1\n- A. planned', solution), /phương án câu 1/);
+  assert.throws(() => compile('#### Question 1', `${solution}\n| 1. C |`), /không khớp bảng/);
+});
+
 test('Listening uses lesson vocabulary and curated weekly examples, not arbitrary bold phrases', () => {
   const decks = docs.filter(d => d.wordCount && d.week <= 6);
-  assert.equal(decks.length, 22);
+  assert.equal(decks.length, 26);
   for (const d of decks) {
     assert.equal(d.subject, 'english');
     assert.equal(d.kind, 'knowledge');
@@ -59,9 +129,84 @@ test('Listening uses lesson vocabulary and curated weekly examples, not arbitrar
     assert.equal(words.length, d.wordCount);
     assert.ok(words.every(w => w.term && w.example && w.meaningVi && w.ipa), d.path);
   }
-  const w6 = built.get(decks.find(d => d.week === 6).id).words;
+  const w6 = built.get(decks.find(d => d.week === 6 && d.day === 4).id).words;
   assert.equal(w6.length, 5);
   assert.match(w6.find(w => w.term === 'pick up').example, /pick up the phone/);
+});
+
+test('Target types follow the lesson sense and stay out of the term, review key and word family', () => {
+  const bank = manifest.vocabulary;
+  for (const w of [...bank.map(c => c.word), ...transcriptWords]) assert.ok(isWordType(w.pos), w.term);
+  const first = term => bank.find(c => c.word.term === term);
+  const predict = first('predict');
+  assert.equal(predict.id, 'a562bb03a12445be8091');
+  assert.equal(predict.word.pos, 'v');
+  assert.equal(predict.word.wordFamily, 'prediction (n), predictable (adj)');
+  assert.equal(reviewMaterial(predict).gap, 'I ______ that our team will win.');
+  for (const [term, pos] of Object.entries({
+    health: 'n', care: 'n/v', scored: 'v', empty: 'adj', usually: 'adv', 'set up': 'phrasal verb',
+    'run out of': 'phrasal verb', 'in person': 'adv phrase', 'count me in': 'idiom', 'save energy': 'collocation'
+  })) assert.equal(first(term).word.pos, pos, term);
+  assert.deepEqual(bank.filter(c => c.word.term === 'challenge').map(c => c.word.pos), ['n', 'n/v']);
+});
+
+test('Each lesson card has one unambiguous choice and a bilingual prompt for the exact target', () => {
+  const deck = manifest.vocabulary.map(c => ({ ...c, ...reviewMaterial(c) }));
+  for (const card of deck) {
+    const term = card.word.term;
+    assert.ok(card.pattern && card.plain && card.exampleVi && card.sentence.includes(' / '), term);
+    assert.ok(card.gap?.includes('______') && !phrasePattern(term).test(card.gap), term);
+    assert.ok(!phrasePattern(term).test(card.exampleVi), term);
+    const { choices } = question(card, deck, 'choice');
+    assert.equal(choices.length, 4);
+    assert.equal(new Set(choices.map(c => c.text)).size, 4);
+    assert.equal(new Set(choices.map(c => c.term)).size, 4);
+    assert.deepEqual(choices.filter(c => c.correct).map(c => c.text), [card.plain]);
+  }
+  const meanings = deck.filter(c => c.word.term === 'pick up').map(c => c.plain);
+  assert.match(meanings[0], /lift/);
+  assert.match(meanings[1], /someone/);
+  assert.match(deck.find(c => c.word.term === 'health').gap, /your ______/);
+  assert.match(gapFeedback('  RUN   OUT of!', 'run out of'), /Đúng/);
+  assert.match(gapFeedback('pick', 'pick up'), /pick up/);
+});
+
+test('Smart Review advances on Good/Easy, holds on Hard and steps back after Again even on reload', () => {
+  const cards = manifest.vocabulary.slice(-8).map(c => ({ ...c, ...reviewMaterial(c) }));
+  const card = cards[0], log = [];
+  const form = rating => {
+    if (rating) log.push([Date.now() + log.length, rating]);
+    return question({ ...card, stage: reviewStage(log) }, cards, 'smart');
+  };
+  assert.equal(form().type, 'flashcard');
+  assert.equal(form(3).type, 'choice');
+  assert.equal(form(2).type, 'choice');
+  assert.equal(form(4).type, 'gap');
+  assert.equal(form(3).text, card.exampleVi);
+  assert.equal(form(3).type, 'speak');
+  assert.equal(form(4).type, 'speak');
+  assert.equal(form(1).type, 'flashcard');
+  const own = { word: { term: 'turn off', meaningVi: 'tắt', example: 'Turn it off.' }, stage: 2 };
+  Object.assign(own, reviewMaterial(own));
+  assert.equal(question(own, cards, 'smart').text, 'tắt');
+  assert.equal(question(own, [], 'choice').type, 'flashcard');
+  assert.equal(question(own, cards, 'choice').choices.length, 4);
+});
+
+test('Due reviews outrank new cards even at the daily cap or with a missing gap; Vietnam midnight resets the cap', () => {
+  const now = new Date('2026-12-23T16:59:59Z');
+  const logs = Array.from({ length: 10 }, () => [[+now - 60000, 2]]);
+  logs[0].push([+now, 3]);
+  const due = { state: { reps: 1, due: new Date(+now - 1) } };
+  const fresh = { state: { reps: 0 }, origin: { week: 6 }, gap: 'A _____' };
+  const queue = reviewQueue([fresh, due], logs, 6, 10, now, 'gap');
+  assert.equal(queue.card, due);
+  assert.equal(queue.ratings, 11);
+  assert.equal(queue.remaining, 1);
+  assert.equal(reviewQueue([fresh], logs, 6, 10, now).card, undefined);
+  const tomorrow = reviewQueue([fresh], logs, 6, 10, new Date(+now + 1000));
+  assert.equal(tomorrow.card, fresh);
+  assert.equal(tomorrow.fresh, 0);
 });
 
 test('Dictation keeps later matches aligned and distinguishes missing, extra and substituted words', () => {
@@ -75,9 +220,50 @@ test('Dictation keeps later matches aligned and distinguishes missing, extra and
   assert.deepEqual(compareDictation('She had a snack', 'She had had a snack').missing, ['had']);
 });
 
+test('Transcript keeps speakers, conditions and original wording across captions and sound blocks', () => {
+  const dialogue = `00:12 Leo: If you turn off
+the screen, you’ll save energy.
+Bum: I can't turn off the computer right now!
+Leo: We might be late unless the bus comes soon.`;
+  const [part] = transcriptParts(dialogue);
+  const { lines, glossary, tip, ideas } = analyzePart(part, manifest.vocabulary.map(c => c.word));
+  assert.equal(lines[0].label, '00:12 Leo: ');
+  assert.equal(lines[0].simple, 'If you turn off the screen, you will save energy.');
+  assert.match(lines[1].simple, /cannot turn off/);
+  assert.match(lines[2].simple, /might be late unless/);
+  assert.match(tip, /Unless/);
+  assert.deepEqual(ideas, [['Điều kiện (unless)', 'the bus comes soon.'], ['Kết quả', 'We might be late']]);
+  const indirect = analyzePart(transcriptParts("Don't you know if the bus is late?")[0], []);
+  assert.equal(indirect.lines[0].simple, "Don't you know if the bus is late?");
+  assert.match(indirect.tip, /liệu/);
+  for (const line of lines) assert.equal(line.chunked.replaceAll(' / ', ' '), line.original);
+  assert.equal(glossary.filter(g => g.quote === 'turn off').length, 1);
+  assert.ok(glossary.some(g => g.quote === 'save energy'));
+  assert.ok(!glossary.some(g => g.quote === 'energy'));
+  assert.ok(!phrasePattern('health').test('unhealthy'));
+  assert.ok(phrasePattern('C++').test('I like C++.'));
+  const last = dialogue.lastIndexOf('turn off');
+  assert.deepEqual(selectedPhrase(dialogue, last, last + 8),
+    { term: 'turn off', example: "I can't turn off the computer right now!" });
+});
+
+test('Long transcripts split without dropping text and a selected phrase keeps its local context', () => {
+  const text = ('We practise after school. '.repeat(90) + 'I want to play with my friends on the football team today.').trim();
+  const parts = transcriptParts(text);
+  assert.ok(parts.length > 1);
+  assert.equal(parts.flat().map(l => l.original).join(' '), text);
+  const pos = text.lastIndexOf('my friends');
+  assert.equal(selectedPhrase(text, pos, pos + 10).example, 'I want to play with my friends on the football team today.');
+  assert.equal(selectedPhrase('A / long / run.', 0, 14).term, 'A long run');
+});
+
 test('Every generated internal link resolves, private files and direct asset paths do not', async () => {
   const read = url => route({ url: new URL(url, 'http://localhost'), method: 'GET',
     asset: p => p, manifest: { ...manifest, assets: [] } });
+  const bank = await (await read('/api/vocabulary')).json();
+  assert.equal(bank.length, 130);
+  assert.equal(new Set(bank.map(c => c.id)).size, bank.length);
+  for (const card of bank) assert.ok(built.get(card.docId).words.some(w => w.term === card.word.term));
   for (const d of docs) {
     assert.equal(await read('/api/document?id=' + d.id), `/_library/docs/${d.id}.json`);
     const { html } = built.get(d.id);
@@ -155,7 +341,8 @@ test('SQLite persists by key across restarts, retries are idempotent and stale e
   let db = open();
   t.after(() => { db.close(); fs.rmSync(root, { recursive: true, force: true }); });
   db.exec(fs.readFileSync('migrations/0001_progress.sql', 'utf8'));
-  const run = (act, data, owner = 'learner') => progress(act, data, { docs, owner, query: (sql, ...args) => db.prepare(sql).all(...args) });
+  const run = (act, data, owner = 'learner') => progress(act, data, { docs, daily: manifest.daily, vocabulary: manifest.vocabulary,
+    owner, query: (sql, ...args) => db.prepare(sql).all(...args) });
   const { scope } = await (await run('progress', {})).json();
   const write = (key, value, baseRevision = 0) => ({ scope, key, value, baseRevision, mutationId: crypto.randomUUID() });
   const key = `draft:${homework.id}:b7`;
@@ -169,9 +356,46 @@ test('SQLite persists by key across restarts, retries are idempotent and stale e
   assert.equal((await run('sync', write(`draft:${inClass.id}:b7`, '270 km'))).status, 200);
   assert.equal((await run('sync', write(`star:${inClass.id}:b7:4`, true))).status, 400);
   assert.equal((await run('sync', write(`star:${homework.id}:b7:1`, true))).status, 200);
+  const paper = docs.find(d => d.path.includes('ho-chi-minh-2026') && d.subject === 'english');
+  const quiz = `quiz:${paper.id}:main`;
+  const attempt = { choices: 'A'.repeat(22) + 'FT--BC', submitted: true };
+  for (const bad of [{ ...attempt, choices: 'A'.repeat(28) }, { ...attempt, choices: 'F'.repeat(28) },
+    { ...attempt, choices: 'A' }, { ...attempt, submitted: 'true' }, { ...attempt, score: 100 }]) {
+    assert.equal((await run('sync', write(quiz, bad))).status, 400);
+  }
+  assert.equal((await run('sync', write(`quiz:${inClass.id}:b7`, attempt))).status, 400);
+  assert.equal((await run('sync', write(quiz, attempt))).status, 200);
   const entry = { answer: 'pick up', attempt: 'pick', corrected: false };
   const id = crypto.randomUUID();
+  const personal = `word:personal:${id}`, word = { term: 'kick off', meaningVi: 'bắt đầu trận đấu' };
+  assert.equal((await run('sync', write(personal, word))).status, 200);
+  for (const pos of ['unknown', 'constructor', ['n'], 'phr v']) {
+    assert.equal((await run('sync', write(personal, { ...word, pos }, 1))).status, 400);
+  }
+  const typed = { ...word, pos: 'phrasal verb' };
+  assert.equal((await run('sync', write(personal, typed, 1))).status, 200);
   const dict = `dictation:dictation:${id}`;
+  const active = `active:2026-12-23:${id}`;
+  assert.equal((await run('sync', write(active, [[0, 91, 'math']]))).status, 400);
+  assert.equal((await run('sync', write(active, [[0, 50, 'math'], [40, 60, 'english']]))).status, 400);
+  assert.equal((await run('sync', write(active, [[0, 30, 'daily']]))).status, 400);
+  assert.equal((await run('sync', write(`active:2026-02-30:${id}`, [[0, 10, 'math']]))).status, 400);
+  assert.equal((await run('sync', write('daily:current', 'https://other.invalid/'))).status, 400);
+  assert.equal((await run('sync', write('daily:dd-451:done', 'yes'))).status, 400);
+  assert.equal((await run('sync', write('daily:dd-451:draft', { attempt: 'Hi', answer: 'a'.repeat(1201) }))).status, 400);
+  assert.equal((await run('sync', write(`dictation:dd-999999:${id}`, entry))).status, 400);
+  const transcript = `transcript:${id}`, source = { text: 'Can I have the menu?', source: 'dd-1400', part: 0 };
+  for (const payload of [{ ...source, text: 'x'.repeat(8001) }, { ...source, source: 'dd-1234' },
+    { ...source, part: -1 }, { ...source, html: 'no' }]) {
+    assert.equal((await run('sync', write(transcript, payload))).status, 400);
+  }
+  assert.equal((await run('sync', write(transcript, source))).status, 200);
+  const review = `review:${manifest.vocabulary[0].id}`, log = [[Date.now(), 2]];
+  for (const bad of [[], [[100, 5]], [[100, 1], [99, 2]], { due: 42 }]) {
+    assert.equal((await run('sync', write(review, bad))).status, 400);
+  }
+  assert.equal((await run('sync', write('review:unknown', log))).status, 400);
+  assert.equal((await run('sync', write(review, log))).status, 200);
   const deck = docs.find(d => d.wordCount && d.week === 1 && d.day === 1);
   const listening = `listening:${deck.id}:term`;
   const partial = { answered: 1, correct: 0, total: 5, next: 'profile' };
@@ -188,7 +412,13 @@ test('SQLite persists by key across restarts, retries are idempotent and stale e
   db = open();
   assert.equal((await (await run('progress', {}, 'other')).json()).rows.length, 0);
   const { rows } = await (await run('progress', {})).json();
-  assert.equal(rows.length, 5);
+  assert.equal(rows.length, 9);
+  assert.deepEqual(rows.find(r => r.key === personal).value, typed);
+  assert.deepEqual(rows.find(r => r.key === transcript).value, source);
+  assert.deepEqual(rows.find(r => r.key === review).value, log);
+  assert.equal((await run('sync', write(transcript, null, 1))).status, 200);
+  assert.deepEqual(rows.find(r => r.key === quiz).value, attempt);
+  assert.equal((await run('sync', write(quiz, null, 1))).status, 200);
   assert.equal(rows.find(r => r.key === key).value, 'x + y = 45');
   assert.deepEqual(rows.find(r => r.key === listening).value, partial);
   assert.deepEqual(rows.find(r => r.key === dict).value, entry);

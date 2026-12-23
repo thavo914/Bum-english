@@ -8,11 +8,11 @@ Today we look at how to talk about your daily schedule, after-school habits, and
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **routine** | /ruːˈtiːn/ | thói quen hàng ngày, lịch trình | *My evening **routine** starts after homework.* |
-| **usually** | /ˈjuː.ʒu.ə.li/ | thường thường (khoảng 80% lúc) | *I **usually** do my homework at 7 PM.* |
-| **relax** | /rɪˈlæks/ | thư giãn, xả hơi | *I listen to music to **relax** after school.* |
-| **stream** | /striːm/ | phát trực tiếp / xem stream | *He **streams** gameplay on Twitch every Friday.* |
-| **match** | /mætʃ/ | trận đấu (game hoặc thể thao) | *Let's play one quick **match** before dinner.* |
+| **routine** *(n)* | /ruːˈtiːn/ | thói quen hàng ngày, lịch trình | *My evening **routine** starts after homework.* |
+| **usually** *(adv)* | /ˈjuː.ʒu.ə.li/ | thường thường (khoảng 80% lúc) | *I **usually** do my homework at 7 PM.* |
+| **relax** *(v)* | /rɪˈlæks/ | thư giãn, xả hơi | *I listen to music to **relax** after school.* |
+| **stream** *(v)* | /striːm/ | phát trực tiếp / xem stream | *He **streams** gameplay on Twitch every Friday.* |
+| **match** *(n)* | /mætʃ/ | trận đấu (game hoặc thể thao) | *Let's play one quick **match** before dinner.* |
 
 ---
 

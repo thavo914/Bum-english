@@ -8,7 +8,7 @@ const iconNames = `house book-open calculator history chart-no-axes-column cloud
   notebook-pen bookmark pen-line files download arrow-left external-link refresh-cw
   languages circle-alert library clock-3 file-text lightbulb target graduation-cap
   plus minus pencil ruler sigma layers eye trash-2 message-circle circle-help
-  list-checks wallet-cards file-down sparkles audio-lines headphones volume-2 turtle`.split(/\s+/);
+  list-checks wallet-cards file-down sparkles audio-lines headphones volume-2 turtle maximize minimize`.split(/\s+/);
 
 export function buildAssets(dir = '.generated/assets') {
   fs.rmSync(dir, { recursive: true, force: true });
@@ -31,6 +31,7 @@ export function buildAssets(dir = '.generated/assets') {
     }
   }
   copy('public', '', /\.(?:html|js|css|svg|webp)$/);
+  asset('js/fsrs.js', fs.readFileSync('node_modules/ts-fsrs/dist/index.mjs'));
   copy('node_modules/katex/dist', 'katex/', /(?:katex\.min\.(?:css|js)|\.woff2)$/);
   copy('node_modules/@fontsource-variable/plus-jakarta-sans', 'font/', /(?:\/wght\.css|-wght-normal\.woff2)$/);
   const icons = iconNames.map(name => {
@@ -38,7 +39,7 @@ export function buildAssets(dir = '.generated/assets') {
     return `<symbol id="${name}" viewBox="0 0 24 24">${svg.match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1]}</symbol>`;
   });
   asset('icons.svg', `<svg xmlns="http://www.w3.org/2000/svg">${icons.join('')}</svg>`);
-  for (const [pkg, file] of [['lucide-static', 'LICENSE'], ['katex', 'LICENSE'], ['@fontsource-variable/plus-jakarta-sans', 'LICENSE']]) {
+  for (const [pkg, file] of [['lucide-static', 'LICENSE'], ['katex', 'LICENSE'], ['ts-fsrs', 'LICENSE'], ['@fontsource-variable/plus-jakarta-sans', 'LICENSE']]) {
     asset(`licenses/${path.basename(pkg)}.txt`, fs.readFileSync(`node_modules/${pkg}/${file}`));
   }
   console.log(`Study Hub: ${manifest.docs.length} tài liệu, ${manifest.media.length} ảnh/PDF, ${warnings.length} cảnh báo (npm run content:check).`);

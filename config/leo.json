@@ -104,9 +104,29 @@
     ["Why is it good for you?", "It helps me / keep fit."],
     ["How do you find time to study?", "I make a plan / before I play."]
   ],
-  "6": [
-    ["Do you prefer gaming or watching TV?", "I prefer gaming / after school."],
-    ["Why do you like it?", "Because I can play / with my friends."],
-    ["How do you keep in shape?", "I play football / twice a week."]
+  "6.1": [
+    ["What are you going to play this weekend?", "I'm going to play / a football game."],
+    ["Look! The battery is at one percent. What is going to happen?", "The controller / is going to stop working."],
+    ["I can't find my charger. Can you help?", "I'll lend you / mine."]
+  ],
+  "6.2": [
+    ["What will your house do if you leave a light on?", "If I leave a light on, / my house will turn it off."],
+    ["What if someone is still in the room?", "The light will stay on / if someone is there."],
+    ["Can you say that using unless?", "The light will stay on / unless the room is empty."]
+  ],
+  "6.3": [
+    ["What time does the bus to the stadium leave?", "It leaves / at eight fifteen."],
+    ["Can we catch it if we arrive at eight twenty?", "No, / we'll miss it."],
+    ["What will we do then?", "We'll take the next bus / at eight forty."]
+  ],
+  "6.4": [
+    ["How do you call a friend in the story?", "I touch / my jacket sleeve."],
+    ["Do you need to pick up the phone?", "No, / it can stay by the window."],
+    ["Which invention do you like best? Why?", "I like the smart fridge / because it checks my milk."]
+  ],
+  "6.5": [
+    ["What's your favourite invention in 2045?", "My favourite invention / is a smart bike."],
+    ["How will it help you get to school?", "If I take a wrong turn, / it will show me the way."],
+    ["What are you going to do after school?", "I'm going to ride it / to football practice."]
   ]
 }

@@ -8,11 +8,11 @@ Hôm nay chúng ta sẽ học cách nói về biệt đội bạn thân, team ch
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **teammate** | /ˈtiːm.meɪt/ | bạn cùng đội, đồng đội | *Nam is my best **teammate** in every football match.* |
-| **captain** | /ˈkæp.tɪn/ | đội trưởng | *Khoa is the **captain** of our school gaming team.* |
-| **support** | /səˈpɔːt/ | vị trí hỗ trợ, yểm trợ | *I usually play **support** in 3v3 battles to help my friends.* |
-| **squad** | /skwɒd/ | biệt đội, nhóm bạn thân | *My gaming **squad** has four members on Discord.* |
-| **victory** | /ˈvɪk.tər.i/ | chiến thắng, trận thắng | *Our team celebrated an epic 3–2 **victory** yesterday.* |
+| **teammate** *(n)* | /ˈtiːm.meɪt/ | bạn cùng đội, đồng đội | *Nam is my best **teammate** in every football match.* |
+| **captain** *(n)* | /ˈkæp.tɪn/ | đội trưởng | *Khoa is the **captain** of our school gaming team.* |
+| **support** *(n)* | /səˈpɔːt/ | vị trí hỗ trợ, yểm trợ | *I usually play **support** in 3v3 battles to help my friends.* |
+| **squad** *(n)* | /skwɒd/ | biệt đội, nhóm bạn thân | *My gaming **squad** has four members on Discord.* |
+| **victory** *(n)* | /ˈvɪk.tər.i/ | chiến thắng, trận thắng | *Our team celebrated an epic 3–2 **victory** yesterday.* |
 
 ---
 

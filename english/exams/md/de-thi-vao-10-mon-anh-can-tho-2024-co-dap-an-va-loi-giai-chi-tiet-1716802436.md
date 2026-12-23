@@ -1,3 +1,12 @@
+---
+quiz: 35
+title: Cần Thơ 2023–2024 · Đề thi vào 10
+written: 12
+minutes: 60
+---
+<details>
+<summary>Thông tin đề thi · Cần Thơ, năm học 2023–2024</summary>
+
 **SỞ GIÁO DỤC VÀ ĐÀO TẠO**
 
 **KỲ THI TUYỂN SINH VÀO LỚP 10 THPT**
@@ -15,6 +24,8 @@ Thời gian: 60 phút (không kể thời gian phát đề)
 (Đề thi có 04 trang)
 
 Ngày thi: 05/06/2023
+
+</details>
 
 A. PHẦN TRẮC NGHIỆM (7,0 điểm; gồm 35 câu, từ câu 1 đến câu 35)
 
@@ -78,14 +89,14 @@ B. do
 C. did
 D. doing
 
-**Question 7:** The lady always ______ street cildren and gives a lot of money to help them.
+**Question 7:** The lady always ______ street children and gives a lot of money to help them.
 
 A. thinks about
 B. turns on
 C. goes away
 D. gets back
 
-**Question 8:** He feels very ______ to pass the coming exam easily because he has studied
+**Question 8:** He feels very ______ to pass the coming exam easily because he has studied.
 
 A. confident
 B. bored
@@ -193,11 +204,17 @@ pronounced differently from the others in each of the following questions.
 
 **Question 22:**
 
-A. access
+A. acc<u>e</u>ss
+B. eff<u>e</u>ct
+C. <u>e</u>ssay
+D. <u>e</u>xam
 
 **Question 23:**
 
-A. connected B. arrived
+A. connect<u>ed</u>
+B. arriv<u>ed</u>
+C. enjoy<u>ed</u>
+D. describ<u>ed</u>
 
 *Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the*
 
@@ -277,10 +294,16 @@ from the others in the position of the primary stress in each of the following q
 **Question 29:**
 
 A. interest
+B. nature
+C. advice
+D. danger
 
 **Question 30:**
 
 A. develop
+B. encourage
+C. exercise
+D. inventor
 
 *Read the following passage and mark the letter A, B, C or D on your answer sheet to*
 
@@ -309,22 +332,37 @@ currently many (35)_____film industries.
 **Question 31:**
 
 A. and
+B. so
+C. but
+D. because
 
 **Question 32:**
 
 A. by
+B. of
+C. with
+D. on
 
 **Question 33:**
 
 A. appear
+B. will appear
+C. are appearing
+D. appeared
 
 **Question 34:**
 
 A. now
+B. modern
+C. recent
+D. present
 
 **Question 35:**
 
 A. nation
+B. national
+C. nationality
+D. nationally
 
 B. PHẦN TỰ LUẬN (3,0 điểm; gồm 12 câu, từ câu 1 đến câu 12)
 

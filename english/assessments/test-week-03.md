@@ -1,3 +1,7 @@
+---
+quiz: 30
+minutes: 45
+---
 # 🎯 CEFR A1–A2 Progress Test: Week 3 Checkpoint (Bài Test Đánh Giá Tuần 3)
 ### Dành riêng cho Bum (14 tuổi – THCS Lớp 8/9)
 > **Mục tiêu**: Đánh giá toàn diện kiến thức Tuần 3 (*Epic Adventures & Matchday Highlights*), đo lường mức độ khắc phục các bẫy ngữ pháp (🔴 ERR-06, 🔴 ERR-07, 🔴 ERR-08, 🟡 ERR-09), và kiểm tra phản xạ đề thi tuyển sinh vào lớp 10.

@@ -8,11 +8,11 @@ Hôm nay chúng ta sẽ bước vào sàn đấu công nghệ: so sánh máy tí
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **upgrade** | /ʌpˈɡreɪd/ | nâng cấp (phần cứng/phần mềm) | *I want to **upgrade** my RAM so games run faster.* |
-| **powerful** | /ˈpaʊə.fəl/ | mạnh mẽ, cấu hình khủng | *This new gaming PC has a very **powerful** graphics card.* |
-| **smooth** | /smuːð/ | mượt mà, trơn tru | *The game runs at 120 FPS; the screen is super **smooth**.* |
-| **lightweight** | /ˈlaɪt.weɪt/ | gọn nhẹ, nhẹ cân | *My new wireless gaming mouse is extremely **lightweight**.* |
-| **device** | /dɪˈvaɪs/ | thiết bị điện tử (máy móc, phụ kiện) | *You can connect up to three **devices** via Bluetooth.* |
+| **upgrade** *(v)* | /ʌpˈɡreɪd/ | nâng cấp (phần cứng/phần mềm) | *I want to **upgrade** my RAM so games run faster.* |
+| **powerful** *(adj)* | /ˈpaʊə.fəl/ | mạnh mẽ, cấu hình khủng | *This new gaming PC has a very **powerful** graphics card.* |
+| **smooth** *(adj)* | /smuːð/ | mượt mà, trơn tru | *The game runs at 120 FPS; the screen is super **smooth**.* |
+| **lightweight** *(adj)* | /ˈlaɪt.weɪt/ | gọn nhẹ, nhẹ cân | *My new wireless gaming mouse is extremely **lightweight**.* |
+| **device** *(n)* | /dɪˈvaɪs/ | thiết bị điện tử (máy móc, phụ kiện) | *You can connect up to three **devices** via Bluetooth.* |
 
 ---
 

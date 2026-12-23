@@ -1,6 +1,7 @@
 import { $, all, esc, fold, icon, modal, notify, subjects, labels, dayKey, addDays, weekLabel, docLink,
   stepKey, teachingWeek, isDone } from './common.js';
 import { saveWord, audioButton } from './words.js';
+import { mountQuiz } from './quiz.js';
 
 let mathReady;
 function loadMath() {
@@ -45,9 +46,10 @@ function typeset(root, signal) {
   }).catch(e => notify(e.message));
 }
 
-function timer(store, key, signal) {
+function timer(store, key, signal, minutes = 25) {
   const el = $('#countdown'), button = $('#run');
-  let state = store.get(key) ?? { remaining: 1500, until: null };
+  const duration = minutes * 60;
+  let state = store.get(key) ?? { remaining: duration, until: null };
   const seconds = () => state.until ? Math.max(0, Math.ceil((state.until - Date.now()) / 1000)) : state.remaining;
   function tick() {
     const s = seconds();
@@ -70,10 +72,10 @@ function timer(store, key, signal) {
     tick();
   }
   button.onclick = () => {
-    const remaining = state.until ? seconds() : seconds() || 1500;
+    const remaining = state.until ? seconds() : seconds() || duration;
     save({ remaining, until: state.until ? null : Date.now() + remaining * 1000 });
   };
-  $('#reset').onclick = () => save({ remaining: 1500, until: null });
+  $('#reset').onclick = () => save({ remaining: duration, until: null });
   update();
   const interval = setInterval(tick, 500);
   signal.addEventListener('abort', () => clearInterval(interval));
@@ -218,6 +220,7 @@ export async function reader(ctx, id, params) {
   const canScore = doc.week && doc.kind !== 'overview' && (!english || doc.kind === 'exercises' || session.length === 1);
   const paired = session.length > 1;
   const leo = content.leo && step === doc.steps.at(-1) && !full;
+  const dictation = ctx.daily.find(d => d.id === content.dictation);
   const backTo = !doc.week && previous && docs.find(d => d.id === previous.docId);
   const crumb = [subjects[doc.subject], weekLabel(doc), labels[doc.kind]].filter(Boolean).join(' · ');
   document.title = `${doc.title} · Bum Study Hub`;
@@ -226,9 +229,11 @@ export async function reader(ctx, id, params) {
     <div class="timer">${icon('timer')}<strong id="countdown"></strong>
       <button id="run"></button><button id="reset" aria-label="Đặt lại giờ" title="Đặt lại">${icon('rotate-ccw')}</button></div></div>
     ${backTo ? `<a class="return" href="${docLink(backTo, previous.step)}&at=${encodeURIComponent(previous.at)}">${icon('arrow-left')}Trở lại: ${esc(backTo.title)}</a>` : ''}
-    <div class="columns reader ${doc.subject}"><aside class="panel outline">
+    <div class="columns reader ${doc.subject}" data-study="${doc.subject}"><aside class="panel outline">
       ${paired ? `<div class="switch">${session.map(d => `<a class="${d === doc ? 'current' : ''}" href="${docLink(d)}">${labels[d.kind]} ${isDone(d,store) ? icon('check') : ''}</a>`).join('')}</div>` : ''}
       ${deck ? `<a class="side-link" href="#english/listening?lesson=${deck.id}">${icon('headphones')}Luyện nghe · ${deck.wordCount} từ</a>` : ''}
+      ${deck ? `<a class="side-link" href="#english/vocabulary?deck=${deck.id}">${icon('wallet-cards')}Thẻ từ vựng</a>` : ''}
+      ${dictation ? `<a class="side-link" href="#english/listening?daily=${dictation.id}">${icon('headphones')}DailyDictation · ${esc(dictation.title)}</a>` : ''}
       ${doc.steps.length > 1 ? `<span class="choose-part">Chọn mục</span><nav class="steps" aria-label="Chọn mục">${doc.steps.map(s => `<a class="${step === s && !full ? 'current' : ''}" href="${docLink(doc, s.id)}">${esc(s.label)}<span data-completed="${s.id}"></span></a>`).join('')}
         <a class="${full ? 'current' : ''}" href="${docLink(doc, step.id)}&full">Toàn bài</a></nav>` : ''}
       <details id="contents"></details>
@@ -242,10 +247,13 @@ export async function reader(ctx, id, params) {
           ${english ? `<button id="save-word" class="text-link">${icon('bookmark')}Lưu để ôn</button>` : ''}
           <button class="text-link" id="mistake">${icon('notebook-pen')}Ghi lỗi</button>
         </div>
+        ${doc.kind === 'exam' && doc.quizzes ? `<div class="quiz-intro"><h1>${esc(doc.title)}</h1>
+          <p>Chọn đáp án rồi bấm <b>Nộp bài</b> để chấm ${doc.quizzes.main.length} câu trắc nghiệm và xem lời giải.
+          ${doc.written ? `Với ${doc.written} câu tự luận, viết vào ô nháp cuối đề rồi tự đối chiếu.` : ''}</p></div>` : ''}
         <article class="markdown">${part.html}</article>
         ${leo ? '<section id="leo"></section>' : ''}
         ${part.hints ? `<div class="hints"><button id="hint" class="secondary small">${icon('lightbulb')}Gợi ý 1</button></div>` : ''}
-        <label class="field">Nháp của mình${doc.steps.length > 1 ? ` · ${step.label}` : ''}
+        <label class="field">Nháp của mình${doc.steps.length > 1 ? ` · ${step.label}` : doc.written ? ` · ${doc.written} câu tự luận` : ''}
           <textarea id="draft" maxlength="12000" placeholder="Viết cách làm hoặc đáp án ở đây, hoặc làm trên giấy…">${esc(store.get('draft:' + key))}</textarea></label>
         ${part.answer ? `<div class="markdown answers">${part.answer}</div>` : ''}
         <label class="field">Ghi chú<textarea id="notes" maxlength="12000" placeholder="Điều cần nhớ cho lần sau…">${esc(store.get('notes:' + key))}</textarea></label>
@@ -276,7 +284,7 @@ export async function reader(ctx, id, params) {
     };
   }
   for (const name of ['draft', 'notes']) $(`#${name}`).oninput = e => store.set(`${name}:${key}`, e.target.value);
-  for (const box of all('article input')) {
+  for (const box of all('article input[type="checkbox"]')) {
     const text = box.parentElement.textContent;
     const code = Array.from(text).reduce((n,ch) => (n * 31 + ch.codePointAt(0)) >>> 0, 0);
     const check = `check:${key}:${code}`;
@@ -284,6 +292,13 @@ export async function reader(ctx, id, params) {
     box.checked = !!store.get(check);
     box.setAttribute('aria-label', text.trim().slice(0,80));
     box.onchange = () => store.set(check, box.checked);
+  }
+  for (const id of Object.keys(doc.quizzes ?? {})) {
+    if (full || id === step.id) {
+      const quiz = (content.fragments?.[id] ?? content).quiz;
+      const root = full && content.fragments ? $(`[data-part="${id}"]`, body) : body;
+      mountQuiz(root, quiz, store, `quiz:${doc.id}:${id}`, id === 'main');
+    }
   }
   for (const img of all('.markdown img')) {
     img.tabIndex = 0;
@@ -302,7 +317,7 @@ export async function reader(ctx, id, params) {
   completion();
   $('#done').onclick = () => { store.set('done:' + key, !store.get('done:' + key)); completion(); };
   if (canScore) rubric(doc, content, key, store);
-  timer(store, 'timer:' + key, signal);
+  timer(store, 'timer:' + key, signal, content.minutes);
   typeset(paper, signal);
   const resumeAt = previous?.docId === doc.id && previous.step === step.id ? previous.at : '';
   return tocAndResume(ctx, doc, step.id, params.get('at') ?? resumeAt);

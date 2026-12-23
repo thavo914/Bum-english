@@ -8,11 +8,11 @@ Welcome to Day 1! Today you will learn how to introduce yourself and your gaming
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **streamer** | /ˈstriː.mər/ | người phát trực tiếp / streamer | *My favorite **streamer** is playing Minecraft tonight.* |
-| **profile** | /ˈprəʊ.faɪl/ | hồ sơ cá nhân | *His gaming **profile** has cool badges.* |
-| **avatar** | /ˈæv.ə.tɑːr/ | hình đại diện | *I have a ninja **avatar** on Discord.* |
-| **nickname** | /ˈnɪk.neɪm/ | biệt danh / tên ingame | *My in-game **nickname** is ShadowGhost.* |
-| **beginner** | /bɪˈɡɪn.ər/ | người mới bắt đầu (tân thủ / newbie) | *Don't worry, I am also a **beginner** in this game.* |
+| **streamer** *(n)* | /ˈstriː.mər/ | người phát trực tiếp / streamer | *My favorite **streamer** is playing Minecraft tonight.* |
+| **profile** *(n)* | /ˈprəʊ.faɪl/ | hồ sơ cá nhân | *His gaming **profile** has cool badges.* |
+| **avatar** *(n)* | /ˈæv.ə.tɑːr/ | hình đại diện | *I have a ninja **avatar** on Discord.* |
+| **nickname** *(n)* | /ˈnɪk.neɪm/ | biệt danh / tên ingame | *My in-game **nickname** is ShadowGhost.* |
+| **beginner** *(n)* | /bɪˈɡɪn.ər/ | người mới bắt đầu (tân thủ / newbie) | *Don't worry, I am also a **beginner** in this game.* |
 
 ---
 

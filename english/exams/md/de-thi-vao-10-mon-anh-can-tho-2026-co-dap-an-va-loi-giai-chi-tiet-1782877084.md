@@ -1,3 +1,13 @@
+---
+quiz: 28
+written: 12
+minutes: 60
+---
+<details>
+<summary>Thông tin đề thi · Năm in trên bản PDF khác tên tệp</summary>
+
+Tệp được lưu trong bộ đề 2026. Phần đầu bản PDF ghi năm học 2025–2026 và ngày thi như dưới đây.
+
 **SỞ GIÁO DỤC VÀ ĐÀO TẠO**
 
 **KỲ THI TUYỂN SINH VÀO LỚP 10 THPT**
@@ -17,6 +27,8 @@ Khóa ngày 29 tháng 6 năm 2025
 Thời gian làm bài: 60 phút, không kể thời gian phát đề
 
 Đề thi gồm 2 phần: Trắc nghiệm và Tự luận
+
+</details>
 
 A. PHẦN TRẮC NGHIỆM (7,0 điểm; gồm 28 câu, từ câu 1 đến câu 28).
 
@@ -118,11 +130,11 @@ meaningful exchange or letter in each of the following questions.
 
 **Question 12:** 
 
-A. Todd: Hey, what countries have you travelled to, Meg?
+a. Todd: Hey, what countries have you travelled to, Meg?
 
-B. Todd: Wow! Three beautiful countries.
+b. Todd: Wow! Three beautiful countries.
 
-C. Meg: I've been to England, France and Singapore.
+c. Meg: I've been to England, France and Singapore.
 
 A. a-b-c
 B. c-b-a
@@ -133,13 +145,13 @@ D. b-c-a
 
 Dear Linda,
 
-A. I started using an AI learning app to improve my English.
+a. I started using an AI learning app to improve my English.
 
-B. I am writing to share something interesting with you.
+b. I am writing to share something interesting with you.
 
-C. How about your study? I hope to hear from you soon.
+c. How about your study? I hope to hear from you soon.
 
-D. Last month, my teacher introduced several AI tools to our class.
+d. Last month, my teacher introduced several AI tools to our class.
 
 e. It has helped me practise vocabulary and grammar more effectively.
 
@@ -158,6 +170,8 @@ to each of the following questions.
 
 **Question 14:** What does this sign mean?
 
+> Biển luyện tập thay cho hình bị thiếu trong bản PDF: **NO MOBILE PHONES**.
+
 A. You won't buy a new phone here.
 
 B. You will buy a new phone here.
@@ -167,6 +181,8 @@ C. You mustn't use your phone here.
 D. You must use your phone here.
 
 **Question 15:** What does the notice say?
+
+> Thông báo luyện tập thay cho hình bị thiếu trong bản PDF: **Library hours · Mon–Fri 8:00–17:00 · Sat 8:00–12:00 · Sun closed**.
 
 A. The library is open 5 days a week.
 
@@ -194,7 +210,7 @@ D. Their parents suggested cooking a big meal for their family.
 
 following question.
 
-**Question 17:** The lady is very kinD. She often provides food and clothes for street children.
+**Question 17:** The lady is very kind. She often provides food and clothes for street children.
 
 A. The lady who she often provides food and clothes for street children is very kind.
 
@@ -233,22 +249,37 @@ For more information, visit (22) ______ school office.
 **Question 18:**
 
 A. make
+B. do
+C. play
+D. get
 
 **Question 19:**
 
 A. because
+B. although
+C. but
+D. and
 
 **Question 20:**
 
 A. take
+B. to take
+C. taking
+D. takes
 
 **Question 21:**
 
 A. use
+B. useful
+C. usefully
+D. usefulness
 
 **Question 22:**
 
 A. a
+B. an
+C. the
+D. no article
 
 *Read the following text and choose the option (A, B, C or D) to indicate the best answer to each of the*
 
@@ -387,7 +418,7 @@ Thực hiện: Ban chuyên môn Loigiaihay.com
 
 A. PHẦN TRẮC NGHIỆM
 
-| 1. D | 5. B | 9. B | 13. D | 17. D | 21. B | 25. D |
+| 1. D | 5. B | 9. B | 13. C | 17. D | 21. B | 25. D |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 2. A | 6. D | 10. A | 14. C | 18. A | 22. C | 26. B |
 | 3. C | 7. B | 11. A | 15. C | 19. D | 23. B | 27. C |
@@ -420,5 +451,36 @@ B. PHẦN TỰ LUẬN
 **12.** Her teaching style is so engaging that her students pay full attention to the lesson she is teaching
 
 now.
+
+### Giải thích trắc nghiệm
+
+- **Câu 1: D** Bị cảm nặng là lý do nghỉ học. Dùng *because* (vì) trước mệnh đề *she had a bad cold*.
+- **Câu 2: A** Khi không dùng đèn và quạt, hãy **tắt** chúng: *turn off*. *Go on* là tiếp tục.
+- **Câu 3: C** Cụm *do a job well* là làm tốt công việc. Với *she usually*, chia *do* thành *does*.
+- **Câu 4: B** *A healthy diet* là một chế độ ăn lành mạnh. Không thể dùng *eat* với *lifestyle* hay *habit*.
+- **Câu 5: B** *Arrived* xen vào hành động đang nấu bữa tối trong quá khứ. *My mother* số ít → *was cooking*.
+- **Câu 6: D** *Advice* chỉ lời khuyên, không chỉ người hoặc nơi chốn. *Which* thay cho lời khuyên mà bố mẹ đưa ra.
+- **Câu 7: B** *If it is cheaper* là điều kiện có thể xảy ra. Kết quả: *many people will buy ...*.
+- **Câu 8: A** Cụm chỉ buổi là *in the morning*. *At* thường đi với một giờ cụ thể.
+- **Câu 9: B** Sau chỗ trống có *than*. Tính từ dài *expensive* dùng **more ... than** để so sánh hơn.
+- **Câu 10: A** *I’ll do it for you* cho thấy Jack đồng ý giúp. *Sure* nghĩa là “Được chứ”.
+- **Câu 11: A** Lan nói trẻ em có thể mượn sách, tức đang ủng hộ ý kiến tặng sách: *I completely agree*.
+- **Câu 12: C** Hỏi đã đi nước nào (a) → kể ba nước (c) → nhận xét *Three beautiful countries* (b).
+- **Câu 13: C** Mở thư (b) → thầy cô giới thiệu công cụ (d) → dùng ứng dụng (a) → *It* chỉ ứng dụng (e) → hỏi thăm và kết thư (c). Bảng cuối PDF ghi D, nhưng D đặt lời kết trước phần kể lợi ích. Bài luyện dùng C theo mạch thư.
+- **Câu 14: C** *No mobile phones* là cấm dùng điện thoại tại đây. *Mustn’t* diễn tả điều cấm; biển không nói đến mua bán.
+- **Câu 15: C** *Sun closed* nghĩa là đóng cửa Chủ nhật. Thứ Bảy vẫn mở, nên thư viện mở sáu ngày mỗi tuần.
+- **Câu 16: D** *Why don’t we ...?* là lời đề nghị. Chuyển thành *suggested cooking* và đổi *our family* thành *their family* theo người nói.
+- **Câu 17: D** *Who* thay cho *the lady* và làm chủ ngữ của *provides*. Thêm *she* vào sẽ lặp chủ ngữ.
+- **Câu 18: A** Dùng *make + người/vật + tính từ*: *make our school better* = làm cho trường tốt hơn.
+- **Câu 19: D** Bình nước, túi giấy và hộp cơm là ba món cùng cần mang. Nối món cuối bằng *and*.
+- **Câu 20: A** *Collect* và *take* là hai mệnh lệnh song song: thu gom rồi mang đến thùng tái chế. Cả hai dùng động từ nguyên mẫu.
+- **Câu 21: B** Chỗ trống bổ nghĩa cho danh từ *activities*, cần tính từ *useful* (hữu ích).
+- **Câu 22: C** Văn phòng của chính ngôi trường tổ chức dự án đã xác định, nên dùng *the school office*.
+- **Câu 23: B** Tập thể dục, ăn uống và ngủ đủ đều hướng tới giữ sức khỏe. Chỉ *How to keep fit* bao quát cả ba.
+- **Câu 24: A** *Hard* nói về mức độ khó khi làm một việc, gần nghĩa với *difficult*. *Easy* là từ trái nghĩa.
+- **Câu 25: D** *Skip breakfast* là bỏ bữa sáng. Đề hỏi **trái nghĩa** nên chọn *eat* (ăn).
+- **Câu 26: B** Đọc lại chủ thể có thể bỏ bữa sáng rồi ăn nhiều vào bữa trưa: đó là *people*, không phải các thói quen.
+- **Câu 27: C** Đề hỏi ý **sai**. Bài khuyên hạn chế đồ béo; phương án C lại khuyên ăn nhiều hơn.
+- **Câu 28: B** Tác giả khuyên tập đều đặn (*exercise regularly*). Ngủ ít và ăn quá nhiều đều trái với lời khuyên trong bài.
 
 </details>

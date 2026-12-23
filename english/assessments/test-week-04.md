@@ -1,3 +1,8 @@
+---
+quiz: 20
+written: 10
+minutes: 45
+---
 # 🎯 CEFR A2 → A2+ Progress Test: Week 4 Checkpoint (Bài Test Chuẩn Hybrid Tuyển Sinh Lớp 10)
 ### Dành riêng cho Bum (14 tuổi – THCS Lớp 8/9 chuẩn bị thi vào lớp 10 THPT)
 > **Mục tiêu**: Đánh giá toàn diện kiến thức Tuần 4 (*Pro-Gamer Routine & Smart Tech Life*), kiểm tra năng lực kết hợp giữa **phản xạ trắc nghiệm tư duy logic (chuẩn Hà Nội)** và **năng lực tự luận sản sinh ngôn ngữ (chuẩn TP.HCM)**, đo lường sự bứt phá khỏi cấp độ A1 cơ bản.

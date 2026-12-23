@@ -8,11 +8,11 @@ Hôm nay chúng ta sẽ giải quyết triệt để 2 bẫy thì phổ biến n
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **streamer** | /ˈstriː.mər/ | người phát sóng trực tiếp (game/nội dung) | *My favorite gaming **streamer** goes live every Friday night.* |
-| **homework** | /ˈhəʊm.wɜːk/ | bài tập về nhà | *Nam usually finishes his **homework** before 7:30 PM.* |
-| **boss fight** | /ˈbɒs faɪt/ | trận đấu trùm trong game | *He is struggling with an intense **boss fight** in Elden Ring.* |
-| **usually** | /ˈjuː.ʒu.ə.li/ | thường thường, theo thói quen | *I **usually** check Discord notifications after school.* |
-| **right now** | /raɪt naʊ/ | ngay bây giờ, lúc này | *Look! The team is winning the final round **right now**.* |
+| **streamer** *(n)* | /ˈstriː.mər/ | người phát sóng trực tiếp (game/nội dung) | *My favorite gaming **streamer** goes live every Friday night.* |
+| **homework** *(n)* | /ˈhəʊm.wɜːk/ | bài tập về nhà | *Nam usually finishes his **homework** before 7:30 PM.* |
+| **boss fight** *(noun phrase)* | /ˈbɒs faɪt/ | trận đấu trùm trong game | *He is struggling with an intense **boss fight** in Elden Ring.* |
+| **usually** *(adv)* | /ˈjuː.ʒu.ə.li/ | thường thường, theo thói quen | *I **usually** check Discord notifications after school.* |
+| **right now** *(adv phrase)* | /raɪt naʊ/ | ngay bây giờ, lúc này | *Look! The team is winning the final round **right now**.* |
 
 ---
 

@@ -8,11 +8,11 @@ Today we discover how to describe our skills, character abilities, and team powe
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **skill** | /skɪl/ | kỹ năng, tuyệt chiêu | *Aiming fast is an important **skill** in FPS games.* |
-| **level up** | /ˈlev.əl ʌp/ | lên cấp, thăng cấp | *You need 500 XP to **level up** your character.* |
-| **defeat** | /dɪˈfiːt/ | đánh bại (đối thủ / boss) | *We can **defeat** the dragon together.* |
-| **speed** | /spiːd/ | tốc độ, độ nhanh | *This potion increases your running **speed**.* |
-| **teamwork** | /ˈtiːm.wɜːk/ | làm việc nhóm / phối hợp đồng đội | *Good **teamwork** wins the match, not solo play.* |
+| **skill** *(n)* | /skɪl/ | kỹ năng, tuyệt chiêu | *Aiming fast is an important **skill** in FPS games.* |
+| **level up** *(phrasal verb)* | /ˈlev.əl ʌp/ | lên cấp, thăng cấp | *You need 500 XP to **level up** your character.* |
+| **defeat** *(v)* | /dɪˈfiːt/ | đánh bại (đối thủ / boss) | *We can **defeat** the dragon together.* |
+| **speed** *(n)* | /spiːd/ | tốc độ, độ nhanh | *This potion increases your running **speed**.* |
+| **teamwork** *(n)* | /ˈtiːm.wɜːk/ | làm việc nhóm / phối hợp đồng đội | *Good **teamwork** wins the match, not solo play.* |
 
 ---
 

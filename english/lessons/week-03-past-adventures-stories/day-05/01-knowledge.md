@@ -12,7 +12,7 @@ Chào Bum! Chúc mừng cháu đã xuất sắc đi đến chặng cuối của 
 | **memorable** | *(adj) - tính từ* | /ˈmem.ər.ə.bəl/ | đáng nhớ, khó quên | *Our camping weekend in Da Lat was a truly **memorable** experience.* |
 | **celebrated** | *(v - past)* | /ˈsel.ə.breɪ.tɪd/ | đã ăn mừng, tổ chức tiệc | *The whole squad **celebrated** with a giant supreme pizza.* |
 | **teammate** | *(n) - danh từ* | /ˈtiːm.meɪt/ | người đồng đội | *A good **teammate** always shares loot and supports friends in battle.* |
-| **challenge** | *(n/v) - danh từ / động từ* | /ˈtʃæl.ɪndʒ/ | thử thách, đấu trường | *Today’s Friday Boss Battle is the ultimate grammar **challenge**!* |
+| **challenge** | *(n/v) - danh từ / động từ* | /ˈtʃæl.ɪndʒ/ | thử thách / thách đấu | *Today’s Friday Boss Battle is the ultimate grammar **challenge**!* |
 
 > 💡 **Mở rộng cụm động từ & tổng kết tuần**:  
 > • **look forward to** *(phr v - cụm động từ)*: rất mong chờ, háo hức đón chờ điều gì  

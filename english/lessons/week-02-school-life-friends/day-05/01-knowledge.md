@@ -8,11 +8,11 @@ Chúc mừng Bum đã tiến đến ngày cuối cùng của Tuần 2! Hôm nay 
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **weekend** | /ˌwiːkˈend/ | cuối tuần (thứ 7 & chủ nhật) | *What are your squad's plans for this **weekend**?* |
-| **hang out** | /ˌhæŋ ˈaʊt/ | đi chơi, tụ tập xả hơi cùng bạn bè | *We love to **hang out** at the milk tea shop after exams.* |
-| **count me in** | /kaʊnt miː ɪn/ | cho mình tham gia với! tính cả mình nhé! | *Playing Roblox tonight? Sounds awesome, **count me in**!* |
-| **free** | /friː/ | rảnh rỗi, có thời gian trống | *Are you **free** this Saturday afternoon at 3 PM?* |
-| **deal** | /diːl/ | chốt kèo, đồng ý thế nhé! | *See you on Discord at 8:00 PM. **Deal**!* |
+| **weekend** *(n)* | /ˌwiːkˈend/ | cuối tuần (thứ 7 & chủ nhật) | *What are your squad's plans for this **weekend**?* |
+| **hang out** *(phrasal verb)* | /ˌhæŋ ˈaʊt/ | đi chơi, tụ tập xả hơi cùng bạn bè | *We love to **hang out** at the milk tea shop after exams.* |
+| **count me in** *(idiom)* | /kaʊnt miː ɪn/ | cho mình tham gia với! tính cả mình nhé! | *Playing Roblox tonight? Sounds awesome, **count me in**!* |
+| **free** *(adj)* | /friː/ | rảnh rỗi, có thời gian trống | *Are you **free** this Saturday afternoon at 3 PM?* |
+| **deal** *(expression)* | /diːl/ | chốt kèo, đồng ý thế nhé! | *See you on Discord at 8:00 PM. **Deal**!* |
 
 ---
 

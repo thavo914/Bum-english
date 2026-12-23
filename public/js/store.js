@@ -90,8 +90,20 @@ export async function openStore(version, refresh) {
         const { key } = change;
         const next = pending.get(key);
         if (stale && JSON.stringify(body.value) !== JSON.stringify(change.value)) {
+          if (key.startsWith('review:')) {
+            // Do not rate the same repetition twice, or block other offline
+            // edits if another device already used today's last new card.
+            const limited = body.error === 'daily-limit';
+            const rows = limited ? (await snapshot(scope)).rows : [body];
+            forget(key, pending.get(key).mutationId);
+            data.delete(key);
+            for (const row of rows) if (row.key.startsWith('review:') && !pending.has(row.key)) data.set(row.key, row);
+            if ($('#recall-card')) refresh();
+            notify(limited ? 'Đã đủ thẻ mới hôm nay trên các thiết bị.' : 'Thẻ đã được chấm trên thiết bị khác. Đã cập nhật lịch ôn.');
+            continue;
+          }
           // A newer reading position supersedes an old cursor; never auto-replace a draft.
-          if (key.startsWith('resume:')) {
+          if (key.startsWith('resume:') || key === 'daily:current') {
             remember({ ...next, baseRevision: body.revision });
             continue;
           }

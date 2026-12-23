@@ -1,3 +1,11 @@
+---
+quiz: 28
+written: 12
+minutes: 60
+---
+<details>
+<summary>Thông tin đề thi · Mã 207</summary>
+
 **SỞ GIÁO DỤC VÀ ĐÀO TẠO**
 
 **KỲ THI TUYỂN SINH VÀO LỚP 10 THPT**
@@ -19,6 +27,8 @@ Thời gian làm bài: 60 phút, không kể thời gian phát đề
 Mã đề 207
 
 Đề thi gồm 2 phần: Trắc nghiệm và Tự luận
+
+</details>
 
 A. PHẦN TRẮC NGHIỆM (7,0 điểm; gồm 28 câu, từ câu 1 đến câu 28).
 
@@ -79,7 +89,8 @@ D. go on
 
 A. peaceful
 B. more peaceful
-C. the most peaceful D. as peaceful
+C. the most peaceful
+D. as peaceful
 
 **Question 9:** Her classmate came to help her when she _________ math exercises.
 
@@ -109,7 +120,8 @@ Nam: "Let's go on a picnic after the examination."
 
 Linh: “_____________”
 
-A. That's a good idea. B. What a nice gift!
+A. That's a good idea.
+B. What a nice gift!
 C. I'm fine, thanks.
 D. I'm sorry to hear about that.
 
@@ -134,7 +146,7 @@ Best regards,
 Anna Green
 
 A. c – a – b – e – d
-B.e – c – b – a – d
+B. e – c – b – a – d
 C. e – a – c – b – d
 D. c – b – a – e – d
 
@@ -155,9 +167,9 @@ D. b – a – c
 
 correct answer to each of the following questions.
 
-![Illustration](../images/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858/page_2_img_36.jpeg)
-
 **Question 14:** What does the notice say?
+
+![Thông báo của Pedro's Pizza Bar](../images/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858/page_2_img_36.jpeg)
 
 A. Three pizzas cost the same as two on weekdays.
 
@@ -167,9 +179,9 @@ C. The third time you visit, you get a free pizza.
 
 D. Pedro's Pizza Bar only opens at weekends.
 
-![Illustration](../images/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858/page_2_img_37.jpeg)
-
 **Question 15:** What does the sign say?
+
+![Biển báo giao thông](../images/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858/page_2_img_37.jpeg)
 
 A. Motorbikes must not go this way.
 
@@ -208,22 +220,37 @@ For more information, contact Mr. Jones in (20) __________ head office.
 **Question 16:**
 
 A. to doing
+B. doing
+C. do
+D. to do
 
 **Question 17:**
 
 A. use
+B. useful
+C. usefully
+D. uselessly
 
 **Question 18:**
 
 A. or
+B. although
+C. because
+D. so
 
 **Question 19:**
 
 A. reducing
+B. returning
+C. destroying
+D. improving
 
 **Question 20:**
 
 A. no article
+B. a
+C. the
+D. an
 
 *Mark the letter A, B, C or D on your answer sheet to indicate the sentence that best combines two*
 
@@ -435,5 +462,36 @@ Hoặc: put the garbage in the bins, our school will be clean
 **12.** The lady is such a kind person that she always spends her free time helping homeless people in her
 
 community.
+
+### Giải thích trắc nghiệm
+
+- **Câu 1: D** Sau chỗ trống là *is teaching*. Cần chủ ngữ chỉ người thay cho *the teacher*: **who**. *Whom* làm tân ngữ.
+- **Câu 2: D** *Provide meals for somebody* là cung cấp bữa ăn cho ai. Nếu dùng *give*, cách nói thường gặp là *give meals to somebody*.
+- **Câu 3: A** *If you get ...* là điều kiện có thể xảy ra. Kết quả trong tương lai dùng **will + feel**, không lùi về quá khứ.
+- **Câu 4: C** Thứ cụ thể đi với *on*: **on Thursday**. *At* dùng với giờ, *in* với tháng hoặc năm.
+- **Câu 5: B** Vịnh Hạ Long là nơi du khách đến: *tourist destination* = điểm đến du lịch.
+- **Câu 6: D** Không có thời gian rảnh nhưng vẫn nấu ăn. *Although + mệnh đề* diễn tả hai ý trái ngược, còn *because* nêu lý do.
+- **Câu 7: B** Muốn có thêm ý tưởng thì em **tìm** sách: *look for*. *Turn off* là tắt, *go on* là tiếp tục.
+- **Câu 8: B** *Than* báo hiệu so sánh hơn. Với *peaceful* dùng **more peaceful than**, không dùng dạng nhất.
+- **Câu 9: A** Bạn đến giúp là sự việc xen vào lúc cô ấy đang làm toán: *came ... when she was doing ...*.
+- **Câu 10: C** Hoa sắp đi nghỉ. Lời chúc đúng tình huống là *Have a nice trip!* (Chúc chuyến đi vui vẻ!).
+- **Câu 11: A** *Let’s ...* là lời đề nghị đi dã ngoại. *That’s a good idea* thể hiện đồng ý, không phải cảm ơn hay chia buồn.
+- **Câu 12: B** Cảm ơn đơn ứng tuyển (e) → mời phỏng vấn (c) → thời lượng (b) → *this time* chỉ 45 phút ấy (a) → kết thư (d).
+- **Câu 13: C** Meg hỏi về ăn uống (c), Todd nói mình ăn trái cây (a), Meg mới hỏi cụ thể loại quả (b).
+- **Câu 14: A** Đọc cả điều kiện ngày trong tuần và số lượng: mua hai được thêm một, tức ba bánh chỉ trả tiền hai.
+- **Câu 15: A** Vòng đỏ cấm xe máy đi vào đường này. *Must not* diễn tả điều cấm, khác với *must* là bắt buộc.
+- **Câu 16: B** *Interested in* kết thúc bằng giới từ. Động từ theo sau giới từ dùng dạng **doing**.
+- **Câu 17: B** Trước danh từ *ideas* cần tính từ: *useful ideas* (những ý tưởng hữu ích). *Usefully* là trạng từ.
+- **Câu 18: A** Danh sách đưa ra lựa chọn lớp nhảy, thể thao **hoặc** thể dục, nên nối bằng *or*.
+- **Câu 19: D** Hoạt động tích cực là *improving your life skills* (cải thiện kỹ năng sống), không phải giảm hay phá hỏng kỹ năng.
+- **Câu 20: C** Đó là văn phòng chính cụ thể của nơi tổ chức: *the head office*.
+- **Câu 21: A** *Which* thay *the new dress* làm tân ngữ của *bought*. Không thêm *it* lần nữa và không dùng *who* cho đồ vật.
+- **Câu 22: C** Câu hỏi có/không chuyển thành *asked me if ...*. Đổi *you* thành *I*, *will* thành *would* và giữ trật tự câu kể.
+- **Câu 23: C** Nghiên cứu theo dõi thời gian xem TV ở tuổi thiếu niên và nguy cơ trầm cảm về sau. Bài nêu mối liên hệ, không khuyên chơi game nhiều.
+- **Câu 24: C** Đề hỏi **trái nghĩa**. *Increase* là tăng; *reduce* là giảm. *Raise* cũng mang nghĩa tăng nên bị loại.
+- **Câu 25: D** Thay *they* bằng nhóm người được hỏi về thói quen dùng thiết bị: đó là các thiếu niên trong nghiên cứu.
+- **Câu 26: D** *The study showed ...* nghĩa là nghiên cứu cho thấy, phát hiện ra điều gì: **found**.
+- **Câu 27: B** Bài không ghi nhận mối liên hệ tương tự khi chơi game như khi xem TV. Chọn phương án so sánh phù hợp nhất với kết quả đó.
+- **Câu 28: D** Tìm ý **không đúng**: nghiên cứu không thấy nghe radio làm tăng nguy cơ. Đáp án D lại nói nguy cơ tăng.
 
 </details>

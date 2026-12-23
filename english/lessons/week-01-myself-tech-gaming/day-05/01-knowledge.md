@@ -8,11 +8,11 @@ Congratulations on reaching Day 5! Today is your Weekly Boss Battle where you re
 
 | Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
 | :--- | :--- | :--- | :--- |
-| **challenge** | /ˈtʃæl.ɪndʒ/ | thử thách, nhiệm vụ cam go | *This boss fight is a difficult **challenge**.* |
-| **victory** | /ˈvɪk.tər.i/ | chiến thắng vẻ vang | *Our squad celebrated an epic **victory**!* |
-| **improve** | /ɪmˈpruːv/ | tiến bộ, nâng cao trình độ | *Daily English practice helps you **improve**.* |
-| **score** | /skɔːr/ | điểm số (trong game/bài test) | *He got a high **score** in the mini-quiz.* |
-| **partner** | /ˈpɑːt.nər/ | bạn đồng hành, đồng đội | *Leo is my AI speaking **partner**.* |
+| **challenge** *(n)* | /ˈtʃæl.ɪndʒ/ | thử thách, nhiệm vụ cam go | *This boss fight is a difficult **challenge**.* |
+| **victory** *(n)* | /ˈvɪk.tər.i/ | chiến thắng vẻ vang | *Our squad celebrated an epic **victory**!* |
+| **improve** *(v)* | /ɪmˈpruːv/ | tiến bộ, nâng cao trình độ | *Daily English practice helps you **improve**.* |
+| **score** *(n)* | /skɔːr/ | điểm số (trong game/bài test) | *He got a high **score** in the mini-quiz.* |
+| **partner** *(n)* | /ˈpɑːt.nər/ | bạn đồng hành, đồng đội | *Leo is my AI speaking **partner**.* |
 
 ---
 

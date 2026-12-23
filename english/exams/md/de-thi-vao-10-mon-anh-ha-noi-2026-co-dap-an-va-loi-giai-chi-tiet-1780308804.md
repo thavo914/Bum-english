@@ -1,3 +1,10 @@
+---
+quiz: 40
+minutes: 60
+---
+<details>
+<summary>Thông tin đề thi · Mã 019</summary>
+
 **SỞ GIÁO DỤC VÀ ĐÀO TẠO**
 
 **KỲ THI TUYỂN SINH VÀO LỚP 10 THPT**
@@ -24,6 +31,8 @@ Lưu ý: - Thí sinh làm bài vào Phiếu trả lời trắc nghiệm và khô
 
 - Giám thị coi thi không giải thích gì thêm.
 
+</details>
+
 *Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position*
 
 of primary stress in each of the following questions.
@@ -31,10 +40,16 @@ of primary stress in each of the following questions.
 **Question 1.**
 
 A. suddenly
+B. regular
+C. engineer
+D. character
 
 **Question 2.**
 
-A. emotiona
+A. emotional
+B. recognition
+C. biology
+D. community
 
 *Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original*
 
@@ -54,17 +69,11 @@ D. I tell Nana not to forget to bring her student card to the library.
 
 start with a plan.
 
-A. Students who organise their ideas before writing complete their essays more slower than those who start without a
+A. Students who organise their ideas before writing complete their essays more slower than those who start without a plan.
 
-plan.
+B. Students who organise their ideas before writing complete their essays more quicker than those who start without a plan.
 
-B. Students who organise their ideas before writing complete their essays more quicker than those who start without a
-
-plan.
-
-C. Students who organise their ideas before writing complete their essays more quickly than those who start without a
-
-plan.
+C. Students who organise their ideas before writing complete their essays more quickly than those who start without a plan.
 
 D. Students who start without a plan complete their essays quicker than those who organise their ideas first.
 
@@ -93,18 +102,30 @@ Try to (8) ______ down on plastic waste by reusing bags and boxes whenever possi
 **Question 5.**
 
 A. by
+B. to
+C. above
+D. on
 
 **Question 6.**
 
 A. set
+B. send
+C. do
+D. take
 
 **Question 7.**
 
 A. few
+B. the
+C. a
+D. little
 
 **Question 8.**
 
 A. turn
+B. put
+C. cut
+D. give
 
 *Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to*
 
@@ -290,17 +311,11 @@ To save energy at school, students should practise a few simple habits. To begin
 
 lessons and at break time. ______
 
-A. This means turning off lights, fans, and electronic devices when they are not in use, especially when leaving the
+A. This means turning off lights, fans, and electronic devices when they are not in use, especially when leaving the classroom.
 
-classroom.
+B. However, students need to keep the schoolyard completely clean by picking up trash and putting plastic bottles into the correct recycling bins.
 
-B. However, students need to keep the schoolyard completely clean by picking up trash and putting plastic bottles into
-
-the correct recycling bins.
-
-C. In short, learners must stop using all electronic devices during their lessons and only read printed books to save the
-
-school’s electricity.
+C. In short, learners must stop using all electronic devices during their lessons and only read printed books to save the school’s electricity.
 
 D. Otherwise, the school can save a lot of money on monthly electricity bills and help the earth become a greener place.
 
@@ -325,11 +340,17 @@ three in pronunciation in each of the following questions.
 
 **Question 27.**
 
-A. exhausted
+A. ex<u>h</u>austed
+B. <u>h</u>onour
+C. <u>h</u>onesty
+D. <u>h</u>olography
 
 **Question 28.**
 
-A. campus
+A. c<u>a</u>mpus
+B. perform<u>a</u>nce
+C. <u>a</u>nniversary
+D. distr<u>a</u>ction
 
 *Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered*
 
@@ -367,7 +388,7 @@ However, students should not make their timetable too strict. A good plan should
 
 something unexpected happens, they can change their schedule instead of feeling stressed. Learning to manage time
 
-well is an important skill because it has a strong (32) ______ students’ future success. If (33) ______ students practise
+well is an important skill because it has a strong (32) ______ students’ future success. (33) ______ students practise
 
 these habits regularly, they will become more independent and responsible. They will understand that (34) ______ is
 
@@ -486,8 +507,12 @@ C. traditional customs still play an important role in family and community life
 D. children often played folk games in the village yard or school playground
 
 **Question 37.** ______
-Question 38. ______
-Question 39. ______ Question 40. _______
+
+**Question 38.** ______
+
+**Question 39.** ______
+
+**Question 40.** ______
 
 ---
 **------------------- HẾT -------------------**
@@ -512,5 +537,48 @@ Thực hiện: Ban chuyên môn Loigiaihay.com
 | 11.D | 12.C | 13.A | 14.B | 15.D | 16.D | 17.C | 18.A | 19.B | 20.D |
 | 21.C | 22.A | 23.B | 24.C | 25.A | 26.B | 27.D | 28.B | 29.D | 30.A |
 | 31.A | 32.D | 33.B | 34.D | 35.B | 36.D | 37.C | 38.A | 39.D | 40.B |
+
+### Giải thích trắc nghiệm
+
+- **Câu 1: C** *Engineer* nhấn âm cuối /ˌendʒɪˈnɪə/. *Suddenly, regular, character* nhấn âm đầu.
+- **Câu 2: B** *Recognition* nhấn âm ba, ngay trước *-tion*. *Emotional, biology, community* nhấn âm hai.
+- **Câu 3: C** *Don’t forget to bring ...* là lời nhắc. Dùng *remind somebody to do something*: nhắc Nana mang thẻ của bạn ấy.
+- **Câu 4: C** Viết không có kế hoạch thì chậm hơn, nghĩa là có kế hoạch thì nhanh hơn. So sánh trạng từ *quickly* bằng *more quickly*.
+- **Câu 5: D** Đăng ký trên một trang web: *on the school website*. Không dùng *by* để chỉ vị trí trên trang.
+- **Câu 6: A** *Set a goal* = đặt mục tiêu. *Send* là gửi; *do* và *take* không đi với *a goal* theo nghĩa này.
+- **Câu 7: C** *Bottle* là danh từ số ít, đếm được và chưa xác định. *Reusable* bắt đầu bằng âm /r/ nên dùng *a*.
+- **Câu 8: C** *Cut down on plastic waste* là giảm lượng rác nhựa. *Turn down* thường là từ chối hoặc vặn nhỏ.
+- **Câu 9: A** Đề hỏi **trái nghĩa**. *Obsolete* = lỗi thời, không còn hữu dụng; đối lập là *useful and up-to-date*.
+- **Câu 10: B** Đọc câu trước: công nghệ không chỉ lấy đi việc làm. *It also creates ...* tiếp tục nói về **technology**.
+- **Câu 11: D** Ví dụ bác sĩ làm việc cùng y tá cho thấy *collaborate* = *work together* (hợp tác).
+- **Câu 12: C** Đoạn 2 nêu hai chiều: tự động hóa thay đổi việc cũ, công nghệ cũng tạo cơ hội mới. Các ý tuyệt đối hóa đều sai.
+- **Câu 13: A** Thợ làm tóc dùng ứng dụng đặt lịch để sắp xếp cuộc hẹn trước khi khách đến, không phải để thay mọi kỹ năng nghề.
+- **Câu 14: B** Các ví dụ về nghề và công nghệ cùng dẫn tới lời khuyên rèn kỹ năng để thích nghi với thị trường lao động.
+- **Câu 15: D** Thức ăn thừa để làm khí sinh học thường được thu ở *cafeteria* (nhà ăn), không phải thư viện hay sân chơi.
+- **Câu 16: D** Cả cụm *Maintaining a healthy lifestyle* (việc duy trì lối sống lành mạnh) là chủ ngữ của *helps*.
+- **Câu 17: C** Đây là lời khuyên khi đến nơi mới. Sau mệnh đề *If you visit ...* có thể dùng mệnh lệnh **learn** để bảo người nghe tìm hiểu văn hóa.
+- **Câu 18: A** Người khách cảm ơn sau khi được chỉ đường. Chọn lời đáp lịch sự, phù hợp vai người vừa giúp đỡ.
+- **Câu 19: B** Công việc cần nhiều năng lượng, sáng tạo và kiên nhẫn nên *demanding* (đòi hỏi nhiều công sức), không phải *simple*.
+- **Câu 20: D** *Back then* và *ran* đặt bối cảnh quá khứ. Thói quen bán rau khi ấy dùng quá khứ đơn *sold*.
+- **Câu 21: C** *Pursue a dream* = theo đuổi ước mơ. Sau *to* chỉ mục đích dùng động từ nguyên mẫu.
+- **Câu 22: A** Càng dùng mạng nhiều thì càng ít thời gian ngoài trời. *Time* không đếm được → *the less time they have*, không đảo trợ động từ.
+- **Câu 23: B** Bàn gỗ thuộc quán nên dùng *whose wooden tables*. Động từ chính theo chủ ngữ *The Green Café* số ít → *attracts*.
+- **Câu 24: C** *Equipment* không đếm được nên không dùng *a*. *So* nối kết quả và *on cold days* chỉ những ngày lạnh.
+- **Câu 25: A** Câu trước khuyên tránh lãng phí điện. *This means ...* cụ thể hóa bằng việc tắt đèn, quạt khi không dùng.
+- **Câu 26: B** Sau *To begin with* là *Next* (c), rồi *Finally* (b). *These simple actions* tổng kết tất cả ở câu (a).
+- **Câu 27: D** *Holography* có âm /h/ đầu từ. Chữ h trong *exhausted, honour, honesty* không phát âm thành /h/.
+- **Câu 28: B** Chữ a trong *performance* đọc /ə/ ở âm tiết yếu, còn trong ba từ kia đọc /æ/.
+- **Câu 29: D** Cần một cụm danh từ làm chủ ngữ cho *can also help*: từ chỉ định + tính từ + danh từ → *these simple steps*.
+- **Câu 30: A** *This* số ít → *allows*. Cấu trúc *allow somebody to do something* → *allows students to review*.
+- **Câu 31: A** *Achieve better results* là đạt kết quả tốt hơn; sau *help them* có thể dùng nguyên mẫu không *to*.
+- **Câu 32: D** *A strong connection to* = mối liên hệ chặt chẽ với. *Between* cần hai phía được nối bằng *and*.
+- **Câu 33: B** Nếu học sinh tập đều thì sẽ tự lập hơn: *If + hiện tại đơn, ... will ...*. Bản luyện bỏ chữ *If* in lặp trước ô trống trong PDF.
+- **Câu 34: D** Trước *is* cần danh từ đứng làm chủ ngữ. *Success* = thành công; *successful* là tính từ, *succeed* là động từ.
+- **Câu 35: B** Túi vô chủ cần được báo cho nhân viên an ninh. Không tự mở hoặc di chuyển túi.
+- **Câu 36: D** Thông báo nói về trách nhiệm khi xảy ra chấn thương, không quy định giờ mở cửa hoặc cấp phép vào chơi.
+- **Câu 37: C** Sau *However* cần ý đối lập với cuộc sống hiện đại: phong tục truyền thống vẫn quan trọng.
+- **Câu 38: A** *These activities* cần động từ. *Help them learn ... and understand ...* nối hai việc các bạn học được qua nấu ăn.
+- **Câu 39: D** *In the past* đi với *played*. Chi tiết trò chơi dân gian dẫn vào *these games* ở câu sau.
+- **Câu 40: B** Sau hoạt động tham gia sự kiện cần mục đích: *to understand traditions better* (để hiểu truyền thống hơn).
 
 </details>
