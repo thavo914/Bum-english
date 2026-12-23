@@ -19,41 +19,88 @@ nephew-study/
 │   └── flashcards/                  # Bộ flashcards từ vựng
 │
 ├── math/                            # 📐 MÔN TOÁN HỌC (LỚP 9 & ÔN THI VÀO 10)
-│   ├── topics/                      # 8 Chuyên đề kiến thức trọng tâm (Căn thức, Đồ thị, Hệ PT, Vi-ét, Hình 9...)
+│   ├── topics/                      # Chuyên đề kiến thức trọng tâm (Căn thức, Đồ thị, Hệ PT, Vi-ét, Hình 9...)
 │   ├── lessons/                     # Lộ trình luyện tập Tuần/Ngày (2-File Daily Practice)
 │   │   └── week-01-can-thuc-dai-so/
 │   ├── exams/                       # Bộ đề thi vào 10 môn Toán (Hà Nội, TP.HCM, Cần Thơ,...)
 │   ├── assessments/                 # Sổ tay bẫy tử thần (MISTAKE_LOG.md) & Bài test định kỳ
 │   └── cheatsheets/                 # Sổ tay công thức 1 trang (Đại số 9 & Hình học 9)
 │
-├── public/                          # Web Dashboard giao diện đa môn tương tác cao
+├── public/                          # Giao diện tiếng Việt, minh họa và trình đọc
+├── src/content/                     # Quét, lọc, xử lý Markdown và đóng gói học liệu
+├── src/domain/                      # API tiến độ, điều hướng và xác thực Access
+├── config/                          # Ngoại lệ học liệu và câu hỏi luyện nói
+├── migrations/                      # SQL dùng chung cho SQLite và D1
 ├── scripts/                         # Bộ công cụ số hóa OCR PDF, phân loại câu hỏi & tra cứu đề thi
-├── server.js                        # Node.js backend phục vụ Web Dashboard & AI Voice Buddy Leo
+├── server.js                        # Express và SQLite trên máy cá nhân
+├── worker.js, cloudflare.config.ts   # Worker studyhub, Static Assets, D1 và Access
 ├── Dockerfile & docker-compose.yml  # Đóng gói và chạy môi trường tự động
 └── AGENTS.md                        # Quy chuẩn sư phạm & hướng dẫn dành cho AI Pair Programmer
 ```
 
 ---
 
-## 🚀 Chạy Dashboard Trực Quan Trên Trình Duyệt
+## Học trên web
 
-### Cách 1: Chạy Bằng Docker (Khuyên Dùng)
+[studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev) dùng chính sách Cloudflare Access **All Workers** hiện có. Chỉ thành viên tài khoản Cloudflare được đăng nhập. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại và máy tính để học tiếp. Bấm biểu tượng đám mây để tải thay đổi từ máy kia.
+
+1. Mở **Hôm nay → Chọn tuần** để chọn riêng tuần Anh và Toán. Lần đầu trang đề xuất tuần mới nhất. Ngày học tính theo giờ Việt Nam.
+2. Chọn môn → **Bài học**, **Tài liệu** hoặc **Luyện đề**. Có thể tìm không dấu bằng `Ctrl+K`. Bài tập về nhà nằm dưới phần trên lớp.
+3. Làm trên giấy hoặc nhập nháp. Mở đáp án để tự kiểm tra, đánh dấu tiêu chí sao và nhấn **Hoàn thành**. Tích sao, hoàn thành và xem đáp án là ba thao tác độc lập.
+4. Trong bài Anh, bấm vào từ trong bảng hoặc chọn cụm rồi **Lưu để ôn**. Luyện nói với Leo bằng câu hỏi biên soạn, nói trực tiếp hoặc gõ câu trả lời. Không cần mic hoặc API AI.
+5. **Ghi lỗi** để hẹn ngày thử lại trong **Ôn lại**. **Tiến độ → Xuất JSON** tải bản sao cá nhân sau khi lưu xong. Khi hiện **Cần thử lại**, bấm để gửi lại hoặc chọn bản ghi khi hai thiết bị cùng sửa. Tệp JSON hiện là bản sao, chưa có chức năng nhập lại.
+
+## Chạy local
+
+Dùng Node.js 24 LTS và npm từ thư mục gốc. Không cần `.env`, Python, dịch vụ cloud hoặc repo khác.
+
+```bash
+npm ci
+npm run dev
+```
+
+Mở [http://127.0.0.1:3000](http://127.0.0.1:3000). Một hồ sơ local trong `.data/study.sqlite`. Có thể đặt biến môi trường `PORT` và `STUDY_DB` trước khi chạy. Dữ liệu này độc lập với D1 online.
+
+### Docker
 ```bash
 docker compose up -d --build
 ```
-Truy cập trình duyệt: **[http://localhost:3001](http://localhost:3001)**
 
-### Cách 2: Chạy Trực Tiếp Bằng Node.js
+Mở [http://127.0.0.1:3001](http://127.0.0.1:3001). Dữ liệu SQLite trong volume `study-data` được giữ khi tạo lại container. `docker compose down -v` sẽ xóa volume.
+
+## Thêm bài và kiểm tra
+
+- Giữ workflow trong `.antigravity/workflows/`. Thêm Markdown vào `english/lessons/week-NN-…` hoặc `math/lessons/week-NN-…`. Hỗ trợ cặp tệp ngay dưới tuần, `day-NN/`, các phần đánh số, `week-overview.md` và `homework/thu-4.md` đến `thu-7.md`. Khởi động lại server hoặc `docker compose restart app` sau khi cập nhật học liệu. Bản online cập nhật qua GitHub `main`.
+- Đường dẫn tương đối tính từ tệp Markdown. Chỉ những tài liệu được phân loại trong `src/content/catalog.js` mới vào gói web. Đề kiểm tra mới trong `assessments/` cần được duyệt trước khi thêm vào danh sách. Học liệu gốc vẫn là nguồn chuẩn.
+- Có thể đặt `id` ổn định trong YAML đầu tệp. Nếu đổi tên, khai báo `aliases` từ đường dẫn cũ sang mới và đặt `overrides[đường_dẫn_mới].originalPath` bằng đường dẫn đầu tiên trong `config/curriculum.json` để giữ khóa tiến độ sinh tự động. `overrides` cũng hỗ trợ `title`, `weekday` (1 = thứ hai), `rubric` gồm ba tiêu chí và `hints` theo mã bài. `config/leo.json` dùng khóa `tuần.ngày` hoặc `tuần`.
+- Tuần 7 Toán ghi 6 bài trên lớp ở tổng quan nhưng có 14 bài trong tệp chính. Website giữ đủ, phân biệt với 8 bài về nhà. Với tài liệu OCR lỗi, dùng **Mở PDF gốc**.
+
 ```bash
-npm install
-npm run dev
+npm run content:check
+npm run build:ci
+npm run test:browser
 ```
-Truy cập trình duyệt: **[http://localhost:3000](http://localhost:3000)**
 
----
+`content:check` báo tệp loại, cảnh báo đường dẫn/công thức/lịch và thống kê. `build:ci` chạy `npm test`, `npm run build` rồi `npm run test:worker` trên gói vừa tạo với Miniflare, Access mô phỏng và D1 tạm. `test:browser` chạy riêng trên máy có Chrome (hoặc `CHROME_CHANNEL=msedge`), SQLite tạm và hai kích thước màn hình.
 
-## 🎙️ Luyện Nói Tiếng Anh Cùng AI Buddy "Leo"
-Mỗi ngày trong phần Tiếng Anh đều có **AI Voice Mission**. Bum có thể mở chế độ ChatGPT Voice hoặc nhấn kết nối AI Buddy Leo trên Web Dashboard để luyện phản xạ nói tiếng Anh ngắn gọn và tự nhiên.
+## Triển khai qua GitHub → Cloudflare Workers Builds
+
+**Mỗi lần đẩy hoặc hợp nhất vào [`main`](https://github.com/thavo914/Bum-english/tree/main) sẽ tự động cập nhật production.** Chạy các kiểm tra trên trước khi đưa mã lên GitHub. Không deploy trực tiếp từ máy cá nhân.
+
+Trong Cloudflare → `studyhub` → **Settings → Build**, cấu hình cho nhánh `main`:
+
+| Thiết lập | Giá trị |
+| --- | --- |
+| Thư mục gốc | `/` |
+| Build command | `npm run build:ci` |
+| Deploy command (chỉ chạy trên Cloudflare) | `npx cf deploy --prebuilt --message GitHub:main@$WORKERS_CI_COMMIT_SHA` |
+| Preview cho nhánh khác | Tắt |
+
+Workers Builds chỉ triển khai khi các bước kiểm thử và build thành công. Kiểm tra SHA trong **Builds** và thông điệp phiên bản trong **Deployments** trùng với commit trên GitHub. Mở trang bằng cửa sổ ẩn danh để kiểm tra chuyển hướng đăng nhập. Nếu build lỗi, xem log, sửa rồi đưa thay đổi lên GitHub hoặc thử lại chính build đó khi lỗi do hạ tầng.
+
+Worker `studyhub` sử dụng D1 `studyhub-progress`, không dùng DB bên ngoài dự án. `cloudflare.config.ts` xác định DB, issuer và audience của Access. Mọi request đi qua Worker trước Static Assets; Worker xác minh JWT, hostname và tài khoản. Preview URL bị tắt. Nếu tạo ứng dụng Access riêng sau này, cập nhật audience và issuer trong cấu hình theo ứng dụng mới trước khi deploy.
+
+Sau khi `npm ci`, dùng CLI `cf` (có thể thay `cf` bằng `npx cf`). Khi có migration mới, thử `cf d1 migrations apply <id-D1-trong-cloudflare.config.ts> --local` trước, rồi mới áp dụng cùng lệnh bỏ `--local` cho D1 thật. Không cần migration khi chỉ thêm bài.
 
 ---
 

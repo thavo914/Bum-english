@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130">
+ <defs>
+  <linearGradient id="case" x1="0" x2=".76" y2="1"><stop stop-color="#d7bfff"/><stop offset=".4" stop-color="#aa89ff"/><stop offset="1" stop-color="#8050e3"/></linearGradient>
+  <linearGradient id="lcd" x2=".85" y2="1"><stop stop-color="#283873"/><stop offset="1" stop-color="#5b68a4"/></linearGradient>
+  <linearGradient id="tri" x2="1" y2=".3"><stop stop-color="#ffbf28"/><stop offset=".48" stop-color="#ffe773"/><stop offset="1" stop-color="#ffbb25"/></linearGradient>
+  <filter id="s" x="-.55" y="-.5" width="2.1" height="2.2"><feDropShadow dy="5" dx="1" stdDeviation="4" flood-color="#5332c0" flood-opacity=".26"/></filter>
+  <g id="k"><rect width="13" height="11" rx="3" y="2" fill="#6941c9"/><rect width="13" height="11" rx="3" fill="#f7f7ff"/></g>
+ </defs>
+ <g transform="translate(52 12) rotate(13)" filter="url(#s)">
+  <rect y="5" width="68" height="89" rx="12" fill="#6937cd"/><rect width="68" height="89" rx="12" fill="url(#case)"/>
+  <rect x="9" y="9" width="50" height="23" rx="5" fill="url(#lcd)" stroke="#b697ff" stroke-width="2"/>
+  <path d="M14 10h17L17 31h-5q-2 0-2-5V14q0-4 4-4" fill="#fff" opacity=".14"/>
+  <path d="M36 19v6m4-8h6v4h-6v4h6m2-8h6v8h-6m1-4h5" fill="none" stroke="#aaede4" stroke-width="1.8"/>
+  <use href="#k" x="10" y="39"/><use href="#k" x="28" y="39"/><use href="#k" x="46" y="39"/>
+  <use href="#k" x="10" y="54"/><use href="#k" x="28" y="54"/>
+  <use href="#k" x="10" y="69"/><use href="#k" x="28" y="69"/>
+  <rect width="13" height="26" x="46" y="56" rx="4" fill="#6d3eba"/>
+  <rect width="13" height="26" x="46" y="54" rx="4" fill="#ff905b"/><path d="M49 65h7m-7 4h7" stroke="white" stroke-width="2"/>
+ </g>
+ <g transform="translate(8 64) rotate(-14)" filter="url(#s)">
+  <path id="t" d="M0 4Q0-4 6 1L58 50Q63 55 56 55H5Q0 55 0 50ZM12 25V44H32Z" fill-rule="evenodd" fill="#e88818" transform="translate(0 3)"/>
+  <path d="M0 4Q0-4 6 1L58 50Q63 55 56 55H5Q0 55 0 50ZM12 25V44H32Z" fill-rule="evenodd" fill="url(#tri)"/>
+  <path d="M1 15h5m-5 7h7m-7 7h5m-5 7h7m-7 7h5" stroke="#ec9823" stroke-width="2"/>
+ </g>
+ <path d="M22 25v12m-6-6h12" stroke="#8762ed" stroke-linecap="round" stroke-width="5" transform="rotate(-13 23 32)"/>
+ <path d="M120 85v11m-5-5h10" stroke="#39bec1" stroke-linecap="round" stroke-width="4" transform="rotate(25 120 90)"/>
+ <circle cx="120" cy="56" r="3" fill="#ffbc32"/>
+</svg>

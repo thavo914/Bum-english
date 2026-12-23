@@ -1,19 +1,35 @@
 {
-  "name": "nephew-english-app",
+  "name": "bum-study-hub",
   "version": "1.0.0",
-  "description": "Interactive A1-A2 English Learning Hub for 14-year-old nephew",
-  "main": "server.js",
+  "private": true,
+  "description": "Tiếng Anh A1–A2 và Toán 9 ôn thi vào 10",
+  "engines": { "node": ">=24" },
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "content:check": "node scripts/content-check.js",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.js",
+    "test:worker": "node scripts/worker-check.js",
+    "build": "cf build",
+    "build:ci": "npm test && npm run build && npm run test:worker"
   },
   "dependencies": {
-    "@google/genai": "^2.24.0",
-    "express": "^4.21.2",
-    "highlight.js": "^11.12.0",
-    "js-yaml": "^5.4.2",
-    "marked": "^18.0.11",
-    "ws": "^8.21.3"
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "express": "^5.2.1",
+    "jose": "^6.3.1",
+    "katex": "^0.19.1",
+    "lucide-static": "^1.95.0",
+    "marked": "^18.4.4",
+    "sanitize-html": "^2.19.0",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "^1.3.0",
+    "miniflare": "5.20261217.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.5"
   }
 }

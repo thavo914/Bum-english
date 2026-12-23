@@ -1,15 +1,12 @@
 services:
   app:
     build: .
-    container_name: nephew-study-app
     ports:
-      - "3001:3000"
-    env_file:
-      - path: .env
-        required: false
+      - "127.0.0.1:3001:3000"
     volumes:
-      - ./english:/app/english
-      - ./math:/app/math
-      - ./public:/app/public
-      - ./server.js:/app/server.js
+      - ./english:/app/english:ro
+      - ./math:/app/math:ro
+      - study-data:/app/.data
     restart: unless-stopped
+volumes:
+  study-data:

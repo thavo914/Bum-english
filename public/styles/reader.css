@@ -1,0 +1,102 @@
+.reader-head, .timer, .timer button, .paper-tools, .size, .foot-controls, #rubric label, .side-link { display: flex; align-items: center; gap: 9px; }
+.reader-head, .foot-controls { justify-content: space-between; }
+.reader-head { margin-bottom: 18px; }
+.timer { background: #fff; padding: 4px 8px 4px 14px; border-radius: 13px; border: 1px solid var(--line); color: var(--teal); font-variant-numeric: tabular-nums; }
+.timer strong { color: var(--ink); }
+.timer button { min-width: 33px; min-height: 34px; border-radius: 8px; justify-content: center; }
+.timer button:hover, .size button:hover { background: #e5f7f4; }
+.timer .icon { width: 18px; }
+.return { margin: 0 0 16px; background: #e2f7f1; color: #036959; }
+.reading { min-width: 0; }
+.outline { max-height: calc(100vh - 120px); overflow: auto; }
+.outline:not(:has(a,summary)) { display: none; }
+.reader:has(.outline:not(:has(a,summary))) { display: block; max-width: 900px; margin: auto; }
+.steps a, .switch a { font-size: 14px; padding: 10px 12px; }
+.steps a .icon { color: var(--teal); }
+.choose-part { display: block; padding: 4px 12px 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.switch+.choose-part { margin-top: 8px; }
+.switch+.steps { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.side-link, #contents summary { font-weight: 700; font-size: .88rem; padding: 11px 12px; border-radius: 10px; }
+.side-link { color: var(--teal); overflow-wrap: anywhere; }
+#contents button { display: block; width: 100%; text-align: left; font-size: .83rem; line-height: 1.55; color: var(--muted); border-radius: 7px; padding: 7px 12px; overflow-wrap: anywhere; }
+.paper { padding: 18px clamp(20px, 3vw, 42px) 30px; overflow-wrap: anywhere; }
+.paper-tools { gap: 22px; padding-bottom: 13px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+.paper-tools .text-link { padding: 7px 0; }
+.size { margin-right: auto; gap: 3px; }
+.size button { border-radius: 8px; font-size: 14px; background: #f3f7fa; font-weight: 700; padding: 7px 10px; }
+.markdown { color: #243a51; font-size: var(--read,17px); line-height: 1.8; }
+.markdown > :first-child { margin-top: 0; }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 { margin: 1.35em 0 .7em; color: #19334d; line-height: 1.45; }
+.markdown h1 { font-size: 1.55em; }
+.markdown h2 { font-size: 1.29em; }
+.markdown h3 { font-size: 1.15em; }
+.markdown p { margin: .9em 0; }
+.markdown ol, .markdown ul { padding-left: 1.45em; margin: .75em 0; }
+.markdown li { margin: .42em 0; }
+.markdown a, .markdown .term { color: #096d92; text-decoration: underline; text-underline-offset: 3px; }
+.markdown .term { font-weight: 750; color: var(--teal); text-decoration-style: dotted; }
+#save-word.ready { color: #0961d1; }
+.markdown pre, dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.markdown code { padding: .14em .3em; border-radius: 5px; background: #f0f4f9; font-size: .9em; }
+.markdown hr { margin: 1.7em 0; height: 1px; background: var(--line); border: none; }
+.markdown blockquote, .callout, .hints p { background: #f0faf8; padding: .85em 1.15em; margin: 1em 0; border-left: 4px solid #22b69f; border-radius: 4px 13px 13px 4px; font-size: .95em; }
+.markdown blockquote > :first-child, .callout > :first-child { margin-top: 0; }
+.markdown blockquote > :last-child, .callout > :last-child { margin-bottom: 0; }
+.callout.caution, .callout.warning, .hints p { background: #fff7e9; border-color: #f6a93e; }
+.hints { margin-top: 24px; }
+.hints button .icon { color: #d38100; }
+.table-scroll { overflow-x: auto; margin: 1.3em 0; border: 1px solid var(--line); border-radius: 15px; }
+.markdown table { width: 100%; border-spacing: 0; border-collapse: collapse; font-size: .91em; line-height: 1.62; overflow-wrap: normal; }
+.markdown th, .markdown td { border: 1px solid var(--line); padding: 11px 14px; text-align: left; vertical-align: top; min-width: 95px; }
+.markdown th { background: #edf6fa; }
+.markdown table tr:nth-child(even) { background: #fafcfd; }
+.markdown td:last-child { min-width: 175px; }
+.markdown details, #leo details { padding: .9em 1.1em; margin: 1.3em 0; border: 1px solid #bce6dd; background: #fbfffe; border-radius: 14px; }
+.markdown.answers { padding-top: 16px; }
+.markdown summary, #leo summary { color: #067565; }
+.markdown img { display: block; cursor: zoom-in; max-height: 450px; object-fit: contain; margin: 1em auto; }
+.markdown .tex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: .05em 0; }
+.markdown .tex.display { display: block; }
+.markdown .katex-display { width: max-content; margin: .7em auto; }
+.markdown .katex { font-size: 1.1em; }
+.markdown .katex-error { white-space: pre-wrap; }
+.field { margin-top: 25px; gap: 8px; }
+.field textarea { padding: 14px; line-height: 1.7; min-height: 118px; }
+.field #notes { min-height: 80px; }
+#rubric, #leo { margin-top: 22px; background: #fffaef; border: 1px solid #f9e9bf; padding: 20px; border-radius: 15px; }
+#rubric strong { white-space: nowrap; }
+#rubric label { cursor: pointer; margin-top: 12px; font-size: .94rem; }
+#rubric label .icon { color: #b9a574; }
+#rubric :checked + .icon { fill: #ffcc39; color: #dd900c; }
+#leo { background: #f2f7ff; border-color: #deeafa; }
+#leo h3 { margin-top: 10px; }
+.foot-controls { margin-top: 23px; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 800px) {
+  .outline { position: static; padding: 9px; max-height: none; }
+  .steps, .switch { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+  .choose-part { padding: 5px 11px; }
+  .steps a, .switch a { flex: none; gap: 4px; }
+  .side-link { display: inline-flex; }
+  .paper-tools { gap: 12px; }
+  .reader { gap: 12px; }
+}
+@media (max-width: 550px) {
+  .reader-head { gap: 6px; margin: 0 1px 14px; }
+  .reader-head .text-link { font-size: 12px; line-height: 1.55; gap: 4px; }
+  .timer { gap: 3px; padding: 3px 4px 3px 10px; font-size: .9rem; }
+  .timer>.icon { display: none; }
+  .timer button { width: 36px; height: 36px; }
+  .paper { padding: 13px 15px 19px; }
+  .paper-tools { gap: 9px; margin-bottom: 17px; }
+  .paper-tools .text-link { font-size: .76rem; gap: 4px; }
+  .size button { font-size: 13px; padding: 8px; }
+  .markdown { line-height: 1.7; }
+  .markdown h1 { font-size: 1.28em; }
+  .markdown h2 { font-size: 1.14em; }
+  .markdown h3 { font-size: 1.05em; }
+  .markdown blockquote, .markdown details, .callout { padding: .7em; }
+  #rubric, #leo { padding: 14px; }
+  #rubric h3 { font-size: 16px; }
+  #rubric label { font-size: .88rem; }
+  .foot-controls button, .foot-controls a { font-size: 13px; gap: 5px; padding: 11px 12px; flex-grow: 1; }
+}

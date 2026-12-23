@@ -1,0 +1,28 @@
+{
+  "aliases": {},
+  "overrides": {
+    "english/lessons/week-06-future-tech-linearthinking/01-knowledge.md": {
+      "title": "Future Tech 2045 & Linearthinking"
+    },
+    "english/lessons/week-06-future-tech-linearthinking/02-exercises.md": {
+      "title": "Luyện đọc hiểu và sắp xếp hội thoại"
+    },
+    "math/lessons/week-07-tong-on-toan-dien-lap-he-phuong-trinh/01-kien-thuc-va-phuong-phap.md": {
+      "title": "Tổng ôn lập hệ phương trình",
+      "numberedClass": true
+    },
+    "math/lessons/week-07-tong-on-toan-dien-lap-he-phuong-trinh/homework/thu-4.md": {
+      "title": "Điện máy và chuyển động lệch giờ",
+      "hints": {
+        "b7": [
+          "Em cần tìm giá trước hay sau khi giảm? Đơn vị là gì?",
+          "Gọi giá ban đầu của tủ lạnh và tivi là x, y triệu đồng. Điều kiện: 0 < x, y < 45. Vậy x + y = 45.",
+          "Số tiền đã giảm là 45 − 38,64 = 6,36 triệu đồng. Vậy 0,18x + 0,12y = 6,36."
+        ]
+      },
+      "check": {
+        "b7": "Thay y = 45 − x: 0,06x + 5,4 = 6,36. Suy ra x = 16, y = 29. Thử lại: 0,82 × 16 + 0,88 × 29 = 38,64 (triệu đồng)."
+      }
+    }
+  }
+}

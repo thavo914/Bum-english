@@ -1,0 +1,38 @@
+import manifest from './.generated/manifest.json';
+import { identify } from './src/domain/access.js';
+import { route, security } from './src/domain/routes.js';
+
+async function readBody(request) {
+  if (!request.headers.get('content-type')?.startsWith('application/json') || !request.body) return null;
+  const decoder = new TextDecoder();
+  let size = 0, raw = '';
+  for await (const chunk of request.body) {
+    size += chunk.byteLength;
+    if (size > 65536) return null;
+    raw += decoder.decode(chunk, { stream: true });
+  }
+  return JSON.parse(raw + decoder.decode());
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const owner = await identify(request, env);
+    if (!owner || (request.method === 'POST' && request.headers.get('origin') !== url.origin)) {
+      return new Response('Cần đăng nhập Cloudflare Access.', { status: 403, headers: security });
+    }
+    try {
+      const result = await route({
+        url, method: request.method, owner, manifest, json: () => readBody(request),
+        query: async (sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results,
+        asset: file => env.ASSETS.fetch(new Request(new URL(file, url), request))
+      });
+      const response = new Response(result.body, result);
+      for (const [k, v] of Object.entries(security)) response.headers.set(k, v);
+      return response;
+    } catch {
+      console.error(JSON.stringify({ message: 'Study Hub request failed', method: request.method }));
+      return Response.json({ error: 'Không thể xử lý dữ liệu.' }, { status: 500, headers: security });
+    }
+  }
+};

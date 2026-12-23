@@ -9,6 +9,14 @@ node_modules/
 
 # Build outputs
 dist/
+.cloudflare/
+.generated/
+.data/
+.dev.vars*
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
 
 # Editor / IDE configs
 .idea/

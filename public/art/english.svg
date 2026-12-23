@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130">
+ <defs>
+  <linearGradient id="book" x1="0" x2="1" y2="1"><stop stop-color="#89d7ff"/><stop offset=".32" stop-color="#48a6ff"/><stop offset="1" stop-color="#2960e8"/></linearGradient>
+  <linearGradient id="spine"><stop stop-color="#2b65d3"/><stop offset=".45" stop-color="#65c3ff"/><stop offset="1" stop-color="#3e89f4"/></linearGradient>
+  <linearGradient id="pages" x2="0" y2="1"><stop stop-color="#88bae9"/><stop offset=".7" stop-color="white"/><stop offset="1" stop-color="#bde5ff"/></linearGradient>
+  <linearGradient id="gold"><stop stop-color="#f59b18"/><stop offset=".35" stop-color="#ffe782"/><stop offset=".58" stop-color="#ffca35"/><stop offset="1" stop-color="#f8901b"/></linearGradient>
+  <filter id="s" x="-.5" y="-.5" width="2" height="2"><feDropShadow dy="6" dx="2" stdDeviation="4" flood-color="#1e55b1" flood-opacity=".24"/></filter>
+ </defs>
+ <g transform="rotate(-13 70 70)" filter="url(#s)">
+  <rect x="31" y="28" width="73" height="84" rx="8" fill="#1c52c9"/>
+  <rect x="32" y="90" width="68" height="18" rx="6" fill="url(#pages)"/>
+  <path d="M54 102v17l6-5 6 5v-17" fill="#ff774e"/>
+  <path d="M30 103V29q0-9 10-9h57q6 0 6 6v65q0 6-6 6H40q-9 0-10 6" fill="url(#book)"/>
+  <path d="M29 104V30q0-10 11-10h2v77q-11 0-11 8" fill="url(#spine)"/>
+  <path d="M40 23h57" stroke="white" opacity=".48" stroke-width="2"/>
+  <text font-family="Arial,sans-serif" font-weight="900" font-size="33" x="49" y="69" fill="#2659cf">Aa</text>
+  <text font-family="Arial,sans-serif" font-weight="900" font-size="33" x="48" y="67" fill="#fff">Aa</text>
+ </g>
+ <g transform="translate(115 52) rotate(26)" filter="url(#s)">
+  <rect x="-8" width="16" height="55" rx="5" fill="url(#gold)"/><path fill="#ff7861" d="M-8 8V4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4"/>
+  <path d="M-8 8h16v5H-8" fill="#e3eeff"/><path d="M-8 51 0 68 8 51" fill="#ffdda0"/><path d="M-3 61 0 68 3 61" fill="#20324a"/>
+ </g>
+ <path fill="#ffb723" d="m17 39 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM106 13l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+ <circle cx="23" cy="91" r="3" fill="#8dcaff"/><circle cx="120" cy="37" r="2.7" fill="#549ff8"/>
+</svg>
