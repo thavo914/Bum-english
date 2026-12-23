@@ -2,6 +2,7 @@ import { $, all, dayKey, esc, icon, modal, subjects } from './common.js';
 import { openStore } from './store.js';
 import { home, library, progress, review, searchBox, chooseWeeks } from './pages.js';
 import { reader } from './reader.js';
+import { speaker } from './words.js';
 
 const main = $('#main');
 const routes = [
@@ -22,16 +23,17 @@ function failure(message) {
 async function start() {
   const { docs, version } = await (await fetch('/api/catalog')).json();
   const store = await openStore(version, () => show(window.scrollY));
-  let controller, today, firstLoad = true;
-  const context = () => ({ docs, store, main, today, refresh: () => show(window.scrollY), signal: controller.signal });
+  let controller, today, speech, firstLoad = true;
+  const context = () => ({ docs, store, main, today, speech, refresh: () => show(window.scrollY), signal: controller.signal });
   async function show(position = 0) {
     controller?.abort();
     controller = new AbortController();
     const { signal } = controller;
+    speech = speaker(main, signal);
     today = dayKey();
     const [path, query] = location.hash.slice(1).split('?');
     const params = new URLSearchParams(query);
-    const [page = 'today', id] = path.split('/');
+    const [page = 'today', id] = path === 'dictation' ? ['english', 'listening'] : path.split('/');
     const section = page === 'read' ? docs.find(d => d.id === id)?.subject : page || 'today';
     const title = routes.find(r => r[0] === section)?.[2] ?? 'Hôm nay';
     document.title = `${title} · Bum Study Hub`;
@@ -44,7 +46,7 @@ async function start() {
     try {
       let anchored = false;
       if (page === 'read') anchored = await reader(context(), id, params);
-      else if (Object.hasOwn(subjects, page)) library(context(), page, id, params);
+      else if (Object.hasOwn(subjects, page)) await library(context(), page, id, params);
       else if (page === 'review') review(context(), id);
       else if (page === 'progress') progress(context());
       else home(context());

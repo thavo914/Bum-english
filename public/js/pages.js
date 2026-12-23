@@ -1,5 +1,7 @@
 import { $, all, esc, fold, icon, modal, notify, dayKey, isoDay, addDays, displayDate, subjects, labels, docLink,
   docRow, weekLabel, schedule, teachingWeek, weekly, isDone } from './common.js';
+import { audioButton } from './words.js';
+import { listening, notebook } from './listening.js';
 
 const subjectsList = Object.keys(subjects);
 const findDoc = (docs, row) => docs.find(d => d.id === row.key.split(':')[1]);
@@ -83,6 +85,22 @@ function lessonCard(task, store) {
     <span class="go">${icon('arrow-right')}</span></a>`;
 }
 
+function lastListening({ docs, store }) {
+  const row = store.entries('listening').sort((a, b) => b.updated - a.updated)[0];
+  if (!row) return;
+  const [, source, mode] = row.key.split(':');
+  const doc = findDoc(docs, row);
+  if (!doc && source !== 'saved') return;
+  const { answered, correct, total } = row.value;
+  const query = doc ? `lesson=${doc.id}` : 'source=saved';
+  const sentence = mode === 'example';
+  return {
+    href: `#english/listening?${query}${sentence ? '&mode=sentence' : ''}`,
+    title: `${doc ? weekLabel(doc) : 'Từ đã lưu'} · ${sentence ? 'Nghe câu' : 'Nghe từ'}`,
+    answered, correct, total, unfinished: answered < total
+  };
+}
+
 export function home(ctx) {
   const { main, docs, store, today } = ctx;
   const tasks = subjectsList.map(s => schedule(docs, s, store, today)).filter(Boolean);
@@ -91,7 +109,10 @@ export function home(ctx) {
   const due = store.entries('mistake').filter(m => !m.value.done && m.value.due <= today);
   const intro = next?.active ? `Học tiếp ${subjects[next.doc.subject]} · ${weekLabel(next.doc)}${next.step !== 'main' ? ` · ${next.doc.steps.find(s => s.id === next.step)?.label}` : ''}`
     : next ? 'Sẵn sàng chinh phục bài học hôm nay chưa?' : 'Đã hoàn thành bài học tuần này. Cùng ôn lại nhé!';
+  const last = lastListening(ctx);
   const shortcuts = [
+    [last?.unfinished ? last.href : '#english/listening', 'headphones', 'Luyện nghe từ vựng',
+      last?.unfinished ? `${last.answered}/${last.total}` : ''],
     ['#review/mistakes', 'notebook-pen', 'Sổ lỗi sai', due.length ? `${due.length} cần ôn` : ''],
     ['#review/words', 'wallet-cards', 'Từ vựng đã lưu', ''],
     ['#math/resources?filter=formula', 'sigma', 'Công thức Toán', '']
@@ -124,14 +145,18 @@ export function library(ctx, subject, tab = 'lessons', params) {
   const filter = params.get('filter');
   const list = docs.filter(d => d.subject === subject && group(d) === tab);
   const lessons = tab === 'lessons';
-  const tabs = { lessons: 'Bài học', resources: 'Tài liệu', exams: 'Luyện đề' };
+  const tabs = { lessons: 'Bài học', ...(subject === 'english' && { listening: 'Luyện nghe' }),
+    resources: 'Tài liệu', exams: 'Luyện đề' };
+  const listen = subject === 'english' && tab === 'listening';
+  const header = `<div class="page-head ${subject}"><span class="tile">${icon(listen ? 'headphones' : subject === 'math' ? 'calculator' : 'languages')}</span>
+    <h1>${listen ? 'Luyện nghe' : subjects[subject]}</h1>${listen ? '' : `<button class="secondary" id="weeks">${icon('sliders-horizontal')}Chọn tuần</button>`}</div>
+    <div class="tabs">${Object.entries(tabs).map(([key,label]) => `<a class="${tab === key ? 'current' : ''}" href="#${subject}/${key}${key === 'listening' && lessons ? `?week=${week}` : ''}">${label}</a>`).join('')}</div>`;
+  if (listen) return listening(ctx, params, header);
   const groups = lessons ? weekly(docs, subject).map(n => [n, `Tuần ${n}`])
     : [...new Set(list.map(d => d.kind))].map(kind => [kind, labels[kind]]);
   const select = (id, name) => `<a href="#${subject}/${tab}${id ? `?${lessons ? 'week' : 'filter'}=${id}` : ''}"
     class="${id === (lessons ? week : filter) ? 'current' : ''}">${name}${lessons && id === selected ? '<small>Đang học</small>' : ''}</a>`;
-  main.innerHTML = `<div class="page-head ${subject}"><span class="tile">${icon(subject === 'math' ? 'calculator' : 'languages')}</span>
-    <h1>${subjects[subject]}</h1><button class="secondary" id="weeks">${icon('sliders-horizontal')}Chọn tuần</button></div>
-    <div class="tabs">${Object.entries(tabs).map(([key,label]) => `<a class="${tab === key ? 'current' : ''}" href="#${subject}/${key}">${label}</a>`).join('')}</div>
+  main.innerHTML = `${header}
     <div class="columns"><aside class="panel filters">${lessons ? '' : select(null,'Tất cả')}${groups.map(([n,name]) => select(n,name)).join('')}</aside>
     <section><label class="search">${icon('search')}<input id="filter" type="search" aria-label="Tìm trong môn" placeholder="Tìm trong ${tabs[tab].toLowerCase()} ${subjects[subject]}…" value="${esc(params.get('q'))}"></label>
       <div id="list"></div></section></div>`;
@@ -157,26 +182,30 @@ export function library(ctx, subject, tab = 'lessons', params) {
   showList();
 }
 
-export function review({ main, docs, store, refresh, today }, tab = 'mistakes') {
+export function review(ctx, tab = 'mistakes') {
+  const { main, docs, store, refresh, today } = ctx;
   const words = tab === 'words';
+  const tabs = { mistakes: 'Sổ lỗi sai', words: 'Từ vựng đã lưu', listening: 'Sổ nghe sai' };
+  main.innerHTML = `<div class="page-head"><h1>Ôn lại</h1></div><div class="tabs">
+    ${Object.entries(tabs).map(([key, label]) => `<a class="${tab === key ? 'current' : ''}" href="#review/${key}">${label}</a>`).join('')}</div>
+    <div id="reviews" class="stack"></div>`;
+  if (tab === 'listening') return notebook(ctx, $('#reviews'));
   const items = store.entries(words ? 'word' : 'mistake').sort((a,b) => words ? b.updated - a.updated :
     Number(a.value.done) - Number(b.value.done) || a.value.due.localeCompare(b.value.due));
-  main.innerHTML = `<div class="page-head"><h1>Ôn lại</h1></div><div class="tabs">
-    <a class="${words ? '' : 'current'}" href="#review/mistakes">Sổ lỗi sai</a>
-    <a class="${words ? 'current' : ''}" href="#review/words">Từ vựng đã lưu</a></div>
-    <div class="stack">${items.map(({ key, value: v }, i) => {
+  $('#reviews').innerHTML = `${words && items.length ? `<div><a class="primary" href="#english/listening?source=saved">${icon('headphones')}Luyện nghe từ đã lưu</a></div>` : ''}
+    ${items.map(({ key, value: v }, i) => {
       const doc = findDoc(docs, items[i]);
       const tag = v.done ? 'Đã thử lại' : v.due <= today ? 'Đến hạn' : `Ôn ngày ${v.due}`;
       return `<section class="panel block"><div class="heading">
-        <h2>${esc(words ? v.term : v.reason)}</h2><button class="round" data-delete="${i}" aria-label="Xóa">${icon('trash-2')}</button></div>
-        ${words ? `<p>${esc(v.ipa)}</p><details><summary>Xem nghĩa và ví dụ</summary><p>${esc(v.meaningVi)}</p><p>${esc(v.example)}</p><p>${esc(v.wordFamily)}</p></details>` :
+        <h2>${esc(words ? v.term : v.reason)}${words ? audioButton(v.term, `Nghe từ ${v.term}`) : ''}</h2><button class="round" data-delete="${i}" aria-label="Xóa">${icon('trash-2')}</button></div>
+        ${words ? `<p>${esc(v.ipa)}</p><details><summary>Xem nghĩa và ví dụ</summary><p>${esc(v.meaningVi)}</p><p>${esc(v.example)}${audioButton(v.example, 'Nghe câu ví dụ')}</p><p>${esc(v.wordFamily)}</p></details>` :
           `<p>${esc([v.code, tag].filter(Boolean).join(' · '))}</p><p>${esc(v.fix)}</p>`}
-        <div class="actions">${doc ? `<a class="text-link" href="${docLink(doc, words ? undefined : key.split(':')[2])}">${icon('arrow-left')}${esc(doc.title)}</a>` : ''}
+        <div class="actions">${doc ? `<a class="text-link" href="${docLink(doc, words ? undefined : key.split(':')[2])}">${icon('arrow-left')}${esc(doc.title)}</a>` : '<a class="text-link" href="#english/listening">Luyện nghe</a>'}
         ${words ? '' : `<button class="secondary small" data-retry="${i}">${v.done ? 'Ôn lại lần nữa' : 'Đã sửa được'}</button>`}</div></section>`;
     }).join('') || `<section class="panel empty"><span class="tile">${icon(words ? 'bookmark' : 'notebook-pen')}</span>
       <h2>${words ? 'Chưa có từ nào được lưu' : 'Chưa có lỗi cần ôn'}</h2>
       <p>${words ? 'Trong bài học, chọn một từ hoặc cụm từ rồi nhấn “Lưu để ôn”.' : 'Khi làm bài, nhấn “Ghi lỗi” để hẹn ngày thử lại.'}</p>
-      <a class="primary" href="#today">Về bài học hôm nay ${icon('arrow-right')}</a></section>`}</div>`;
+      <a class="primary" href="#today">Về bài học hôm nay ${icon('arrow-right')}</a></section>`}`;
   all('[data-delete]').forEach(btn => btn.onclick = () => {
     if (confirm('Xóa mục ôn này?')) { store.set(items[btn.dataset.delete].key, null); refresh(); }
   });
@@ -189,6 +218,8 @@ export function review({ main, docs, store, refresh, today }, tab = 'mistakes') 
 
 export function progress(ctx) {
   const { main, docs, store } = ctx;
+  const last = lastListening(ctx);
+  const pending = store.entries('dictation').filter(row => !row.value.corrected).length;
   const notes = store.entries('notes').filter(r => r.value.trim()).sort((a,b) => b.updated - a.updated);
   main.innerHTML = `<div class="page-head"><h1>Tiến độ</h1><button class="secondary" id="export">${icon('download')}Xuất JSON</button></div>
     <div class="dashboard"><div class="stack">
@@ -200,7 +231,13 @@ export function progress(ctx) {
           return `<a class="week-progress" href="#${s}/lessons?week=${n}"><strong>Tuần ${n}</strong>
             <progress value="${done}" max="${list.length}"></progress><span>${done}/${list.length} bài</span><span>${icon('star')} ${stars}</span></a>`;
         }).join('')}</section>`).join('')}</div>
-      <aside class="stack">${activity(ctx)}<section class="panel block"><h2>Ghi chú của mình</h2>
+      <aside class="stack">${activity(ctx)}
+      <section class="panel block"><h2>Luyện nghe</h2>
+        ${last ? `<p>${esc(last.title)}</p><p>Đã làm ${last.answered}/${last.total} · ${last.correct} đúng ngay lần đầu</p>` : ''}
+        <div class="actions"><a class="text-link" href="${last?.href ?? '#english/listening'}">${icon('headphones')}${last ? last.unfinished ? 'Nghe tiếp' : 'Luyện lại' : 'Nghe theo bài'}</a>
+          <a class="text-link" href="#review/listening">Sổ nghe sai · ${pending} cần ôn</a></div>
+      </section>
+      <section class="panel block"><h2>Ghi chú của mình</h2>
       ${notes.map(row => {
         const doc = findDoc(docs, row);
         return `<a class="note" href="${doc ? docLink(doc, row.key.split(':')[2]) : '#progress'}"><strong>${esc(doc?.title)}</strong><p>${esc(row.value)}</p></a>`;

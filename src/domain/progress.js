@@ -14,13 +14,28 @@ function validChange({ key, value, mutationId, baseRevision }, docs) {
       && docs.some(d => d.subject === id && d.id === value.docId && d.week && validStep(d, value.step));
   }
   const doc = docs.find(d => d.id === id);
-  if (!doc || !step) return false;
-  if (type === 'word') {
-    return !index && uid(step) && (value === null || (fields(value, ['term', 'meaningVi', 'example', 'ipa', 'wordFamily'])
-      && text(value.term, 160) && !!value.term.trim() && text(value.meaningVi, 600)
-      && Object.values(value).every(v => text(v, 1200))));
+  if (type === 'listening') {
+    if (index !== undefined || !['term', 'example'].includes(step)) return false;
+    if (id !== 'saved' && (doc?.subject !== 'english' || !doc.wordCount)) return false;
+    if (value === null) return true;
+    if (!fields(value, ['answered', 'correct', 'total', 'next'])) return false;
+    const { answered, correct, total, next } = value;
+    return positive(total) && (id === 'saved' || total <= doc.wordCount)
+      && positive(answered) && answered > 0 && answered <= total && positive(correct) && correct <= answered
+      && (answered === total ? next === null : text(next, 160) && !!next.trim());
   }
-  if (!validStep(doc, step)) return false;
+  if (type === 'word' || type === 'dictation') {
+    if (index !== undefined || !uid(step) || (id !== 'dictation' && doc?.subject !== 'english')) return false;
+    if (value === null) return true;
+    if (type === 'dictation') {
+      return fields(value, ['attempt', 'answer', 'corrected']) && text(value.attempt, 1200)
+        && text(value.answer, 1200) && !!value.answer.trim() && typeof value.corrected === 'boolean';
+    }
+    return fields(value, ['term', 'meaningVi', 'example', 'ipa', 'wordFamily'])
+      && text(value.term, 160) && !!value.term.trim() && text(value.meaningVi, 600)
+      && Object.values(value).every(v => text(v, 1200));
+  }
+  if (!doc || !step || !validStep(doc, step)) return false;
   if (type === 'star') return /^[123]$/.test(index) && typeof value === 'boolean';
   if (type === 'check') return /^\w{1,18}$/.test(index) && typeof value === 'boolean';
   if (type === 'leo') return /^[123]$/.test(index) && text(value, 1000);

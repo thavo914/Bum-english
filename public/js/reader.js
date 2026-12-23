@@ -1,5 +1,6 @@
 import { $, all, esc, fold, icon, modal, notify, subjects, labels, dayKey, addDays, weekLabel, docLink,
   stepKey, teachingWeek, isDone } from './common.js';
+import { saveWord, audioButton } from './words.js';
 
 let mathReady;
 function loadMath() {
@@ -78,25 +79,6 @@ function timer(store, key, signal) {
   signal.addEventListener('abort', () => clearInterval(interval));
 }
 
-function saveWord(store, doc, word) {
-  const duplicate = store.entries('word').find(row => fold(row.value.term) === fold(word.term));
-  const dialog = modal('Lưu để ôn', `${duplicate ? '<p>Từ này đã có trong sổ. Bạn có thể lưu thêm ví dụ mới.</p>' : ''}
-    <form><label>Từ hoặc cụm từ<input name="term" required maxlength="160" value="${esc(word.term)}"></label>
-    ${word.ipa ? `<p>${esc(word.ipa)}</p>` : ''}
-    <label>Nghĩa tiếng Việt<input name="meaningVi" required maxlength="600" value="${esc(word.meaningVi)}"></label>
-    <label>Câu ví dụ<textarea name="example" maxlength="1200">${esc(word.example?.slice(0,1200))}</textarea></label>
-    <small>Nguồn: ${esc(doc.title)}</small>
-    <button class="primary">${icon('bookmark')}Lưu từ</button></form>`);
-  $('form', dialog).onsubmit = e => {
-    e.preventDefault();
-    const form = Object.fromEntries(new FormData(e.target));
-    if (!form.term.trim() || !form.meaningVi.trim()) return;
-    store.set(`word:${doc.id}:${crypto.randomUUID()}`, { ...word, ...form });
-    dialog.close();
-    notify('Đã thêm vào Ôn lại → Từ vựng đã lưu.');
-  };
-}
-
 function wordTools(body, words = [], doc, store, signal) {
   const button = $('#save-word');
   let selected;
@@ -111,6 +93,8 @@ function wordTools(body, words = [], doc, store, signal) {
     term.title = 'Lưu để ôn';
     term.onclick = () => saveWord(store, doc, word);
     target.replaceWith(term);
+    term.insertAdjacentHTML('afterend', audioButton(word.term, `Nghe từ ${word.term}`));
+    cell.parentElement.lastElementChild.insertAdjacentHTML('beforeend', audioButton(word.example, `Nghe ví dụ của ${word.term}`));
   }
   document.addEventListener('selectionchange', () => {
     if ($('#modal').open) return;
@@ -224,6 +208,7 @@ export async function reader(ctx, id, params) {
   const part = full ? content : content.fragments?.[step.id] || content;
   const english = doc.subject === 'english';
   const session = docs.filter(d => d.sessionId === doc.sessionId);
+  const deck = session.find(d => d.wordCount);
   const more = docs.filter(d => doc.topic && d.topic === doc.topic && d.id !== doc.id);
   const next = doc.steps[doc.steps.indexOf(step) + 1];
   const following = session[session.indexOf(doc) + 1];
@@ -243,6 +228,7 @@ export async function reader(ctx, id, params) {
     ${backTo ? `<a class="return" href="${docLink(backTo, previous.step)}&at=${encodeURIComponent(previous.at)}">${icon('arrow-left')}Trở lại: ${esc(backTo.title)}</a>` : ''}
     <div class="columns reader ${doc.subject}"><aside class="panel outline">
       ${paired ? `<div class="switch">${session.map(d => `<a class="${d === doc ? 'current' : ''}" href="${docLink(d)}">${labels[d.kind]} ${isDone(d,store) ? icon('check') : ''}</a>`).join('')}</div>` : ''}
+      ${deck ? `<a class="side-link" href="#english/listening?lesson=${deck.id}">${icon('headphones')}Luyện nghe · ${deck.wordCount} từ</a>` : ''}
       ${doc.steps.length > 1 ? `<span class="choose-part">Chọn mục</span><nav class="steps" aria-label="Chọn mục">${doc.steps.map(s => `<a class="${step === s && !full ? 'current' : ''}" href="${docLink(doc, s.id)}">${esc(s.label)}<span data-completed="${s.id}"></span></a>`).join('')}
         <a class="${full ? 'current' : ''}" href="${docLink(doc, step.id)}&full">Toàn bài</a></nav>` : ''}
       <details id="contents"></details>

@@ -126,7 +126,10 @@ export function catalog({ root = '.', check = false, output } = {}) {
     if (doc.subject === 'english' && doc.kind === 'exercises') {
       content.leo = missions[doc.day ? `${doc.week}.${doc.day}` : doc.week];
     }
-    words += content.words?.length ?? 0;
+    if (content.words?.length) {
+      doc.wordCount = content.words.length;
+      if (doc.day) words += doc.wordCount;
+    }
     const stem = path.posix.basename(doc.path, '.md');
     doc.pdf = media.find(m => m.ext === '.pdf' && path.posix.basename(m.path, '.pdf') === stem &&
       m.path.startsWith(doc.path.split('/').slice(0, 2).join('/') + '/'))?.id;

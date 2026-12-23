@@ -129,9 +129,9 @@ main { padding: 32px 0 56px; }
 .quick a:hover { color: var(--teal); }
 .quick a>.icon, .doc-row>.icon { color: #8596a9; margin-left: auto; }
 .tile { display: inline-flex; flex: none; width: 37px; height: 37px; justify-content: center; color: var(--accent); background: var(--shade); border-radius: 11px; }
-.quick a:first-of-type .tile { color: #dd7029; background: #fff1e5; }
-.quick a:nth-of-type(2) .tile { color: #3977e4; background: #e8f2ff; }
-.quick a:nth-of-type(3) .tile { color: #895be6; background: #f0eaff; }
+.quick a:nth-of-type(2) .tile { color: #dd7029; background: #fff1e5; }
+.quick a:nth-of-type(3) .tile { color: #3977e4; background: #e8f2ff; }
+.quick a:nth-of-type(4) .tile { color: #895be6; background: #f0eaff; }
 .retry, .return { display: flex; align-items: center; gap: 9px; background: #fff3e4; padding: 13px 16px; margin-top: 15px; border-radius: 13px; color: #934b1f; overflow-wrap: anywhere; font-size: 14px; }
 .page-head { margin-bottom: 24px; gap: 14px; }
 .page-head .tile { width: 50px; height: 50px; font-size: 22px; border-radius: 15px; }
@@ -266,7 +266,7 @@ input[type=checkbox] { accent-color: var(--teal); width: 18px; height: 18px; ver
   .block, .activity, .quick { padding: 18px; }
   .page-head { gap: 8px; }
   .page-head h1 { font-size: 23px; }
-  .tabs { font-size: .9rem; gap: 21px; margin-bottom: 16px; }
+  .tabs { font-size: clamp(.76rem, 3.65vw, .9rem); gap: min(4vw, 21px); margin-bottom: 16px; flex-wrap: wrap; }
   .doc-row { padding: 13px; gap: 11px; font-size: .89rem; }
   small, .doc-row small { font-size: .75rem; }
   .week-progress { gap: 7px; grid-template-columns: 54px 1fr 50px 36px; font-size: 12px; }

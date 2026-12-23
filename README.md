@@ -50,6 +50,13 @@ nephew-study/
 4. Trong bài Anh, bấm vào từ trong bảng hoặc chọn cụm rồi **Lưu để ôn**. Luyện nói với Leo bằng câu hỏi biên soạn, nói trực tiếp hoặc gõ câu trả lời. Không cần mic hoặc API AI.
 5. **Ghi lỗi** để hẹn ngày thử lại trong **Ôn lại**. **Tiến độ → Xuất JSON** tải bản sao cá nhân sau khi lưu xong. Khi hiện **Cần thử lại**, bấm để gửi lại hoặc chọn bản ghi khi hai thiết bị cùng sửa. Tệp JSON hiện là bản sao, chưa có chức năng nhập lại.
 
+### Luyện nghe theo từ vựng
+
+1. Mở **Tiếng Anh → Luyện nghe** (`#english/listening`), chọn tuần và bài hoặc **Từ đã lưu**. Trong bài Anh, bấm biểu tượng loa để nghe từng từ và câu ví dụ, hoặc **Luyện nghe** để mở đúng bộ từ của bài.
+2. Chọn **Nghe từ** hoặc **Nghe câu**, bấm loa hoặc **Nghe chậm**, gõ tiếng Anh rồi nhấn **Kiểm tra**. Trang chỉ ra từ thiếu, thừa và cần sửa; bỏ qua viết hoa và dấu câu thông thường. Điểm tính theo lần gõ đầu tiên. Giọng đọc tiếng Anh do trình duyệt và thiết bị cung cấp, ưu tiên giọng cài trên máy. Không cần micro hay khóa API.
+3. **Hôm nay → Luyện nghe từ vựng** mở tiếp lượt đang làm. Vị trí và điểm lưu riêng theo bộ từ và chế độ. Nếu gõ sai hoặc xem đáp án trước, vào **Ôn lại → Sổ nghe sai** để nghe lại từng mục hoặc luyện cả nhóm. **Tiến độ → Xuất JSON** bao gồm các mục này.
+4. Với **DailyDictation hoặc nguồn khác**, mở nguồn nghe ở tab riêng. Gõ câu nghe được, dán câu gốc vào Study Hub rồi bấm **Lưu câu**. Bôi đen một cụm trong ô nhập và chọn **Lưu cụm đã chọn** để thêm vào sổ từ.
+
 ## Chạy local
 
 Dùng Node.js 24 LTS và npm từ thư mục gốc. Không cần `.env`, Python, dịch vụ cloud hoặc repo khác.
@@ -73,6 +80,7 @@ Mở [http://127.0.0.1:3001](http://127.0.0.1:3001). Dữ liệu SQLite trong vo
 - Giữ workflow trong `.antigravity/workflows/`. Thêm Markdown vào `english/lessons/week-NN-…` hoặc `math/lessons/week-NN-…`. Hỗ trợ cặp tệp ngay dưới tuần, `day-NN/`, các phần đánh số, `week-overview.md` và `homework/thu-4.md` đến `thu-7.md`. Khởi động lại server hoặc `docker compose restart app` sau khi cập nhật học liệu. Bản online cập nhật qua GitHub `main`.
 - Đường dẫn tương đối tính từ tệp Markdown. Chỉ những tài liệu được phân loại trong `src/content/catalog.js` mới vào gói web. Đề kiểm tra mới trong `assessments/` cần được duyệt trước khi thêm vào danh sách. Học liệu gốc vẫn là nguồn chuẩn.
 - Có thể đặt `id` ổn định trong YAML đầu tệp. Nếu đổi tên, khai báo `aliases` từ đường dẫn cũ sang mới và đặt `overrides[đường_dẫn_mới].originalPath` bằng đường dẫn đầu tiên trong `config/curriculum.json` để giữ khóa tiến độ sinh tự động. `overrides` cũng hỗ trợ `title`, `weekday` (1 = thứ hai), `rubric` gồm ba tiêu chí và `hints` theo mã bài. `config/leo.json` dùng khóa `tuần.ngày` hoặc `tuần`.
+- Bộ nghe lấy từ bảng có cột IPA trong `day-NN/01-knowledge.md` (100 dòng ở tuần 1–4). Với bài theo tuần, khai báo `words` ở `overrides` của `01-knowledge.md` như tuần 5–6 (mỗi tuần 5 mục). Mỗi mục có `term`, `ipa`, `meaningVi`, `example` bằng tiếng Anh và có thể thêm `wordFamily`. Giữ nguyên dạng từ trong câu, ví dụ từ gốc `health` nhưng trong câu là `unhealthy`.
 - Tuần 7 Toán ghi 6 bài trên lớp ở tổng quan nhưng có 14 bài trong tệp chính. Website giữ đủ, phân biệt với 8 bài về nhà. Với tài liệu OCR lỗi, dùng **Mở PDF gốc**.
 
 ```bash

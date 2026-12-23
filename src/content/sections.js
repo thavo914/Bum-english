@@ -50,7 +50,17 @@ export function sections(doc, source, options, render, report) {
       body = tidy(body.slice(0, score.index));
     }
   }
-  if (doc.subject === 'english' && doc.day && doc.kind === 'knowledge') extra.words = vocabulary(body, report);
+  if (doc.subject === 'english' && doc.kind === 'knowledge') {
+    const rows = doc.day ? vocabulary(body, report) : options.words ?? [];
+    if (!Array.isArray(rows)) throw Error(`${doc.path}: words phải là danh sách từ vựng`);
+    const limits = { term: 160, meaningVi: 600, example: 1200, ipa: 1200, wordFamily: 1200 };
+    extra.words = rows.filter((word, i) => {
+      const valid = typeof word?.term === 'string' && /[\p{L}\p{N}]/u.test(word.term)
+        && Object.entries(word).every(([k, v]) => typeof v === 'string' && v.length <= limits[k]);
+      if (!valid) report('', `Bỏ mục luyện nghe ${i + 1}: kiểm tra từ, tên trường và độ dài`);
+      return valid;
+    });
+  }
   if (doc.subject === 'math' && ['knowledge', 'exercises'].includes(doc.kind)) {
     const score = body.split(/^## .*3-star scorecard.*$/im)[1];
     if (score && score.includes('⭐ ⭐ ⭐')) {

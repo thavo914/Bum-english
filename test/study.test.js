@@ -8,6 +8,7 @@ import { render } from '../src/content/markdown.js';
 import { progress } from '../src/domain/progress.js';
 import { route } from '../src/domain/routes.js';
 import { dayKey, schedule, fold } from '../public/js/common.js';
+import { compareDictation } from '../public/js/dictation.js';
 
 const built = new Map();
 const { manifest, warnings } = catalog({ output(file, data) {
@@ -46,6 +47,32 @@ test('Reads day pairs, weekly exceptions and real homework; no answer duplicates
   assert.equal(b7.hints.length, 3);
   assert.match(b7.answer, /\\begin\{cases\}.*\\\\ 0\{,\}18x/);
   assert.ok(new Set(docs.map(d => d.topic).filter(Boolean)).size >= 12);
+});
+
+test('Listening uses lesson vocabulary and curated weekly examples, not arbitrary bold phrases', () => {
+  const decks = docs.filter(d => d.wordCount && d.week <= 6);
+  assert.equal(decks.length, 22);
+  for (const d of decks) {
+    assert.equal(d.subject, 'english');
+    assert.equal(d.kind, 'knowledge');
+    const { words } = built.get(d.id);
+    assert.equal(words.length, d.wordCount);
+    assert.ok(words.every(w => w.term && w.example && w.meaningVi && w.ipa), d.path);
+  }
+  const w6 = built.get(decks.find(d => d.week === 6).id).words;
+  assert.equal(w6.length, 5);
+  assert.match(w6.find(w => w.term === 'pick up').example, /pick up the phone/);
+});
+
+test('Dictation keeps later matches aligned and distinguishes missing, extra and substituted words', () => {
+  assert.ok(compareDictation("DON’T panic, it's in-game!", "Don't panic. It's in game.").correct);
+  assert.equal(compareDictation('...', '?').correct, false);
+  assert.deepEqual(compareDictation('I buy a cool keyboard now', 'I can buy a keyboard now'), {
+    correct: false, missing: ['can'], extra: ['cool'], wrong: []
+  });
+  assert.deepEqual(compareDictation('I like the stream', 'I like the streamer').wrong, [['stream', 'streamer']]);
+  assert.deepEqual(compareDictation('Turn the lights', 'Turn off the lights').missing, ['off']);
+  assert.deepEqual(compareDictation('She had a snack', 'She had had a snack').missing, ['had']);
 });
 
 test('Every generated internal link resolves, private files and direct asset paths do not', async () => {
@@ -142,10 +169,28 @@ test('SQLite persists by key across restarts, retries are idempotent and stale e
   assert.equal((await run('sync', write(`draft:${inClass.id}:b7`, '270 km'))).status, 200);
   assert.equal((await run('sync', write(`star:${inClass.id}:b7:4`, true))).status, 400);
   assert.equal((await run('sync', write(`star:${homework.id}:b7:1`, true))).status, 200);
+  const entry = { answer: 'pick up', attempt: 'pick', corrected: false };
+  const id = crypto.randomUUID();
+  const dict = `dictation:dictation:${id}`;
+  const deck = docs.find(d => d.wordCount && d.week === 1 && d.day === 1);
+  const listening = `listening:${deck.id}:term`;
+  const partial = { answered: 1, correct: 0, total: 5, next: 'profile' };
+  assert.equal((await run('sync', write(`listening:${homework.id}:term`, partial))).status, 400);
+  assert.equal((await run('sync', write(listening, { ...partial, correct: 2 }))).status, 400);
+  assert.equal((await run('sync', write(listening, { ...partial, total: 6 }))).status, 400);
+  assert.equal((await run('sync', write(listening, partial))).status, 200);
+  assert.equal((await run('sync', write(`dictation:${homework.id}:${id}`, entry))).status, 400);
+  assert.equal((await run('sync', write(dict, { ...entry, answer: 'a'.repeat(1201) }))).status, 400);
+  assert.equal((await run('sync', write(dict, { ...entry, corrected: 'false' }))).status, 400);
+  assert.equal((await run('sync', write(dict, entry))).status, 200);
+  assert.equal((await run('sync', write(dict, { ...entry, corrected: true }))).status, 409);
   db.close();
   db = open();
   assert.equal((await (await run('progress', {}, 'other')).json()).rows.length, 0);
   const { rows } = await (await run('progress', {})).json();
-  assert.equal(rows.length, 3);
+  assert.equal(rows.length, 5);
   assert.equal(rows.find(r => r.key === key).value, 'x + y = 45');
+  assert.deepEqual(rows.find(r => r.key === listening).value, partial);
+  assert.deepEqual(rows.find(r => r.key === dict).value, entry);
+  assert.equal((await run('sync', write(dict, null, 1))).status, 200);
 });
