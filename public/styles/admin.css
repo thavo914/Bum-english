@@ -10,6 +10,26 @@
 .admin-overview .tile { display: inline-flex; margin-right: 9px; vertical-align: middle; }
 .admin-overview strong { display: block; font-size: 1.42rem; margin: 10px 0 1px; font-variant-numeric: tabular-nums; }
 #admin-report .dashboard { gap: 16px; margin: 16px 0 26px; }
+.math-estimate { padding: 13px 16px; margin: 12px 0 16px; border-radius: 14px; background: #f6f3ff; color: #53349d; font-size: .9rem; }
+.math-estimate .icon { margin-right: 4px; }
+.math-estimate small { color: inherit; background: #eae3ff; border-radius: 8px; padding: 3px 8px; font-size: .74rem; }
+.math-estimate p { color: #655d7a; font-size: .81rem; margin: 6px 0 0; }
+#math-gap-total { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; font-size: .85rem; }
+#math-gap-total b { margin-left: 3px; }
+.math-gap { display: block; color: #6642b5; font-size: .75rem; }
+#study-events .heading { flex-wrap: wrap; gap: 8px; }
+#study-events h2 .icon { color: var(--teal); margin-right: 5px; }
+#study-events p { font-size: .86rem; }
+#study-events button[hidden] { display: none; }
+.event-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.event-filters label { font-size: .83rem; font-weight: 700; }
+.event-filters select { margin-top: 5px; padding: 9px; font-size: .9rem; }
+.event-list { max-height: 425px; overflow: auto; padding: 0; margin: 0 0 12px; }
+.event-row { display: grid; grid-template-columns: 136px 200px 1fr auto; gap: 14px; align-items: center; border-top: 1px solid var(--line); padding: 13px 6px 13px 0; font-size: .9rem; }
+.event-row time { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.event-group { justify-self: start; border-radius: 8px; padding: 5px 8px; font-size: .77rem; font-weight: 700; color: var(--accent); background: var(--shade); }
+.event-row small { display: block; margin-top: 2px; }
+.event-row b { color: #07685b; font-size: .82rem; }
 .admin-practice h2:not(:first-child) { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 22px; }
 .admin-practice p, .admin-quizzes p { font-size: .88rem; }
 .admin-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .93rem; margin: 14px 0; }
@@ -39,8 +59,17 @@
 @media (max-width: 940px) {
   .admin-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-subjects { grid-template-columns: minmax(0, 1fr); }
+  .event-row { grid-template-columns: 1fr auto; gap: 7px; }
+  .event-group { justify-self: end; }
+  .event-row b { text-align: right; }
 }
 @media (max-width: 550px) {
+  .event-filters { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .event-filters label:last-child { grid-column: 1 / -1; }
+  .event-filters select { font-size: .82rem; padding: 8px 4px; }
+  .event-row time, .event-group { font-size: .72rem; }
+  .event-row { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: .85rem; }
+  .event-row > div { width: 100%; }
   .admin-overview { gap: 9px; }
   .admin-overview section { padding: 12px; }
   .admin-overview .tile { display: flex; width: 30px; height: 30px; margin: 0 0 4px; }

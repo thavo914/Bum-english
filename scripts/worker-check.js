@@ -32,11 +32,12 @@ const call = (path, jwt, data) => mf.dispatchFetch(origin + path, {
 });
 try {
   assert.equal(config.previewUrls, false);
+  assert.ok(config.triggers.some(t => t.type === 'scheduled' && t.schedule === '* * * * *'));
   const db = await mf.getD1Database('DB');
   await db.prepare(fs.readFileSync('migrations/0001_progress.sql', 'utf8')).run();
   const a = await token('a'), b = await token('b'), admin = await token('viewer');
-  const report = '/api/admin/progress';
-  for (const path of ['/', '/index.html', '/js/app.js', '/api/catalog', '/api/vocabulary', report, '/api/media?id=x', '/_library/docs/x.json']) {
+  const report = '/api/admin/progress', events = '/api/admin/events';
+  for (const path of ['/', '/index.html', '/js/app.js', '/api/catalog', '/api/vocabulary', report, events, '/api/media?id=x', '/_library/docs/x.json']) {
     assert.equal((await call(path)).status, 403, path);
   }
   assert.equal((await call('/', await token('a', 'different-app'))).status, 403);
@@ -44,6 +45,9 @@ try {
   assert.equal((await (await call('/api/catalog', a)).json()).role, 'student');
   assert.equal((await call(report, admin)).status, 403);
   await db.prepare(fs.readFileSync('migrations/0002_study_roles.sql', 'utf8')).run();
+  for (const sql of fs.readFileSync('migrations/0003_study_events.sql', 'utf8').split(';')) {
+    if (sql.trim()) await db.prepare(sql).run();
+  }
   assert.equal((await call(report, admin)).status, 403);
   await db.prepare(`INSERT INTO study_roles VALUES ('admin','viewer@test.invalid','viewer')`).run();
   assert.deepEqual(await (await call(report, admin)).json(), { status: 'unconfigured' });
@@ -54,9 +58,11 @@ try {
   for (const wrong of [a, b, await token('other', audience, 'viewer@test.invalid'),
     await token('viewer', audience, 'other@test.invalid'), await token('viewer', 'different-app')]) {
     assert.equal((await call(report, wrong)).status, 403);
+    assert.equal((await call(events, wrong)).status, 403);
   }
   assert.equal((await call(report + '?owner=b', admin)).status, 400);
   assert.equal((await call(report, admin, { owner: 'a', role: 'admin' })).status, 405);
+  assert.equal((await call(events, admin, { role: 'admin' })).status, 405);
   const index = await call('/', a);
   assert.equal(index.status, 200);
   assert.match(index.headers.get('content-security-policy'), /frame-src https:\/\/dailydictation\.com;/);
@@ -87,6 +93,8 @@ try {
   const quiz = { key: `quiz:${paper.id}:main`, value: { choices: 'BD' + '-'.repeat(18), submitted: true },
     baseRevision: 0, scope, mutationId: crypto.randomUUID() };
   assert.equal((await call('/api/study/sync', a, quiz)).status, 200);
+  assert.equal((await call('/api/study/sync', a, quiz)).status, 200);
+  assert.equal((await call('/api/study/sync', a, { ...quiz, mutationId: crypto.randomUUID() })).status, 409);
   const transcript = { key: `transcript:${crypto.randomUUID()}`, value: { text: 'I am going to play soccer.', source: 'dd-451', part: 0 },
     baseRevision: 0, scope, mutationId: crypto.randomUUID() };
   const at = Date.parse('2026-12-23T16:57:00Z');
@@ -129,10 +137,25 @@ try {
   assert.equal(summary.reviewed, 11); // Excludes b's review, even after an attempted re-link.
   assert.doesNotMatch(JSON.stringify(summary), /@test\.invalid|choices|mutation|scope|play soccer|transcript|owner/);
   assert.equal((await read(admin)).rows.length, 1);
+  assert.equal((await call(events + '?owner=b', admin)).status, 400);
+  const history = await call(events, admin);
+  assert.match(history.headers.get('cache-control'), /no-store/);
+  const feed = (await history.json()).events;
+  assert.equal(feed.filter(e => e.action === 'quiz.submit').length, 1);
+  assert.equal(feed.filter(e => e.action === 'words.rate').length, 12);
+  assert.doesNotMatch(JSON.stringify(feed), /@test\.invalid|choices|mutation|scope|play soccer|transcript|owner/);
+  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM study_events WHERE owner<>'a'").first()).n, 0);
+  await db.prepare('UPDATE study_events SET recorded=? WHERE subject=?').bind(Date.now() - 7 * 86400000, 'math').run();
+  assert.deepEqual((await (await call(events + '?subject=math', admin)).json()).events, []);
+  const worker = await mf.getWorker();
+  assert.equal((await worker.scheduled({ cron: '* * * * *' })).outcome, 'ok');
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM study_events').first()).n, feed.length - 1);
+  assert.equal((await read(a)).rows.find(r => r.key === change.key).value, 7);
   await db.prepare(`DELETE FROM study_roles WHERE role='admin'`).run();
   assert.equal((await call(report, admin)).status, 403);
+  assert.equal((await call(events, admin)).status, 403);
   assert.equal((await (await call('/api/catalog', admin)).json()).role, 'student');
-  console.log('Worker: Access, assets, D1, isolated profiles, read-only admin and revocation OK.');
+  console.log('Worker: Access, assets, D1, isolated profiles, read-only admin, revocation and 7-day cleanup OK.');
 } finally {
   await mf.dispose();
 }

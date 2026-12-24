@@ -31,13 +31,19 @@ function bySubject(values) {
   return kinds.map(kind => `<span class="time-${kind}">${subjects[kind]}<b>${duration(values?.[kind])}</b></span>`).join('');
 }
 
-export function timeReport(root, days, today) {
-  root.innerHTML = `<div class="heading"><h2>Thời gian học</h2><span class="tag">Hôm nay · ${duration(total(days, today))}</span></div>
+export function timeReport(root, days, today, { showMathGaps = false } = {}) {
+  const gap = date => days.get(date)?.mathGap ?? 0;
+  root.innerHTML = `<div class="heading"><h2>${showMathGaps ? 'Thời gian tương tác' : 'Thời gian học'}</h2><span class="tag">Hôm nay · ${duration(total(days, today))}</span></div>
     <div class="time-subjects">${bySubject(days.get(today))}</div>
     <div class="heading time-range">
       <strong id="period-total" aria-live="polite"></strong>
       <div role="group" aria-label="Khoảng thời gian"><button data-days="7">7 ngày</button><button data-days="30">30 ngày</button></div>
     </div>
+    ${showMathGaps ? `<aside class="math-estimate">
+      <div class="heading"><strong>${icon('pencil')} Toán · Có thể làm trên giấy</strong><small>Ước tính</small></div>
+      <div id="math-gap-total" aria-live="polite"></div>
+      <p>Khoảng trống hơn 90 giây đến 30 phút giữa hai lượt học Toán có thể gồm cả giờ nghỉ. Phần này không cộng vào mục tiêu 60 phút.</p>
+    </aside>` : ''}
     <div class="time-history"></div>
     <details class="time-info"><summary>Cách tính thời gian</summary>
       <p>Chỉ tính khoảng giữa hai thao tác học cách nhau tối đa 90 giây, khi em đang ở trên trang. Chuyển tab hoặc bỏ máy lâu hơn sẽ ngắt lượt. Mở web hay bật đồng hồ 25 phút không tự cộng giờ.</p>
@@ -50,13 +56,20 @@ export function timeReport(root, days, today) {
     const sum = dates.reduce((s, day) => s + total(days, day), 0);
     const scale = Math.max(goal, ...dates.map(day => total(days, day)));
     $('#period-total', root).textContent = `${count} ngày qua · ${duration(sum)}`;
+    if (showMathGaps) {
+      const estimate = dates.reduce((s, day) => s + gap(day), 0);
+      $('#math-gap-total', root).innerHTML = estimate
+        ? `<span>Hôm nay <b>${gap(today) ? duration(gap(today)) : '—'}</b></span><span>${count} ngày qua <b>${duration(estimate)}</b></span>`
+        : `Chưa đủ mốc để ước tính trong ${count} ngày qua.`;
+    }
     const history = $('.time-history', root);
     history.innerHTML = dates.map(day => {
       const values = days.get(day);
       const label = `${day.slice(8)}/${day.slice(5, 7)}`;
       const bar = kinds.map(k => `<i class="time-${k}" style="width:${100 * (values?.[k] ?? 0) / scale}%"></i>`).join('');
       return `<details><summary><time datetime="${day}">${label}</time><span class="time-bar" aria-hidden="true">${bar}</span>
-        <span>${duration(values?.total)}</span></summary>
+        <span>${duration(values?.total)}${showMathGaps && gap(day) ?
+          `<small class="math-gap">Trên giấy ≈ ${duration(gap(day))}</small>` : ''}</span></summary>
         <div class="time-subjects">${bySubject(values)}</div></details>`;
     }).join('');
     history.scrollTop = 0;

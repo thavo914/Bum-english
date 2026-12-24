@@ -36,6 +36,7 @@
 .time-bar { display: flex; flex: 1; height: 10px; background: #edf2f6; border-radius: 6px; overflow: hidden; }
 .time-bar i { background: var(--color); }
 #time-report .time-info { margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
+.block .study-data-note { border-top: 1px solid var(--line); padding-top: 12px; font-size: .81rem; margin: 15px 0 0; }
 @media (max-width: 550px) {
   .time-subjects { gap: 5px; margin: 14px 0; }
   .time-subjects span { padding: 9px 5px; font-size: .73rem; }

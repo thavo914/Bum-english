@@ -1,5 +1,6 @@
 import { addDays, dayKey, weekly } from '../../public/js/common.js';
 import { sumStudyTime } from '../../public/js/study-time.js';
+import { eventHistory, quizScore } from './study-events.js';
 
 async function roleRow(query, sql, ...args) {
   try {
@@ -22,16 +23,43 @@ export async function studyRole(query, owner, email) {
   return account?.role === 'admin' && account.subject === owner ? 'admin' : 'student';
 }
 
-// Active intervals may span hundreds of batches. Use the learner's overlap
-// rules and keep only one day's raw data in memory at a time.
+// A gap between two recorded stretches of math in the same tab's batch
+// might be paper work or a break. Never add it to the active study total.
+function adminDay(batches) {
+  const candidates = new Set();
+  for (const batch of batches) {
+    for (let i = 1; i < batch.length; i++) {
+      const [, from, before] = batch[i - 1], [to, , after] = batch[i];
+      const seconds = to - from;
+      if (before === 'math' && after === 'math' && seconds > 90 && seconds <= 30 * 60) {
+        candidates.add(`${from}:${to}`);
+      }
+    }
+  }
+  const spans = batches.flat();
+  const active = sumStudyTime(spans);
+  if (!candidates.size) return active;
+
+  // sumStudyTime orders all devices' spans by start. Only accept a gap if
+  // it still exists in full: another device may have filled part or all of it.
+  let until = 0, mathGap = 0;
+  for (const [start, end] of spans) {
+    if (start > until && candidates.has(`${until}:${start}`)) mathGap += start - until;
+    until = Math.max(until, end);
+  }
+  return mathGap ? { ...active, mathGap } : active;
+}
+
+// Active intervals may span hundreds of batches. Keep only one day's raw
+// data in memory at a time, even when the day crosses a query page boundary.
 async function timeByDay(query, learner, today) {
   let cursor = `active:${addDays(today, -29)}:`, day;
   const end = `active:${addDays(today, 1)}:`;
-  const days = {}, spans = [];
+  const days = {}, batches = [];
   function finishDay() {
-    if (!spans.length) return;
-    days[day] = sumStudyTime(spans);
-    spans.length = 0;
+    if (!batches.length) return;
+    days[day] = adminDay(batches);
+    batches.length = 0;
   }
   for (;;) {
     const rows = await query(`SELECT item, content FROM learning_progress
@@ -40,7 +68,7 @@ async function timeByDay(query, learner, today) {
       const date = item.split(':')[1];
       if (day !== date) finishDay();
       day = date;
-      spans.push(...JSON.parse(content));
+      batches.push(JSON.parse(content));
       cursor = item;
     }
     if (rows.length < 100) break;
@@ -62,7 +90,7 @@ function coursework(rows, { docs, daily, quizKeys }) {
     const key = quizKeys[`${id}:${step}`];
     if (!key || key.length !== value.choices.length) continue;
     const answered = value.choices.replaceAll('-', '').length;
-    const correct = value.submitted ? [...key].filter((letter, i) => letter === value.choices[i]).length : null;
+    const correct = value.submitted ? quizScore(key, value.choices) : null;
     quizzes.push({ id, step, updated, answered, correct, total: key.length });
   }
   const subjects = ['english', 'math'].map(subject => {
@@ -80,7 +108,7 @@ function coursework(rows, { docs, daily, quizKeys }) {
     dailyDone: daily.filter(d => done.has(`daily:${d.id}:done`)).length };
 }
 
-export async function adminProgress(query, owner, email, manifest) {
+export async function adminProgress(query, owner, email, manifest, eventFilters) {
   // Recheck the grant on every read, including after revocation in an open tab.
   // Never take a target ID, scope or role from the browser.
   const grant = await roleRow(query, `SELECT learner.role, learner.subject FROM study_roles AS viewer
@@ -88,6 +116,7 @@ export async function adminProgress(query, owner, email, manifest) {
     WHERE viewer.role='admin' AND viewer.subject=? AND viewer.email=?`, owner, email);
   if (!grant || grant.subject === owner) return Response.json({ error: 'Không có quyền xem.' }, { status: 403 });
   if (!grant.subject) return Response.json({ status: grant.role ? 'waiting' : 'unconfigured' });
+  if (eventFilters) return eventHistory(query, grant.subject, eventFilters);
   const learner = grant.subject, today = dayKey();
   const start = Date.parse(`${today}T00:00:00+07:00`), end = start + 86400000;
   const [counts] = await query(`SELECT MAX(updated) AS updated,

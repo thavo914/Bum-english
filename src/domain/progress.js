@@ -105,7 +105,7 @@ function validChange({ key, value, mutationId, baseRevision }, docs, daily, voca
 const row = ({ item, content, revision, updated }) => ({ key: item, value: JSON.parse(content), revision, updated });
 const invalid = () => Response.json({ error: 'Dữ liệu không hợp lệ.' }, { status: 400 });
 
-export async function progress(action, data, { owner, query, docs, daily = [], vocabulary = [] }) {
+export async function progress(action, data, { owner, query, docs, daily = [], vocabulary = [], onSave }) {
   if (!data || !owner) return invalid();
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`studyhub:${owner}`));
   const scope = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
@@ -141,7 +141,12 @@ export async function progress(action, data, { owner, query, docs, daily = [], v
     [updated] = await query(`UPDATE learning_progress SET content=?,mutation=?,updated=?,revision=revision+1
       WHERE owner=? AND item=? AND revision=? ${append} RETURNING *`, ...params, baseRevision, ...(review ? [params[0]] : []));
   }
-  if (updated) return Response.json(row(updated));
+  if (updated) {
+    const saved = row(updated);
+    // Only the winning write creates a milestone, never a retry or a conflict.
+    if (onSave) await onSave(saved);
+    return Response.json(saved);
+  }
   const [current] = await query('SELECT * FROM learning_progress WHERE owner=? AND item=?', owner, key);
   if (!current && fresh) return Response.json({ key, error: 'daily-limit' }, { status: 409 });
   if (!current) return invalid();

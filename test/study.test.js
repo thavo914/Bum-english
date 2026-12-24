@@ -377,6 +377,71 @@ test('Admin summarizes only the linked learner, merging overlaps and grading sub
   assert.equal(data.quizzes.find(q => q.step === 'p1').correct, 1);
   assert.equal(data.quizzes.find(q => q.step === 'p4').correct, null);
   assert.doesNotMatch(JSON.stringify(data), /PRIVATE|mutation|choices|@example|scope/);
+
+  // A 15-minute pause between two stretches of math is not 15 minutes of
+  // active work. The same pause reported twice still has just one duration.
+  const batch = spans => save(`active:${today}:${crypto.randomUUID()}`, spans);
+  for (let i = 0; i < 2; i++) batch([[120, 150, 'math'], [1050, 1060, 'math']]);
+  batch([[1100, 1110, 'math'], [1200, 1210, 'math'], [3011, 3021, 'math']]); // 90s and >30min
+  batch([[3100, 3110, 'math'], [4010, 4020, 'math']]);
+  batch([[3400, 3420, 'english']]); // intervening work on another device
+  batch([[4200, 4220, 'math'], [4500, 4510, 'listening']]);
+  batch([[4600, 4610, 'math']]);
+  batch([[5410, 5420, 'math']]); // different batch
+  const day = (await (await report()).json()).days[today];
+  assert.equal(day.mathGap, 900);
+  assert.equal(day.total, 260);
+});
+
+test('Milestone filters and pagination respect Vietnam time, role scope and rolling expiry', async t => {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  for (const file of ['0001_progress', '0002_study_roles', '0003_study_events']) {
+    db.exec(fs.readFileSync(`migrations/${file}.sql`, 'utf8'));
+  }
+  const query = (sql, ...args) => db.prepare(sql).all(...args);
+  query(`INSERT INTO study_roles VALUES ('admin','admin@example.test','parent'),('bum','student@example.test','student')`);
+  const call = (path, owner = 'parent', data) => route({
+    url: new URL(path, 'https://example.test'), method: data ? 'POST' : 'GET', json: async () => data,
+    owner, email: owner === 'parent' ? 'admin@example.test' : 'student@example.test', query, manifest
+  });
+  const { scope } = await (await call('/api/study/progress', 'student', {})).json();
+  const save = async (key, value, baseRevision = 0) => {
+    const change = { key, value, baseRevision, scope, mutationId: crypto.randomUUID() };
+    assert.equal((await call('/api/study/sync', 'student', change)).status, 200);
+  };
+  await save('resume:math', { docId: homework.id, step: 'b7', at: '' });
+  await save('resume:math', { docId: homework.id, step: 'b7', at: 'PRIVATE position' }, 1);
+  await save(`draft:${homework.id}:b7`, 'PRIVATE working');
+  await save(`notes:${homework.id}:b7`, 'PRIVATE note');
+  await save(`word:personal:${crypto.randomUUID()}`, { term: 'PRIVATE word', meaningVi: 'PRIVATE meaning' });
+  await save(`done:${homework.id}:b7`, true);
+  const url = '/api/admin/events';
+  const history = async filters => (await call(url + filters)).json();
+  const first = await history('');
+  assert.deepEqual(first.events.map(e => e.action), ['lesson.done', 'words.save', 'lesson.open']);
+  assert.doesNotMatch(JSON.stringify(query('SELECT * FROM study_events')), /PRIVATE|@example|personal:|(?:draft|notes):/);
+  assert.equal((await call(url, 'student')).status, 403);
+  for (const filters of ['?day=2026-02-30', '?subject=math&subject=english', '?before=-1', '?group=*', '?owner=other']) {
+    assert.equal((await call(url + filters)).status, 400);
+  }
+  const now = Date.now(), midnight = Date.parse(`${dayKey(now - 86400000)}T00:00:00+07:00`);
+  const insert = (at, owner = 'student') => query(`INSERT INTO study_events(owner,recorded,subject,action)
+    VALUES (?,?,'english','listening.done')`, owner, at);
+  insert(now - 7 * 86400000);
+  insert(midnight - 1);
+  insert(midnight, 'other');
+  for (let i = 0; i < 23; i++) insert(midnight);
+  insert(now - 7 * 86400000 + 60000); // A late insert must not jump ahead of newer timestamps.
+  const filter = `?group=listening&subject=english&day=${dayKey(midnight)}`;
+  const page = await history(filter), next = await history(filter + '&before=' + page.next);
+  assert.equal(page.events.length, 20);
+  assert.equal(next.events.length, 3);
+  assert.equal(next.next, null);
+  assert.equal(new Set([...page.events, ...next.events].map(e => e.id)).size, 23);
+  const last = await history('?group=listening&before=' + page.next);
+  assert.equal(last.events.length, 5);
+  assert.equal(last.events.at(-1).recorded, now - 7 * 86400000 + 60000);
 });
 
 test('SQLite persists by key across restarts, retries are idempotent and stale edits conflict', async t => {

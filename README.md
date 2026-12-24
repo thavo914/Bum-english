@@ -101,6 +101,9 @@ Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.00
 
 - Đăng nhập bằng tài khoản được cấp quyền, mở **Quản trị** (`#admin`) và bấm **Làm mới** để xem dữ liệu Bum đã đồng bộ. Nếu thấy **Chờ Bum đăng nhập**, hãy để Bum mở Study Hub bằng tài khoản của em rồi tải lại báo cáo.
 - Xem thời gian học theo môn trong 7 hoặc 30 ngày. Mở từng tuần Tiếng Anh hoặc Toán để xem bài đã xong, số phần đã hoàn thành và số sao. Báo cáo còn có kết quả trắc nghiệm của lượt đang lưu, lượt ôn từ, lỗi cần ôn và số bài DailyDictation tự đánh dấu. Chỉ bài đã nộp mới tính vào tỉ lệ đúng.
+- **Toán · Có thể làm trên giấy** là ước tính từ các khoảng tương tác đã đồng bộ. Báo cáo tìm khoảng trống **hơn 90 giây đến 30 phút** giữa hai lượt Toán liên tiếp trong cùng lô, bỏ khoảng có hoạt động xen vào từ thiết bị hoặc tab khác. Chỉ mở bài hay chỉ có một lượt học thì chưa đủ dữ liệu. Khoảng trống có thể là lúc giải bài, đọc đề hoặc nghỉ, nên hiển thị riêng theo ngày và không tính vào mục tiêu 60 phút. Bum không cần bật đồng hồ hay trả lời câu hỏi xác nhận.
+- **Nhật ký học tập** lọc theo ngày (giờ Việt Nam), môn và nhóm **Bài học**, **Trắc nghiệm**, **Từ vựng**, **Luyện nghe**, **Sổ lỗi**. Bấm **Xem thêm** để xem tiếp. Nhật ký dùng thời điểm máy chủ lưu thay đổi thành công, có thể muộn hơn khi học ngoại tuyến. Các thao tác gộp trong một lần đồng bộ chỉ có một mốc; chuyển vị trí đọc trong cùng phần không tạo liên tiếp các mốc mở bài.
+- Nhật ký chỉ ghi mốc học của tài khoản đã liên kết, từ khi tính năng được bật. Không ghi từng lần bấm phím, rê chuột, nội dung tự nhập hay lựa chọn từng câu. Mỗi mốc hết hạn sau **168 giờ**; việc xóa nhật ký không ảnh hưởng bài đã hoàn thành, điểm hiện tại, lịch FSRS hay thống kê thời gian.
 - Quản trị viên chỉ xem báo cáo tổng hợp. Ghi chú, nháp, nội dung thẻ cá nhân, transcript và lựa chọn từng câu vẫn riêng tư. **Tiến độ**, đồng bộ và **Xuất JSON** luôn dùng tài khoản đang đăng nhập.
 
 ## Chạy local
@@ -183,6 +186,8 @@ Worker `studyhub` sử dụng D1 `studyhub-progress`. Mọi request đi qua Work
 Ứng dụng Access **Study Hub** dùng ba chính sách Allow: **Cloudflare account members**, **Study Hub - Bum (Google)** và **Study Hub - Bum** (One-time PIN). Hai chính sách của Bum đều giới hạn đúng địa chỉ email và phương thức đăng nhập tương ứng, chỉ gắn vào ứng dụng này. Quản lý email và thông tin OAuth trong Access, không lưu vào mã nguồn. Để thu hồi quyền, gỡ cả hai chính sách của Bum và thu hồi phiên đăng nhập của người học.
 
 Sau khi `npm ci`, dùng CLI `cf` (có thể thay `cf` bằng `npx cf`). Khi có migration mới, thử `cf d1 migrations apply <id-D1-trong-cloudflare.config.ts> --local` trước, rồi mới áp dụng cùng lệnh bỏ `--local` cho D1 thật. Không cần migration khi chỉ thêm bài.
+
+Nhật ký cần `0003_study_events.sql` trước khi phát hành. `GET /api/admin/events` kiểm tra lại quyền mỗi lần lọc hoặc phân trang, loại ngay bản ghi đã đủ 7 ngày. Cron của Worker và tiến trình local dọn bảng `study_events` mỗi phút, kể cả khi không có người truy cập. SQLite cũng dọn khi mở lại máy chủ. Kiểm tra Cron sau khi phát hành qua Workers Builds.
 
 ### Cấp và thu hồi quyền xem báo cáo
 

@@ -246,7 +246,9 @@ export function progress(ctx) {
   const notes = store.entries('notes').filter(r => r.value.trim()).sort((a,b) => b.updated - a.updated);
   main.innerHTML = `<div class="page-head"><h1>Tiến độ</h1><button class="secondary" id="export">${icon('download')}Xuất JSON</button></div>
     <div class="dashboard"><div class="stack">
-      <section class="panel block" id="time-report"></section>
+      <section class="panel block"><div id="time-report"></div>
+        <p class="study-data-note">Study Hub lưu các mốc như mở bài, nộp bài và ôn thẻ trong 7 ngày để người quản trị xem tiến độ. Nhật ký không chứa nháp, ghi chú hay câu trả lời của em.</p>
+      </section>
       ${subjectsList.map(s => `<section class="panel block ${s}"><h2>${subjects[s]}</h2>
         ${weekly(docs, s).map(n => {
           const list = docs.filter(d => d.week === n && d.subject === s && d.kind !== 'overview');

@@ -1,5 +1,6 @@
 import { newCardLimit, progress } from './progress.js';
 import { adminProgress, studyRole } from './admin.js';
+import { recordEvent } from './study-events.js';
 
 export const security = {
   'Cache-Control': 'private, no-store',
@@ -21,15 +22,21 @@ function legacy(pathname) {
 export async function route({ url, method, json, owner, email, query, manifest, asset }) {
   const { docs, version, media, assets, aliases, daily, vocabulary } = manifest;
   const { pathname, searchParams } = url;
-  if (pathname === '/api/admin/progress') {
+  if (pathname === '/api/admin/progress' || pathname === '/api/admin/events') {
     if (method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
     if (!owner || !email) return new Response(null, { status: 403 });
-    if (url.search) return new Response(null, { status: 400 });
-    return adminProgress(query, owner, email, manifest);
+    const events = pathname === '/api/admin/events';
+    if (!events && url.search) return new Response(null, { status: 400 });
+    return adminProgress(query, owner, email, manifest, events ? searchParams : null);
   }
   if (method === 'POST' && ['/api/study/progress', '/api/study/sync'].includes(pathname)) {
     const data = await json().catch(() => null);
-    return progress(pathname.split('/').at(-1), data, { owner, query, docs, daily, vocabulary });
+    const onSave = async saved => {
+      // A secondary journal failure must not make an already committed lesson look unsaved.
+      try { await recordEvent(query, owner, email, manifest, saved); }
+      catch { console.error(JSON.stringify({ message: 'Study milestone could not be saved' })); }
+    };
+    return progress(pathname.split('/').at(-1), data, { owner, query, docs, daily, vocabulary, onSave });
   }
   if (method !== 'GET' && method !== 'HEAD') return new Response(null, { status: 405 });
   if (pathname === '/api/catalog') {

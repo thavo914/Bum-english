@@ -1,6 +1,7 @@
 import manifest from './.generated/manifest.json';
 import { identify } from './src/domain/access.js';
 import { route, security } from './src/domain/routes.js';
+import { eventCutoff, pruneEvents } from './src/domain/study-events.js';
 
 async function readBody(request) {
   if (!request.headers.get('content-type')?.startsWith('application/json') || !request.body) return null;
@@ -15,6 +16,10 @@ async function readBody(request) {
 }
 
 export default {
+  async scheduled(controller, env) {
+    await env.DB.prepare(pruneEvents).bind(eventCutoff()).run();
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
     const identity = await identify(request, env);

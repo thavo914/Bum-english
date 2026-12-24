@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createApp } from '../server.js';
+import { addDays, dayKey } from '../public/js/common.js';
 
 fs.mkdirSync('.generated', { recursive: true });
 const dir = fs.mkdtempSync('.generated/browser-');
@@ -574,7 +575,8 @@ try {
   timed.setDefaultTimeout(8000);
   timed.on('pageerror', error => errors.push(error.message));
   timed.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-  await timed.clock.install({ time: new Date('2025-11-10T09:00:00+07:00') });
+  const mathDay = addDays(dayKey(), -2);
+  await timed.clock.install({ time: new Date(`${mathDay}T09:00:00+07:00`) });
   await timed.goto(`${origin}/#read/${math.id}?step=b7`);
   await timed.waitForSelector('#draft');
   await timed.clock.fastForward(180000);
@@ -584,7 +586,7 @@ try {
   await timed.clock.fastForward(60000);
   await timed.mouse.move(100, 300);
   await timed.dispatchEvent('#notes', 'click');
-  await timed.clock.fastForward(60000);
+  await timed.clock.fastForward(840000); // 15 minutes on paper, no confirmation or timer.
   await timed.click('#notes');
   await timed.clock.fastForward(8000);
   await timed.keyboard.type('y');
@@ -602,6 +604,7 @@ try {
   const active = Number(await timed.getAttribute('.time-goal progress', 'value'));
   assert.ok(active >= 20 && active <= 23, `Expected only confirmed math intervals, got ${active}s`);
   assert.match(await timed.innerText('#time-report .time-math b'), /2\d giây/);
+  assert.equal(await timed.locator('.math-estimate, #study-events').count(), 0);
   assert.equal(await timed.locator('.time-history details').count(), 7);
   await timed.click('[data-days="30"]');
   assert.equal(await timed.locator('.time-history details').count(), 30);
@@ -638,10 +641,22 @@ try {
   await dashboard.waitForSelector('.admin-overview');
   assert.match(await dashboard.innerText('.admin-head'), /Chỉ xem.*\s+Tiến độ của Bum/);
   assert.match(await dashboard.innerText('.admin-quizzes'), /đúng/);
+  assert.match(await dashboard.innerText('#math-gap-total'), /7 ngày qua\s+15 phút/);
+  assert.match(await dashboard.innerText(`.time-history summary:has(time[datetime="${mathDay}"]) .math-gap`), /15 phút/);
+  await dashboard.waitForSelector('#study-events .event-row');
+  await dashboard.selectOption('#study-events [name=group]', 'quiz');
+  await dashboard.waitForSelector('.event-row strong:text("Nộp bài")');
+  assert.match(await dashboard.innerText('.event-list'), /Trắc nghiệm/);
+  await dashboard.selectOption('#study-events [name=subject]', 'math');
+  await dashboard.waitForSelector('#study-events [role=status]:text("Chưa có hoạt động")');
+  await dashboard.selectOption('#study-events [name=group]', 'lesson');
+  await dashboard.waitForSelector('#study-events .event-row.math');
+  assert.equal(await dashboard.locator('#study-events .event-row.english').count(), 0);
   assert.doesNotMatch(await dashboard.innerText('#admin-report'), /Kiểm tra lại giá|Ghi khi mất kết nối|kick off/);
   assert.equal(await dashboard.locator('#admin-report [data-study], #admin-report textarea, #admin-report input').count(), 0);
   await dashboard.click('[data-days="30"]');
   assert.equal(await dashboard.locator('.time-history details').count(), 30);
+  assert.match(await dashboard.innerText('#math-gap-total'), /30 ngày qua/);
   for (const width of [1366, 820, 375]) {
     await dashboard.setViewportSize({ width, height: 812 });
     assert.ok(await dashboard.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Admin width ${width}`);

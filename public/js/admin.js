@@ -1,5 +1,6 @@
 import { $, addDays, esc, icon, labels, subjects, weekLabel } from './common.js';
 import { duration, timeReport } from './time-report.js';
+import { adminEvents } from './admin-events.js';
 
 const date = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
@@ -14,7 +15,7 @@ function overview(report, days) {
   const recent = Array.from({ length: 7 }, (_, i) => days.get(addDays(report.today, -i))?.total ?? 0);
   const active = recent.filter(seconds => seconds >= 60).length;
   const stats = [
-    ['clock-3', 'Học hôm nay', duration(recent[0]), 'Mục tiêu 60 phút'],
+    ['clock-3', 'Tương tác hôm nay', duration(recent[0]), 'Mục tiêu 60 phút'],
     ['calendar-days', '7 ngày qua', `${active}/7 ngày học`, `Tổng ${duration(sum(recent, n => n))}`],
     ['book-open-check', 'Bài đã hoàn thành', `${completed}/${tasks} bài`, `${sum(weeks, w => w.stars)} sao đạt được`],
     ['list-checks', 'Trắc nghiệm đã nộp', total ? `${Math.round(100 * correct / total)}% đúng` : 'Chưa nộp',
@@ -106,8 +107,10 @@ export async function admin(ctx, role) {
     ? `Đồng bộ gần nhất: ${date.format(report.updated)} · Giờ Việt Nam` : 'Bum đã đăng nhập và chưa có hoạt động được đồng bộ.'}</p>
     ${overview(report, days)}
     <div class="dashboard"><section class="panel block" id="time-report"></section>${practice(report, ctx)}</div>
+    <section class="panel block" id="study-events"></section>
     <h2 class="section-name">Tiến độ theo tuần</h2>
     <div class="admin-subjects">${report.subjects.map(s => weeks(s, docs)).join('')}</div>
     ${results(report.quizzes, docs)}`;
-  timeReport($('#time-report', root), days, report.today);
+  timeReport($('#time-report', root), days, report.today, { showMathGaps: true });
+  adminEvents($('#study-events', root), ctx, docs, report.today, denied);
 }

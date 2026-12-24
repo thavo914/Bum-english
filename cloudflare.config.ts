@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from 'cf/config';
+import { bindings, defineConfig, triggers } from 'cf/config';
 
 export default defineConfig({
   worker: {
@@ -7,6 +7,7 @@ export default defineConfig({
     compatibilityDate: '2026-12-23',
     workersDev: true,
     previewUrls: false,
+    triggers: [triggers.scheduled({ schedule: '* * * * *' })],
     assets: { runWorkerFirst: true, htmlHandling: 'none' },
     env: {
       ASSETS: bindings.assets(),
