@@ -49,8 +49,8 @@ export async function openStore(version, refresh) {
     const name = prefix + key;
     if (JSON.parse(localStorage.getItem(name) || 'null')?.mutationId === id) localStorage.removeItem(name);
   }
-  function set(key, value) {
-    if (JSON.stringify(get(key)) === JSON.stringify(value)) return;
+  function set(key, value, { touch = false } = {}) {
+    if (!touch && JSON.stringify(get(key)) === JSON.stringify(value)) return;
     const revision = data.get(key)?.revision ?? 0;
     const change = { key, value, baseRevision: revision, mutationId: crypto.randomUUID(), updated: Date.now() };
     data.set(key, { ...change, revision });

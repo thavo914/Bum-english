@@ -1,31 +1,26 @@
 ---
-description: Reference schedule and pacing guide for the 14-year-old nephew's 5-day weekly study routine at CEFR A1-A2 level.
+description: Lịch học tiếng Anh 5 buổi cho Bum trên Study Hub, gồm nghe, bài tự chấm, viết, Leo và tự đánh giá.
 ---
 
-# 📅 Weekly Exercise Schedule: 14-Year-Old English Engine
+# /weekly-exercise-schedule
 
-> **Level**: CEFR A1–A2 (Foundational Elementary to Pre-Intermediate)  
-> **Daily Commitment**: 30–35 minutes/day (Mon–Fri)  
-> **Weekly Goal**: Earn 15 Stars ⭐ (3 Stars per day)
+Đọc [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra) và `week-overview.md` của tuần được yêu cầu. Trả lịch bằng tiếng Việt, có thời lượng và việc cụ thể để Bum tự làm. Dùng **Hôm nay → Chọn tuần** khi cần đổi tuần cho từng môn. Buổi 1–5 là thứ tự học, không bắt buộc trùng thứ trong tuần.
 
----
+## Ví dụ: [Tuần 1](../../english/lessons/week-01-myself-tech-gaming/week-overview.md)
 
-## 🗓️ 5-Day Weekly Routine
+| Buổi | Chủ điểm | Cuối buổi em có thể… |
+|---|---|---|
+| 1 | *am/is/are* | Nói biệt danh, tuổi và game yêu thích |
+| 2 | *have got / has got* | Hỏi và đáp về thiết bị |
+| 3 | *can / can't* | Kể một kỹ năng và một việc chưa làm được |
+| 4 | Hiện tại đơn và *usually* | Hỏi lịch, kể thói quen sau giờ học |
+| 5 | Ôn bốn mẫu | Đọc tin nhắn rồi tự giới thiệu bằng bốn câu |
 
-| Day | Focus Area | What You Do | Daily Target |
-| :--- | :--- | :--- | :--- |
-| **Thứ 2 (Mon)** | **Khởi động & Nền tảng** | Đọc 5 từ vựng + Ngữ pháp căn bản (To Be, Đại từ). Làm bài tập ghép từ & câu. | ⭐ ⭐ ⭐ (3 Stars) |
-| **Thứ 3 (Tue)** | **Đồ dùng & Thiết bị** | Học từ vựng về công nghệ, đồ dùng học tập + Cấu trúc sở hữu (*have got*). | ⭐ ⭐ ⭐ (3 Stars) |
-| **Thứ 4 (Wed)** | **Kỹ năng & Thói quen** | Học về khả năng (*can/can't*) hoặc thói quen thường ngày (*Present Simple*). | ⭐ ⭐ ⭐ (3 Stars) |
-| **Thứ 5 (Thu)** | **Đời sống & Giao tiếp** | Học cách diễn đạt hành động đang làm (*Present Continuous*) hoặc đồ ăn, thức uống (*some/any*). | ⭐ ⭐ ⭐ (3 Stars) |
-| **Thứ 6 (Fri)** | **Weekly Boss Battle 🏆** | Tổng kết 4 ngày học. Vượt qua thử thách Boss Quiz + **Nói chuyện 10 phút với AI Buddy Leo**. | ⭐ ⭐ ⭐ (3 Stars) |
-| **Cuối tuần (Weekend)** | **Weekly Checkpoint Test 🎯** | **Làm bài Test tuần 30 câu** (`assessments/test-week-<N>.md`) chuẩn đề tuyển sinh lớp 10. Chấm điểm và cập nhật [assessments/MISTAKE_LOG.md](file:///c:/Users/Admin/source/repos/nephew-english/assessments/MISTAKE_LOG.md). | Đạt ≥ 25/30 câu ⭐ ⭐ ⭐ |
+## Một buổi 25 phút
 
----
+1. **5 phút:** mở Kiến thức, nghe 5 từ và câu mẫu. Bấm vào từ để **Lưu để ôn** nếu cần.
+2. **5 phút:** đọc khung câu và hội thoại 4 lượt. Đổi một chi tiết rồi đọc lại.
+3. **10 phút:** làm Part 1 rồi **Nộp bài** nếu có trắc nghiệm tự chấm. Làm Part 2–3 trong **Nháp của mình** hoặc trên giấy. Mở đáp án sau khi thử. Dùng **Ghi lỗi** và chọn ngày thử lại.
+4. **5 phút:** mở riêng Part cuối, nói hoặc gõ câu trả lời cho 3 câu của Leo, rồi so với **Gợi ý**. Tích tối đa 3 sao đúng tiêu chí và bấm **Hoàn thành** cho từng phần đã làm. Nộp bài, tích sao và hoàn thành là các thao tác riêng.
 
-## ⏰ Pacing 30 Phút Mỗi Ngày
-
-1. **Phút 00 – 10 (10 mins)**: Đọc file `01-knowledge.md`. Đọc to 5 từ vựng kèm phiên âm và câu ví dụ.
-2. **Phút 10 – 25 (15 mins)**: Mở file `02-exercises.md`. Tự giải Part 1, 2, 3 (không nhìn đáp án vội!).
-3. **Phút 25 – 30 (5–10 mins)**: Mở ChatGPT Voice Mode (hoặc Gemini Live), đọc prompt Part 4 và trò chuyện với Leo!
-4. **Kiểm tra**: Mở phần `<details>` để so sánh đáp án và tự chấm sao vào bảng Scorecard.
+Với [buổi luyện đề](../../english/lessons/week-06-future-tech-linearthinking/day-01/02-exercises.md), dành thêm 5–10 phút cho hai câu thi ở Part 4 và bài nghe nếu có. Leo ở Part 5. **DailyDictation** có tiến độ riêng với nghe từ/câu. Cuối tuần, chọn **Ôn lại** để làm lại câu sai; nếu có đề tuần, mở **Luyện đề** và đối chiếu riêng phần viết.

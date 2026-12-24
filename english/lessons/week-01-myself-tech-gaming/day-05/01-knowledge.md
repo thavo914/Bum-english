@@ -1,35 +1,38 @@
-# Day 5: Weekly Boss Battle & Review 🏆
+# Day 5: Team Challenge · Giới thiệu mình trong bốn câu
 
-Congratulations on reaching Day 5! Today is your Weekly Boss Battle where you review everything from Days 1 to 4 and complete your big speaking challenge with Leo!
+Đội của Leo còn thiếu một người. Em có 5 phút để tập nói. Trong lượt cuối, thử giới thiệu mình bằng bốn câu trong 30 giây.
 
----
+## Năm từ cho thử thách cuối tuần
 
-## 1. Word Power: Level 1 Boss Words
+| Từ gốc | IPA | Nghĩa | Ví dụ |
+|---|---|---|---|
+| **challenge** *(n)* | /ˈtʃælɪndʒ/ | thử thách | This puzzle is a real challenge. |
+| **victory** *(n)* | /ˈvɪktəri/ | chiến thắng | We celebrate every victory. |
+| **improve** *(v)* | /ɪmˈpruːv/ | cải thiện, tiến bộ | I want to improve my English. |
+| **score** *(n)* | /skɔː/ | điểm số, tỉ số | The score is 2–1. |
+| **partner** *(n)* | /ˈpɑːtnə/ | bạn cùng làm một hoạt động | Mai is my speaking partner. |
 
-| Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
-| :--- | :--- | :--- | :--- |
-| **challenge** *(n)* | /ˈtʃæl.ɪndʒ/ | thử thách, nhiệm vụ cam go | *This boss fight is a difficult **challenge**.* |
-| **victory** *(n)* | /ˈvɪk.tər.i/ | chiến thắng vẻ vang | *Our squad celebrated an epic **victory**!* |
-| **improve** *(v)* | /ɪmˈpruːv/ | tiến bộ, nâng cao trình độ | *Daily English practice helps you **improve**.* |
-| **score** *(n)* | /skɔːr/ | điểm số (trong game/bài test) | *He got a high **score** in the mini-quiz.* |
-| **partner** *(n)* | /ˈpɑːt.nər/ | bạn đồng hành, đồng đội | *Leo is my AI speaking **partner**.* |
+*The score is 2–1* cho biết **tỉ số**. *A victory for our team* có nghĩa là **đội mình thắng**.
 
----
+## Một lời giới thiệu, bốn mẫu câu
 
-## 2. Grammar Bite: Week 1 Power Summary
+| Muốn nói gì? | Khung câu | Câu mẫu |
+|---|---|---|
+| Biệt danh | `My nickname + is + tên` | My nickname is Ace. |
+| Đồ mình có | `I've got + đồ vật` | I've got a wireless headset. |
+| Kỹ năng | `I can + động từ nguyên mẫu` | I can build bridges. |
+| Thói quen | `I usually + động từ + thời gian` | I usually play after dinner. |
 
-Let's do a fast recap of the 4 superpowers you acquired this week:
+**Đổi người kể:** *I've got a headset* → *She has got a headset*. *I usually play* → *She usually plays*. Nhưng *I can play* → *She can play*: sau *can* vẫn là *play*.
 
-1. **Verb To Be**: *I am 14.* / *He is online.* / *Are you ready?*
-2. **Have got**: *I've got a wireless headset.* / *Has he got a mic?*
-3. **Can / Can't**: *I can speak English.* / *Can you defeat the boss?*
-4. **Present Simple**: *I usually play on weekends.* / *He plays every day.*
+> [!TIP]
+> **Chọn từ mở đầu câu hỏi:** *Are you ready?* hỏi trạng thái. *Have you got a headset?* hỏi đồ dùng. *Can you play?* hỏi khả năng. *Do you play on Fridays?* hỏi thói quen. Dùng lại từ mở đầu khi trả lời ngắn, riêng *Are you ...?* → *Yes, I am.*
 
----
+## Hội thoại · Vào đội
 
-## 3. Mini-Dialogue: Reviewing Week 1 🌟
+**Leo:** We need a partner / for the next challenge. Can you join us?<br>
+**Bum:** Yes, I can. I'm good at puzzles.<br>
+**Leo:** Great! When do you usually play?<br>
+**Bum:** After dinner. Let's try to improve our score!
 
-- **Leo (AI)**: "Hey buddy! You completed 4 days of missions this week. How do you feel?"
-- **You**: "I feel great! My English vocabulary is **improving** every day."
-- **Leo (AI)**: "Awesome! Ready for the Friday boss **challenge**?"
-- **You**: "Yes! With your help as my speaking **partner**, we will get a 100% **victory**!"
+Che cột **Câu mẫu**, tự giới thiệu bằng bốn câu. Sau đó [đọc tin nhắn của đồng đội mới](02-exercises.md).

@@ -1,5 +1,5 @@
 import { $, all, esc, fold, icon, modal, notify, subjects, labels, dayKey, addDays, weekLabel, docLink,
-  stepKey, teachingWeek, isDone } from './common.js';
+  stepKey, readingPosition, isDone } from './common.js';
 import { saveWord, audioButton } from './words.js';
 import { mountQuiz } from './quiz.js';
 
@@ -183,9 +183,10 @@ function tocAndResume(ctx, doc, step, at) {
     target.scrollIntoView();
   }
   if (!doc.week) return !!target;
-  if (teachingWeek(ctx.docs, doc.subject, store) !== doc.week) store.set(`week:${doc.subject}`, doc.week);
-  const remember = anchor => store.set(`resume:${doc.subject}`, { docId: doc.id, step, at: anchor.slice(0, 300) });
-  remember(target ? at : '');
+  const key = `resume:${doc.subject}:${doc.week}`;
+  const remember = (anchor, options) => store.set(key, { docId: doc.id, step, at: anchor.slice(0, 300) }, options);
+  // Returning to the same line in another week still makes it the most recent lesson.
+  remember(target ? at : '', { touch: readingPosition(store, doc.subject)?.key !== key });
   const track = () => {
     const current = headings.findLast(h => h.getBoundingClientRect().top <= 155);
     remember(current?.id.slice(2) || '');
@@ -202,7 +203,7 @@ export async function reader(ctx, id, params) {
   if (!res.ok) throw Error('Không tải được bài học.');
   const content = await res.json();
   if (signal.aborted) return;
-  const previous = store.get(`resume:${doc.subject}`);
+  const previous = readingPosition(store, doc.subject, doc.week)?.value;
   const preferred = params.get('step') || (previous?.docId === id ? previous.step : null);
   const step = doc.steps.find(s => s.id === preferred) || doc.steps[0];
   const key = stepKey(doc, step.id);

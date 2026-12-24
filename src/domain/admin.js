@@ -1,4 +1,4 @@
-import { addDays, dayKey, weekly } from '../../public/js/common.js';
+import { addDays, dayKey, resolveWeek, weekly } from '../../public/js/common.js';
 import { sumStudyTime } from '../../public/js/study-time.js';
 import { eventHistory, quizScore } from './study-events.js';
 
@@ -94,15 +94,15 @@ function coursework(rows, { docs, daily, quizKeys }) {
     quizzes.push({ id, step, updated, answered, correct, total: key.length });
   }
   const subjects = ['english', 'math'].map(subject => {
-    const weeks = weekly(docs, subject).map(week => {
+    const numbers = weekly(docs, subject);
+    const weeks = numbers.map(week => {
       const tasks = docs.filter(d => d.subject === subject && d.week === week && d.kind !== 'overview')
         .map(d => ({ id: d.id, stars: stars.get(d.id) ?? 0, total: d.steps.length,
           completed: d.steps.filter(s => done.has(`done:${d.id}:${s.id}`)).length }));
       return { week, tasks, completed: tasks.filter(t => t.completed === t.total).length,
         stars: tasks.reduce((sum, task) => sum + task.stars, 0) };
     });
-    const chosen = weeks.find(w => w.week === current[subject]);
-    return { subject, weeks, current: (chosen ?? weeks.at(-1))?.week };
+    return { subject, weeks, current: resolveWeek(numbers, current[subject]) };
   });
   return { subjects, quizzes: quizzes.sort((a, b) => b.updated - a.updated),
     dailyDone: daily.filter(d => done.has(`daily:${d.id}:done`)).length };

@@ -1,86 +1,113 @@
-# Day 4: Interactive Exercises & AI Mission 🚀
-
-Check your daily routine vocabulary and present simple grammar!
-
 ---
-
-## Part 1: Routine Vocabulary Fill-in
-
-Fill in the blanks with: `[ routine | usually | relax | stream | match ]`
-
-1. After studying hard for 2 hours, I need 15 minutes to ____________.
-2. What is your morning ____________ before going to school?
-3. We won the first game, but we lost the second ____________.
-4. He wants to ____________ his Roblox adventures this weekend.
-5. I ____________ ride my bicycle to school with my friends.
-
+quiz: { p1: 5 }
 ---
+# Day 4: Hẹn giờ chơi
 
-## Part 2: Correct Verb Form
+## Part 1 · Kiểm tra nhanh
 
-Choose the correct form of the verb in brackets:
+Tìm chủ ngữ hoặc dấu hiệu chỉ thời gian trước khi chọn đáp án. Bấm **Nộp bài** sau câu 5.
 
-1. He (play / plays) Valorant with his friends every weekend.
-2. I (usually study / study usually) in my bedroom.
-3. They (don't / doesn't) go to bed late on school days.
-4. She (watch / watches) gaming tips on YouTube every afternoon.
-5. (Do / Does) you have dinner with your family at 7 PM?
+#### Question 1
+I take a short break and listen to music to ______.
 
----
+- A. match
+- B. routine
+- C. usually
+- D. relax
 
-## Part 3: Mini-Translation
+#### Question 2
+My friends want to show their game live online. They want to ______ it.
 
-Translate into English:
+- A. type
+- B. stream
+- C. defeat
+- D. hear
 
-1. Mình thường chơi một trận game sau khi hoàn thành bài tập về nhà.
-   👉 __________________________________________________
-2. Anh ấy không thức khuya vào các ngày trong tuần.
-   👉 __________________________________________________
-3. Bạn thường làm gì để thư giãn vào buổi tối?
-   👉 __________________________________________________
+#### Question 3
+Mai ______ football videos every Saturday.
 
----
+- A. watch
+- B. watching
+- C. watches
+- D. watchs
 
-## Part 4: AI Voice Mission with Leo 🎙️
+#### Question 4
+My brother doesn't ______ games before school.
 
-Open ChatGPT Voice Mode (or Gemini Live) and practice:
+- A. play
+- B. plays
+- C. playing
+- D. to play
 
-> **Your Mission Prompt**:  
-> *"Hey Leo! Today I am practicing daily routines and present simple. Ask me what time I wake up, what I do after school, and how I relax!"*
+#### Question 5
+______ your friends usually ride their bikes to school?
 
-**Speaking Checklist**:
-- [ ] Use *"I usually..."* or *"I always..."*
-- [ ] Tell Leo about your favorite way to relax.
-
----
+- A. Is
+- B. Does
+- C. Are
+- D. Do
 
 <details>
-<summary>Click to reveal Answer Key 🔍</summary>
+<summary>Đáp án và cách chọn</summary>
 
-### Part 1 Answers:
-1. relax
-2. routine
-3. match
-4. stream
-5. usually
+- **Câu 1: D** *Take a short break* là nghỉ một lát. Nghe nhạc để thư giãn → *to relax*.
+- **Câu 2: B** *Show their game live online* là phát trực tiếp trận đấu, tức *stream it*.
+- **Câu 3: C** *Mai* là một người. *Watch* kết thúc bằng *-ch* nên thêm *-es*: *watches*.
+- **Câu 4: A** Sau *doesn't* dùng dạng nguyên mẫu *play*, không thêm *-s* hay *to*.
+- **Câu 5: D** *Your friends* là nhiều người. Với động từ *ride*, câu hỏi bắt đầu bằng *Do*.
 
-### Part 2 Answers:
-1. plays
-2. usually study
-3. don't
-4. watches
-5. Do
-
-### Part 3 Suggested Translations:
-1. *I usually play one match after finishing my homework.*
-2. *He doesn't stay up late on weekdays.*
-3. *What do you usually do to relax in the evening?*
 </details>
 
----
+## Part 2 · Lắp câu về lịch tập
 
-## 🏆 Daily Scorecard
-- [ ] Part 1 Complete (1 Star ⭐)
-- [ ] Part 2 & 3 Complete (1 Star ⭐)
-- [ ] AI Leo Voice Mission Complete (1 Star ⭐)  
-**Total Stars Earned Today**: ⭐ ⭐ ⭐ / 3
+Đặt *usually* vào vị trí thông dụng trong câu kể trung tính ở câu 1–2.
+
+1. *after school / I / usually / relax*
+2. *free / she / at seven / is / usually*
+3. Chuyển sang phủ định: *Nam streams his games on weekdays.*
+4. Đổi thành câu hỏi có/không: *She finishes her homework at six.*
+
+<details>
+<summary>So sánh hai vị trí của usually</summary>
+
+1. **I usually relax after school.** Đặt *usually* trước động từ thường *relax*.
+2. **She is usually free at seven.** Đặt *usually* sau *is*.
+3. **Nam doesn't stream his games on weekdays.** Dùng *doesn't* và bỏ *-s* ở *streams*.
+4. **Does she finish her homework at six?** Sau *does* dùng *finish*, không dùng *finishes*.
+
+</details>
+
+## Part 3 · Dịch ba tin nhắn
+
+1. Mình thường chơi một trận sau bữa tối.
+2. Cậu ấy không thức khuya vào các ngày trong tuần.
+3. Bạn thường làm gì để thư giãn vào buổi tối?
+
+<details>
+<summary>Xem bản dịch gợi ý</summary>
+
+1. **I usually play one match after dinner.** *One match* là một trận.
+2. **He doesn't stay up late on weekdays.** *Stay up late* là thức khuya.
+3. **What do you usually do to relax in the evening?** Từ *do* đầu giúp đặt câu hỏi, từ *do* sau nghĩa là “làm”.
+
+</details>
+
+## Part 4 · Luyện nói cùng Leo
+
+Kể cho Leo giờ em thức dậy, việc em thường làm sau giờ học và cách em thư giãn. Dùng *at* trước giờ cụ thể và *after* trước một hoạt động.
+
+- [ ] Em đã nêu một giờ cụ thể.
+- [ ] Em đã dùng *usually* để nói về thói quen.
+
+<details>
+<summary>Đọc mẫu rồi thay bằng lịch của em</summary>
+
+*I wake up at six. I usually ride my bike after school. I listen to music to relax.*
+
+</details>
+
+## 3-Star Scorecard
+
+- [ ] ⭐ Đúng ít nhất 4/5 câu và giải thích được vì sao dùng watches.
+- [ ] ⭐ Đặt được câu hỏi với Does và động từ nguyên mẫu.
+- [ ] ⭐ Kể cho Leo ba việc trong ngày, có dùng usually.

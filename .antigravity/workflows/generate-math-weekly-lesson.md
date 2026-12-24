@@ -1,136 +1,68 @@
 ---
-description: Generates a complete weekly Math module (01-kien-thuc-va-phuong-phap.md and 02-bai-tap-thuc-chien.md) for Bum (14 years old), ordered from easy to hard (Level 1 to Level 4/5) with step-by-step algorithms and real exam questions.
+description: Soạn bài Toán 9 theo tuần cho Bum với ví dụ từng bước, năm chặng luyện tập, lời giải KaTeX, mã bẫy và tiêu chí ba sao trên Study Hub.
 ---
 
-# Workflow: /generate-math-weekly-lesson
+# /generate-math-weekly-lesson
 
-Use this workflow to generate the 2 core weekly math learning and practice files for any designated week in `math/lessons/week-<N>-<topic>/`. Môn Toán không phân chia theo ngày mà tổ chức theo tuần hoàn chỉnh và **bài tập được sắp xếp theo thứ tự từ dễ lên khó**.
+Đọc `AGENTS.md`, [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra) và [kế hoạch tuần](suggest-math-curriculum.md). Xác định tuần, chuyên đề, kiến thức nền và thời lượng. Dùng ví dụ gần gũi với học sinh 14 tuổi. Nêu mục tiêu có thể tự kiểm tra, không gán mức bài với điểm thi chắc chắn.
 
+## 1. Chọn đúng cấu trúc
+
+Với tuần học theo chuyên đề, dùng `math/lessons/week-NN-<chủ-đề>/`:
+
+- [week-overview.md](../../math/lessons/week-01-can-thuc-dai-so/week-overview.md): lộ trình, thời lượng và liên kết tương đối tới từng phần.
+- [01-kien-thuc-va-phuong-phap.md](../../math/lessons/week-01-can-thuc-dai-so/01-kien-thuc-va-phuong-phap.md): quy tắc và ví dụ.
+- [02-bai-tap-thuc-chien.md](../../math/lessons/week-01-can-thuc-dai-so/02-bai-tap-thuc-chien.md): bài luyện và lời giải.
+
+Khi sửa tuần có `day-MM/01-knowledge.md` + `02-exercises.md`, các phần đánh số hoặc `homework/`, giữ nguyên cách tổ chức và mã bước. Kiểm tra `config/curriculum.json` vì `overrides` được ưu tiên hơn YAML.
+
+## 2. Viết cặp bài học
+
+Đặt YAML trước tiêu đề `# Tuần N: ...` ở **từng tệp** kiến thức và bài tập. Viết `rubric` gồm đúng 3 chuỗi riêng cho nội dung tệp. Ví dụ cho bài tập:
+
+```yaml
 ---
-
-## 🎯 Target Persona & Level Constraints
-
-- **Audience**: **Bum**, a 14-year-old student (Grade 8 / 9, Secondary School / THCS) preparing for the Grade 10 Entrance Exam.
-- **Tiến trình độ khó**: Bắt buộc tuân theo thứ tự **Từ Dễ Lên Khó**:
-  - **Level 1 (Nhận biết)**: Nhớ công thức, ĐKXĐ, tính nhẩm, phản xạ nhanh (5.0 – 6.0đ).
-  - **Level 2 (Thông hiểu)**: Rút gọn biểu thức cơ bản, biến đổi căn số, giải phương trình/hệ phương trình căn bản (6.5 – 7.5đ).
-  - **Level 3 (Vận dụng đề thi thật)**: Giải trọn vẹn câu hỏi trích từ 21 đề thi tuyển sinh vào lớp 10 Hà Nội & TP.HCM (7.5 – 8.5đ).
-  - **Level 4 (Vận dụng cao)**: Câu hỏi phụ phân loại học sinh khá giỏi, tìm $x$ nguyên, cực trị BĐT Cauchy (8.5 – 9.25đ).
-  - **Level 5 (Điểm 10)**: Bất đẳng thức nâng cao, cực trị hình học (dành cho các tuần nâng cao).
-- **Tone**: Trực quan, khích lệ, dùng thuật toán 4 bước không nhảy cóc, kết hợp ngôn ngữ chiến thuật game (Level up, Boss fight, Khiên chống bẫy).
-- **Thời lượng**: Học sinh tự chủ phân bổ làm trong tuần (khoảng 3 – 4 buổi, mỗi buổi 35 – 45 phút).
-
+rubric:
+  - Ghi đủ điều kiện và làm đúng ít nhất bốn trong năm câu cơ bản.
+  - Tự quy đồng và thử lại kết quả ở chặng 3.
+  - Giải được một câu nâng cao và sửa được hai lỗi trong bài mẫu.
 ---
-
-## 📂 Target Directory & 2-File Architecture
-
-Mỗi tuần chỉ gồm đúng 2 file tài liệu:
-```
-math/lessons/week-<N>-<topic>/
-├── 01-kien-thuc-va-phuong-phap.md  # Toàn bộ lý thuyết trọng tâm, công thức chuẩn, thuật toán 4 bước & bẫy thi
-└── 02-bai-tap-thuc-chien.md        # Tuyển tập bài tập sắp xếp TỪ DỄ LÊN KHÓ (Level 1 -> 4) kèm đáp án
 ```
 
----
+**Kiến thức**: mở bằng một tình huống hoặc hai kết quả trái nhau. Nêu điều kiện áp dụng trước công thức. Giải trọn một ví dụ theo 4 bước: dữ kiện và điều kiện → chọn cách làm → biến đổi, giải thích từng phép → thử lại, kết luận kèm đơn vị. Với hình, định nghĩa đủ điểm, nêu giả thiết trước khi viện dẫn định lý. Thêm một câu “thử ngay” có đáp án gập và chỉ rõ dòng dễ sai.
 
-## 📝 File 1: `01-kien-thuc-va-phuong-phap.md` Template
+**Bài tập**: dùng `## Chặng 1` … `## Chặng 5`, `### Bài 1.1 · ...` cho từng bài. Mỗi chặng có thể làm trong một buổi:
+
+1. Nhận biết: kiểm tra nhanh công thức, điều kiện và trường hợp biên.
+2. Thông hiểu: biến đổi từng bước; tăng dần số bước, giảm gợi ý.
+3. Vận dụng: tra [kho đề Toán](classify-math-exam-questions.md). So trực tiếp với PDF cả mẫu số, dấu, hình, giả thiết và yêu cầu. Liên kết PDF, ghi tên, loại đề, năm, số câu, trang. Nếu đã thay dữ kiện, ghi “phỏng theo”; nếu chưa xác minh, dùng bài tự soạn, không gắn nguồn thi.
+4. Nâng cao: thêm một câu hỏi phụ (nghiệm nguyên, cực trị, chứng minh…). Cho gợi ý nhỏ trước lời giải nếu cần.
+5. Săn bẫy: cho một bài làm sai, yêu cầu tìm **dòng sai đầu tiên** và sửa. Dùng mã đúng từ [bảng bẫy](../../math/assessments/MISTAKE_LOG.md): `TRAP-01` điều kiện, `02` trị tuyệt đối, `03` đổi dấu, `04` quy đồng, `05` điều kiện Vi-ét, `06` kết luận, `07` vẽ hình.
+
+Soạn bằng KaTeX `$...$` và `$$...$$`. Tách dòng dài, dùng `aligned` khi cần. Đặt lời giải có thể gập ngay dưới bài:
 
 ```markdown
-# ⚡ Tuần <N>: <Tên Chuyên Đề Bắt Tai Kèm Icon>
-### Chuyên Đề Nền Tảng Tuyển Sinh Vào Lớp 10 – Dành Cho Bum (14 Tuổi)
+### Bài 1.1 · Xét dấu
 
-> 🎯 **Mục tiêu chuyên đề tuần này**: <1 câu nêu rõ kỹ năng đạt được: ví dụ "Làm chủ toàn bộ kỹ thuật rút gọn căn thức và triệt tiêu bẫy quên ĐKXĐ">
+Tính $\sqrt{(2-\sqrt{5})^2}$.
 
----
-
-## 1. Bản Chất Kiến Thức Cốt Lõi (Core Theory) 💡
-Giải thích ngắn gọn các định nghĩa, định lý trọng tâm bằng ngôn ngữ dễ hiểu.
-$$
-<Công thức chuẩn LaTeX>
-$$
-
-## 2. Hằng Đẳng Thức & Quy Tắc Tính Nhanh ⚔️
-Các công thức biến đổi cơ bản và quy tắc ghi nhớ.
-
-## 3. Thuật Toán Chuẩn 4 Bước Trình Bày Lấy Điểm Tuyệt Đối 📋
-Quy trình giải bài của giám khảo chấm thi:
-- **Bước 1 (Soi ĐKXĐ)**: ...
-- **Bước 2 (Quy đồng / Biến đổi)**: ...
-- **Bước 3 (Thu gọn)**: ...
-- **Bước 4 (Đối chiếu ĐKXĐ & Kết luận)**: ...
-
-## 4. Bẫy Tử Thần Đề Thi Cần Né (Watch Out Traps!) ⚠️
-- 🚨 **TRAP-XX**: <Mô tả bẫy thi hay gặp trong MISTAKE_LOG.md>  
-  *Cách khắc phục*: <Quy tắc nhớ nhanh>
-```
-
----
-
-## 📝 File 2: `02-bai-tap-thuc-chien.md` Template (Xếp Từ Dễ Lên Khó)
-
-```markdown
-# ⚔️ Tuần <N>: Bộ Bài Tập Thực Chiến <Tên Chuyên Đề>
-### Tuyển Tập Bài Tập Phân Hóa Từ Dễ Lên Khó (Level 1 $\rightarrow$ Level 4) – Dành Cho Bum (14 Tuổi)
-
----
-
-## 🟢 PHẦN 1: CẤP ĐỘ 1 (LEVEL 1) – KHỞI ĐỘNG NHẬN BIẾT (5.0 – 6.0 ĐIỂM)
-*(Mục tiêu: Thuộc công thức, tính toán nhẩm chuẩn xác, không bao giờ mất điểm câu dễ)*
-- Bài 1.1: Trắc nghiệm phản xạ nhanh (10 giây/câu).
-- Bài 1.2: Bài tập cơ bản thay số tính toán trực tiếp.
-
----
-
-## 🟡 PHẦN 2: CẤP ĐỘ 2 (LEVEL 2) – THÔNG HIỂU & BIẾN ĐỔI CHUẨN (6.5 – 7.5 ĐIỂM)
-*(Mục tiêu: Nắm vững thuật toán giải cơ bản, biến đổi thành thạo)*
-- Bài 2.1: ...
-- Bài 2.2: ...
-
----
-
-## 🟠 PHẦN 3: CẤP ĐỘ 3 (LEVEL 3) – VẬN DỤNG ĐỀ THI VÀO 10 (7.5 – 8.5 ĐIỂM)
-*(Mục tiêu: Giải trọn vẹn câu hỏi trích từ đề thi chính thức Hà Nội/TP.HCM)*
-> 📌 **Nguồn**: Trích từ ngân hàng đề thi `math-question-registry.json`
-- Bài 3.1: ...
-- Bài 3.2: ...
-
----
-
-## 🔴 PHẦN 4: CẤP ĐỘ 4 (LEVEL 4) – VẬN DỤNG CAO PHÂN HÓA (8.5 – 9.25 ĐIỂM)
-*(Mục tiêu: Chinh phục câu hỏi phụ phân loại học sinh khá giỏi)*
-- Bài 4.1: ...
-- Bài 4.2: ...
-
----
-
-## 🕵️ PHẦN 5: GÓC THỢ SĂN BẪY (TRAP BUSTER)
-*(Soi lỗi sai trong bài làm mẫu giả định của bạn học sinh để rèn phản xạ chống mất điểm oan)*
-- Tình huống lỗi: ...
-- Nhiệm vụ của Bum: Chỉ ra lỗi sai và trình bày lại lời giải chuẩn.
-
----
-
-## 🔑 ĐÁP ÁN CHI TIẾT & BAREM CHẤM ĐIỂM (ANSWER KEY)
 <details>
-<summary>👉 Nhấn vào đây để xem đáp án chi tiết từng bước và tự chấm điểm</summary>
+<summary>Đối chiếu cách xét dấu</summary>
 
-*(Cung cấp lời giải đầy đủ, chi tiết từng dòng với barem 0.25đ / bước)*
+Vì $2=\sqrt{4}<\sqrt{5}$ nên $2-\sqrt{5}<0$.
+Do đó $\sqrt{(2-\sqrt{5})^2}=|2-\sqrt{5}|=\sqrt{5}-2$.
 
 </details>
-
----
-
-## ⭐ BẢNG ĐÁNH GIÁ KẾT QUẢ TUẦN (3-STAR SCORECARD)
-- ⭐ ⭐ ⭐: **Bậc Thầy (Xuất Sắc)** – Hoàn thành trọn vẹn Level 1, 2, 3, 4.
-- ⭐ ⭐: **Chiến Binh (Rất Tốt)** – Hoàn thành tốt Level 1, 2, 3.
-- ⭐: **Đang Rèn Luyện (Cố Lên)** – Mới làm xong Level 1 & 2.
 ```
 
----
+Trong cấu trúc này, mỗi tệp là một bước `main`: tiêu đề tạo mục lục, không tạo điểm hay nháp riêng cho từng chặng. Hướng dẫn Bum làm trên giấy hoặc trong nháp, mở lời giải, **Ghi lỗi** và tự đánh giá. Không khai báo `quiz: { p1: ... }` cho bài tập Toán.
 
-## 📋 Quality Assurance Checklist
+## 3. Nếu tuần có bài về nhà hoặc tách từng bài
 
-- [ ] Bài tập bắt buộc sắp xếp theo đúng thứ tự **TỪ DỄ LÊN KHÓ** (Level 1 $\rightarrow$ Level 4).
-- [ ] Mọi công thức Toán sử dụng MathJax chuẩn (`$ ... $` và `$$ ... $$`).
-- [ ] Phần 3 sử dụng ít nhất 1 bài trích từ `math-question-registry.json`.
-- [ ] Có đầy đủ phần Thợ Săn Bẫy (Trap Buster) và Đáp án chi tiết trong `<details><summary>`.
+- `homework/thu-4.md`…`thu-7.md`: dùng `## Bài 7 · ...`, `## Bài 8 · ...`. Cuối tệp đặt `## Đáp án`, sau đó **một** `<details>` có `<summary>` trên một dòng, lời giải bắt đầu bằng `- **Bài 7**:` rồi `- **Bài 8**:`. Số nguyên, không trùng, đúng thứ tự. Đây là cú pháp riêng để web tách `b7`, `b8`.
+- Nếu tệp trên lớp đã dùng `numberedClass: true`, giữ mẫu `- **Bài 7 (Tên bài)**: ...` và khối đáp án chung như trên. Web tách thêm `intro`. `hints` và `check` trong `config/curriculum.json` theo đúng mã `b7`… Kiểm tra [bộ tách](../../src/content/sections.js) trước khi thay cấu trúc.
+- Đếm riêng bài trên lớp và bài về nhà. Kiểm tra từng bước chỉ hiện đề, gợi ý và đáp án của chính bài đó.
+
+## 4. Tự soát
+
+Giải lại từ đề, thử một bộ số hợp lệ và kiểm tra biên. Với căn, không suy ra căn của một số nguyên là số nguyên. Trước khi chia phải loại 0; khi nhân bất phương trình phải biết dấu. Cực trị cần cả cận và điều kiện đạt cận. Chạy `npm run content:check`, mở các liên kết tới chặng, bung lời giải trên điện thoại và chạy [kiểm tra trước khi đưa lên web](../../README.md#kiểm-tra-trước-khi-đưa-lên-web).

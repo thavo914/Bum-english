@@ -1,41 +1,41 @@
-# Day 1: My Gamer Profile & Tech Setup 🎮
+# Day 1: My Gamer Profile · Biệt danh của em là gì?
 
-Welcome to Day 1! Today you will learn how to introduce yourself and your gaming profile in English like a pro.
+Leo thấy hai tài khoản có cùng hình đại diện. Em sẽ giới thiệu thế nào để Leo mời đúng người? Bắt đầu bằng *My nickname is ...*
 
----
+## Năm từ trong phòng chờ
 
-## 1. Word Power (5 Words for Today)
+| Từ gốc | IPA | Nghĩa | Ví dụ |
+|---|---|---|---|
+| **streamer** *(n)* | /ˈstriːmə/ | người phát trực tiếp trên mạng | My favorite streamer is playing Minecraft tonight. |
+| **profile** *(n)* | /ˈprəʊfaɪl/ | hồ sơ cá nhân | His gaming profile has cool badges. |
+| **avatar** *(n)* | /ˈævətɑː/ | hình đại diện | My avatar is a robot. |
+| **nickname** *(n)* | /ˈnɪkneɪm/ | biệt danh | My in-game nickname is ShadowGhost. |
+| **beginner** *(n)* | /bɪˈɡɪnə/ | người mới bắt đầu | I'm a beginner at chess. |
 
-| Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
-| :--- | :--- | :--- | :--- |
-| **streamer** *(n)* | /ˈstriː.mər/ | người phát trực tiếp / streamer | *My favorite **streamer** is playing Minecraft tonight.* |
-| **profile** *(n)* | /ˈprəʊ.faɪl/ | hồ sơ cá nhân | *His gaming **profile** has cool badges.* |
-| **avatar** *(n)* | /ˈæv.ə.tɑːr/ | hình đại diện | *I have a ninja **avatar** on Discord.* |
-| **nickname** *(n)* | /ˈnɪk.neɪm/ | biệt danh / tên ingame | *My in-game **nickname** is ShadowGhost.* |
-| **beginner** *(n)* | /bɪˈɡɪn.ər/ | người mới bắt đầu (tân thủ / newbie) | *Don't worry, I am also a **beginner** in this game.* |
+Nhìn một hồ sơ: *profile* là cả trang thông tin, *avatar* là bức hình, *nickname* là tên bạn bè dùng để gọi em.
 
----
+## Chọn am, is hay are
 
-## 2. Grammar Bite: Verb *To Be* (am / is / are)
+**Bước 1.** Tìm người hoặc vật đứng trước chỗ trống. **Bước 2.** Chọn dạng đúng của *be* rồi thêm tuổi, tên hoặc đặc điểm.
 
-We use the verb **To Be** to say who we are, our age, and how things are.
+| Chủ ngữ | Mẫu | Ví dụ |
+|---|---|---|
+| I | `I + am` | I am 14. → I'm 14. |
+| He, she, it, một người hoặc vật | `He / She / It + is` | My avatar is a robot. → It's a robot. |
+| You, we, they, nhiều người hoặc vật | `You / We / They + are` | We are ready. → We're ready. |
 
-### The Rule Formula:
-- **I** + **am** (*I am 14 years old.* / Short form: *I'm 14.*)
-- **He / She / It** + **is** (*He is a great gamer.* / Short form: *He's a gamer.*)
-- **You / We / They** + **are** (*We are online friends.* / Short form: *We're online friends.*)
+- **Phủ định:** đặt *not* sau *be*. *I am not a beginner.* / *She isn't online.*
+- **Câu hỏi:** đưa *be* lên đầu. *You are ready.* → *Are you ready?* → *Yes, I am.* / *No, I'm not.*
+- **Hỏi thông tin:** *What's your nickname?* (*What's = What is*) / *How old are you?*
 
-### Negatives & Questions:
-- **Negative**: Add **not** (*I am not a pro player.* / *He isn't online.*)
-- **Question**: Put To Be first (*Are you ready?* -> *Yes, I am!* / *Is he your teammate?* -> *No, he isn't.*)
+> [!WARNING]
+> Nói tuổi bằng **be**: *I'm 14 years old.* Không dịch từng chữ thành *I have 14 years old.* Trong *My nickname is Ace*, chủ ngữ là **my nickname**, không phải *I*.
 
-> 💡 **Pro-Tip**: Don't say *"I have 14 years old."* In English, always say: **"I am 14 years old."**
+## Hội thoại · Hai hình giống nhau
 
----
+**Leo:** Are you the player with the robot avatar?<br>
+**Bum:** Yes, I am. My nickname is Ace.<br>
+**Leo:** Is your robot blue?<br>
+**Bum:** No, it isn't. It's green!
 
-## 3. Mini-Dialogue: In the Discord Lobby 🎧
-
-- **Alex**: "Hey, are you new to the server?"
-- **Ben**: "Yes, I **am**! My **nickname** **is** PixelKing."
-- **Alex**: "**Is** that your Minecraft **avatar**? It looks super cool!"
-- **Ben**: "Thanks! I **am** still a **beginner**, but this game **is** fun!"
+**Đổi vai:** đổi *robot* thành *dragon* và chọn màu khác. Sau đó [vào phòng chờ làm bài](02-exercises.md).

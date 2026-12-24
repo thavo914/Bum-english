@@ -1,10 +1,16 @@
 ---
-description: Creates a bite-sized, pocket flashcard explanation for any English word or expression at CEFR A1-A2 level for a 14-year-old student.
+description: Giải nghĩa từ hoặc cụm từ Anh–Việt cho Bum và chuẩn bị dữ liệu thẻ Study Hub khi soạn bài.
 ---
 
 # Workflow: /generate-vocabulary-definition (or /explain-word)
 
-Use this workflow whenever the user or nephew asks for the meaning and usage of a specific English word or phrase.
+Dùng khi Bum hỏi nghĩa một từ hoặc cụm từ. Chọn đúng nghĩa theo câu gốc, giải thích ở mức A1–A2. Nếu chỉ hỏi nghĩa, trả thẻ trong chat. Trên web, Bum bấm từ trong bảng hoặc chọn cụm rồi **Lưu để ôn**. Thẻ cá nhân thuộc tài khoản của Bum.
+
+Khi được yêu cầu thêm vào học liệu, đọc [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra):
+
+- Ý tưởng cho tuần tới: dùng [ghi chú người soạn](add-next-week-material.md).
+- Từ của buổi học: làm theo [mẫu hai tệp](generate-daily-lesson.md). Giữ 5 từ trong bảng IPA, dùng [nhãn từ loại](../../public/js/word-types.js) như `n`, `adj`, `phrasal verb`. Không gộp IPA hoặc nhãn vào từ gốc in đậm.
+- Đồng bộ dòng 6 cột trong [smart-review.md](../../english/flashcards/smart-review.md). Giữ nguyên từ gốc trong câu điền khuyết, dùng ` / ` giữa các cụm, không tách đôi cụm đích. Không cần API AI. Chạy `npm run content:check` và đối chiếu số thẻ đủ dữ liệu.
 
 ---
 
@@ -39,5 +45,11 @@ Use this workflow whenever the user or nephew asks for the meaning and usage of 
 ### 4. Mini Quiz for You 🎯
 *Can you fill in the blank?*  
 > "My new gaming mouse is ____________ (không dây)."  
-*(Đáp án: wireless)*
+
+<details>
+<summary>Đáp án</summary>
+
+**wireless** — đây là tính từ mô tả con chuột không cần dây.
+
+</details>
 ```

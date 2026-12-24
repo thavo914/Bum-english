@@ -26,10 +26,14 @@ test('Reads day pairs, weekly exceptions and real homework; no answer duplicates
   const english = docs.filter(d => d.subject === 'english' && d.kind === 'knowledge');
   const daily = english.filter(d => d.day && d.week <= 4);
   assert.equal(daily.length, 20);
-  for (const d of english.filter(d => d.week <= 6)) {
-    assert.ok(docs.find(a => a.sessionId === d.sessionId && a.kind === 'exercises'));
+  for (const d of english) {
+    const exercises = docs.find(a => a.sessionId === d.sessionId && a.kind === 'exercises');
+    assert.ok(exercises, d.path);
+    const { leo, rubric } = built.get(exercises.id);
+    assert.equal(leo?.length, 3, exercises.path);
+    assert.equal(rubric?.length, 3, exercises.path);
+    if (d.day) assert.equal(d.wordCount, 5, d.path);
   }
-  assert.ok(daily.every(d => built.get(d.id).words.length === 5));
   const w4 = english.find(d => d.week === 4 && d.day === 1);
   const health = built.get(w4.id).words.find(w => w.term === 'health');
   assert.match(health.wordFamily, /unhealthy/);
@@ -50,6 +54,42 @@ test('Reads day pairs, weekly exceptions and real homework; no answer duplicates
   assert.ok(new Set(docs.map(d => d.topic).filter(Boolean)).size >= 12);
 });
 
+test('Week 1 preserves study keys, grades five questions per day and links directly to math stages', () => {
+  const week = docs.filter(d => d.week === 1);
+  const lessons = week.filter(d => d.subject === 'english' && d.kind === 'knowledge');
+  assert.deepEqual(lessons.map(d => d.day), [1, 2, 3, 4, 5]);
+  assert.equal(lessons[0].id, 'english-a369afc3ecbec2a59628');
+  assert.equal(new Set(lessons.flatMap(d => built.get(d.id).words.map(w => w.term))).size, 25);
+  for (const d of lessons) {
+    const practice = week.find(p => p.sessionId === d.sessionId && p.kind === 'exercises');
+    if (d.day === 1) assert.equal(practice.id, 'english-321e5ab9c64298431364');
+    assert.deepEqual(practice.steps.map(s => s.id), ['p1', 'p2', 'p3', 'p4']);
+    const { fragments, html } = built.get(practice.id);
+    assert.doesNotMatch(html, /<strong>Câu 1: [A-D]|ChatGPT|Gemini/);
+    assert.match(manifest.quizKeys[`${practice.id}:p1`], /^[A-D]{5}$/);
+    for (const q of fragments.p1.quiz.questions) {
+      assert.equal(new Set(q.options).size, 4);
+      assert.match(q.explanation, /[À-ỹ]/u);
+    }
+    const keys = ['p2', 'p3', 'p4'].map(id => fragments[id].answer);
+    assert.equal(new Set(keys).size, 3);
+    for (const answer of keys) assert.match(answer, /<details>\s*<summary>.+<\/summary>[\s\S]+<\/details>/);
+  }
+  const math = week.filter(d => d.subject === 'math');
+  const pair = math.filter(d => ['knowledge', 'exercises'].includes(d.kind));
+  assert.deepEqual(pair.map(d => d.id), ['math-f6b92b744a98ca763fe1', 'math-f2c54433b589b795c191']);
+  for (const d of pair) {
+    assert.deepEqual(d.steps.map(s => s.id), ['main']);
+    assert.equal(built.get(d.id).rubric.length, 3);
+  }
+  const overview = built.get(math.find(d => d.kind === 'overview').id);
+  const links = [...overview.html.matchAll(/#read\/([^?"]+)\?at=([^"]+)/g)];
+  assert.equal(links.filter(([, id]) => id === pair[1].id).length, 5);
+  for (const [, id, anchor] of links) {
+    assert.ok(built.get(id).html.includes(`id="s-${decodeURIComponent(anchor)}"`), anchor);
+  }
+});
+
 test('Week 6 has five sessions, keeps the previous study keys and links to the real reading passage', () => {
   const lessons = docs.filter(d => d.subject === 'english' && d.week === 6 && d.kind === 'knowledge');
   assert.deepEqual(lessons.map(d => d.day), [1, 2, 3, 4, 5]);
@@ -59,14 +99,12 @@ test('Week 6 has five sessions, keeps the previous study keys and links to the r
   assert.ok(vocab[4].every(term => targets.has(term)));
   for (const lesson of lessons) {
     const exercises = docs.find(d => d.sessionId === lesson.sessionId && d.kind === 'exercises');
-    const { fragments, leo, rubric, dictation } = built.get(exercises.id);
+    const { fragments, dictation } = built.get(exercises.id);
     assert.deepEqual(exercises.steps.map(s => s.id), ['p1', 'p2', 'p3', 'p4', 'p5']);
     assert.equal(fragments.p1.quiz.questions.length, 5);
     assert.equal(fragments.p4.quiz.questions.length, 2);
     assert.match(fragments.p2.answer, /<details>/);
     assert.doesNotMatch(fragments.p2.answer, /Câu 1:/);
-    assert.equal(leo.length, 3);
-    assert.equal(rubric.length, 3);
     assert.ok(manifest.daily.some(d => d.id === dictation));
   }
   const legacy = 'english/lessons/week-06-future-tech-linearthinking/';
@@ -147,7 +185,10 @@ test('Target types follow the lesson sense and stay out of the term, review key 
     health: 'n', care: 'n/v', scored: 'v', empty: 'adj', usually: 'adv', 'set up': 'phrasal verb',
     'run out of': 'phrasal verb', 'in person': 'adv phrase', 'count me in': 'idiom', 'save energy': 'collocation'
   })) assert.equal(first(term).word.pos, pos, term);
-  assert.deepEqual(bank.filter(c => c.word.term === 'challenge').map(c => c.word.pos), ['n', 'n/v']);
+  for (const [week, pos] of [[1, 'n'], [3, 'n/v']]) {
+    const lesson = docs.find(d => d.week === week && d.day === 5 && d.wordCount);
+    assert.equal(bank.find(c => c.docId === lesson.id && c.word.term === 'challenge').word.pos, pos);
+  }
 });
 
 test('Each lesson card has one unambiguous choice and a bilingual prompt for the exact target', () => {
@@ -261,7 +302,7 @@ test('Every generated internal link resolves, private files and direct asset pat
   const read = url => route({ url: new URL(url, 'http://localhost'), method: 'GET',
     asset: p => p, manifest: { ...manifest, assets: [] } });
   const bank = await (await read('/api/vocabulary')).json();
-  assert.equal(bank.length, 130);
+  assert.equal(bank.length, docs.reduce((sum, d) => sum + (d.wordCount ?? 0), 0));
   assert.equal(new Set(bank.map(c => c.id)).size, bank.length);
   for (const card of bank) assert.ok(built.get(card.docId).words.some(w => w.term === card.word.term));
   for (const d of docs) {
@@ -301,10 +342,15 @@ test('New unicode lesson, headings, relative media and safe nested answers witho
   fs.writeFileSync(`${root}/${folder}/Bài mới.md`, '---\nid: new-example\n---\n# Bài mới\n\n## Đáp án\n\n[Đến bài](Bài mới.md#Đáp-án)\n\n![Ảnh](hình 1.png)');
   fs.writeFileSync(`${root}/${folder}/hình 1.png`, 'test');
   fs.writeFileSync(`${root}/${folder}/.private.md`, 'private');
+  const notes = `${root}/english/lessons/week-11-new/notes`;
+  fs.mkdirSync(notes, { recursive: true });
+  fs.writeFileSync(`${notes}/draft.md`, 'private');
+  fs.writeFileSync(`${notes}/work.png`, 'private');
   fs.symlinkSync(path.resolve('english'), `${root}/${folder}/redirect`, 'junction');
   let html;
   const result = catalog({ root, output(file, value) { if (file.endsWith('.json')) html = JSON.parse(value).html; } });
   assert.equal(result.manifest.docs.length, 1);
+  assert.deepEqual(result.manifest.media.map(m => m.path), [`${folder}/hình 1.png`]);
   assert.equal(result.manifest.docs[0].week, 10);
   assert.equal(result.manifest.docs[0].weekday, undefined);
   assert.match(html, /#read\/new-example\?at=/);
@@ -319,18 +365,32 @@ test('New unicode lesson, headings, relative media and safe nested answers witho
   assert.doesNotMatch(safe, /script|onclick|onerror|<img|bad\(\)/);
 });
 
-test('Vietnam midnight, homework priority and resume by subject', () => {
-  // Exercise the original weeks even after more lessons are published.
-  const weeks = docs.filter(d => d.week <= (d.subject === 'math' ? 7 : 6));
-  const store = { get: () => null, row: () => null };
+test('Vietnam midnight, homework priority and independent week bookmarks with a legacy fallback', () => {
+  const choices = new Map();
+  const store = { get: key => choices.get(key), row: key => choices.has(key) ? { value: choices.get(key) } : undefined };
   const wed = dayKey(new Date('2026-12-22T17:00:00Z'));
   assert.equal(wed, '2026-12-23');
   assert.equal(dayKey(new Date('2026-12-22T16:59:59Z')), '2026-12-22');
-  assert.equal(schedule(weeks, 'math', store, wed).doc.id, homework.id);
-  assert.equal(schedule(weeks, 'math', store, '2026-12-27').doc.id, inClass.id);
-  store.get = k => k === 'resume:math' ? { docId: inClass.id, step: 'b7' } : null;
-  assert.ok(schedule(weeks, 'math', store, wed).href.endsWith(`${inClass.id}?step=b7`));
-  assert.equal(schedule(weeks, 'english', store, wed).doc.week, 6);
+  for (const subject of ['english', 'math']) {
+    const { doc } = schedule(docs, subject, store, wed);
+    assert.equal(doc.week, 1);
+    assert.equal(doc.kind, 'knowledge');
+  }
+  choices.set('week:math', 7);
+  assert.equal(schedule(docs, 'math', store, wed).doc.id, homework.id);
+  assert.equal(schedule(docs, 'math', store, '2026-12-27').doc.id, inClass.id);
+  choices.set('resume:math', { docId: inClass.id, step: 'b7' });
+  assert.ok(schedule(docs, 'math', store, wed).href.endsWith(`${inClass.id}?step=b7`));
+  const practice = docs.find(d => d.subject === 'math' && d.week === 1 && d.kind === 'exercises');
+  choices.set('resume:math:1', { docId: practice.id, step: 'main', at: 'chặng-3' });
+  assert.equal(schedule(docs, 'math', store, wed).doc.id, inClass.id);
+  assert.equal(schedule(docs, 'english', store, wed).doc.day, 1);
+  choices.set('week:english', 6);
+  choices.set('week:math', 1);
+  assert.equal(schedule(docs, 'english', store, wed).doc.week, 6);
+  assert.equal(decodeURIComponent(schedule(docs, 'math', store, wed).href), `#read/${practice.id}?step=main&at=chặng-3`);
+  choices.set('week:math', 999);
+  assert.equal(schedule(docs, 'math', store, wed).doc.id, practice.id);
   assert.equal(fold('Điện Máy'), 'dien may');
 });
 
@@ -367,6 +427,9 @@ test('Admin summarizes only the linked learner, merging overlaps and grading sub
   save(`quiz:${quiz.id}:p1`, { submitted: true, choices: `${right}${right === 'A' ? 'B' : 'A'}---` });
   save(`quiz:${quiz.id}:p4`, { submitted: false, choices: 'AB' });
   const data = await (await report()).json();
+  assert.deepEqual(data.subjects.map(s => s.current), [1, 1]);
+  save('week:math', 7);
+  assert.deepEqual((await (await report()).json()).subjects.map(s => s.current), [1, 7]);
   assert.deepEqual(data.days, { [today]: { total: 100, math: 60, english: 40, listening: 0 } });
   assert.deepEqual([data.reviewed, data.fresh, data.ratings, data.again], [2, 1, 2, 1]);
   assert.deepEqual([data.saved, data.mistakes, data.dictation, data.dailyDone], [1, 1, 1, 1]);
@@ -411,7 +474,7 @@ test('Milestone filters and pagination respect Vietnam time, role scope and roll
     assert.equal((await call('/api/study/sync', 'student', change)).status, 200);
   };
   await save('resume:math', { docId: homework.id, step: 'b7', at: '' });
-  await save('resume:math', { docId: homework.id, step: 'b7', at: 'PRIVATE position' }, 1);
+  await save('resume:math:7', { docId: homework.id, step: 'b7', at: 'PRIVATE position' });
   await save(`draft:${homework.id}:b7`, 'PRIVATE working');
   await save(`notes:${homework.id}:b7`, 'PRIVATE note');
   await save(`word:personal:${crypto.randomUUID()}`, { term: 'PRIVATE word', meaningVi: 'PRIVATE meaning' });
@@ -462,6 +525,9 @@ test('SQLite persists by key across restarts, retries are idempotent and stale e
   assert.equal((await run('sync', write(key, 'bản cũ'))).status, 409);
   assert.equal((await run('sync', write(key, 'khác'), 'other')).status, 403);
   assert.equal((await run('sync', write('week:math', 3333))).status, 400);
+  const position = { docId: homework.id, step: 'b7', at: '' };
+  assert.equal((await run('sync', write('resume:math:1', position))).status, 400);
+  assert.equal((await run('sync', write('resume:math:7:other', position))).status, 400);
   assert.equal((await run('sync', write('draft:no:b7', 'x'))).status, 400);
   assert.equal((await run('sync', write(`draft:${inClass.id}:b7`, '270 km'))).status, 200);
   assert.equal((await run('sync', write(`star:${inClass.id}:b7:4`, true))).status, 400);

@@ -32,6 +32,8 @@ function classify(file, ext) {
     return;
   }
   if (!sub || !['lessons', 'exams', 'topics', 'cheatsheets', 'documents'].includes(folder)) return;
+  // Older IDE workflows kept teaching notes and attachments beside the lessons.
+  if (folder === 'lessons' && rest.includes('notes')) return;
   if (ext !== '.md') return 'media';
   if (folder === 'topics' && rest.length === 1 && base === 'README.md') return 'topic';
   if (base === 'README.md') return;
@@ -148,7 +150,13 @@ export function catalog({ root = '.', check = false, output } = {}) {
       quizKeys[`${doc.id}:${step}`] = quiz.questions.map(q => q.correct).join('');
     }
     if (doc.subject === 'english' && doc.kind === 'exercises') {
-      content.leo = missions[doc.day ? `${doc.week}.${doc.day}` : doc.week];
+      const session = doc.day ? `${doc.week}.${doc.day}` : doc.week;
+      const prompts = missions[session];
+      if (Array.isArray(prompts) && prompts.length === 3 && prompts.every(pair =>
+        Array.isArray(pair) && pair.length === 2 && pair.every(text => typeof text === 'string' && text.trim()))) {
+        content.leo = prompts;
+      } else report('', `Kiểm tra config/leo.json: cần 3 cặp câu hỏi và gợi ý ở khóa ${session}`);
+      if (!content.rubric) report('', 'Thiếu 3 tiêu chí tự đánh giá cuối buổi');
       if (opts.dictation) {
         if (!daily.some(d => d.id === opts.dictation)) throw Error(`${doc.path}: bài nghe không tồn tại`);
         content.dictation = opts.dictation;

@@ -1,4 +1,4 @@
-import { $, all, esc, icon, notify, docLink, teachingWeek, weekly } from './common.js';
+import { $, all, esc, icon, notify, docLink, readingPosition, teachingWeek, weekly } from './common.js';
 import { audioButton, saveWord, wordInfo } from './words.js';
 import { compareDictation, recordAttempt, tokens } from './dictation.js';
 import { openTranscript } from './transcript.js';
@@ -338,8 +338,9 @@ export async function listening(ctx, params, header, last) {
     return practice(ctx, rows.map(row => ({ answer: row.value.answer, source: sourceOf(row) })), 'retry');
   }
   const decks = docs.filter(d => d.subject === 'english' && d.wordCount);
-  const resume = docs.find(d => d.id === store.get('resume:english')?.docId);
   const week = Number(params.get('week')) || teachingWeek(docs, 'english', store);
+  const position = readingPosition(store, 'english', week);
+  const resume = docs.find(d => d.id === position?.value.docId);
   const doc = decks.find(d => d.id === params.get('lesson'))
     ?? decks.find(d => d.week === week && d.sessionId === resume?.sessionId)
     ?? decks.find(d => d.week === week) ?? decks[0];

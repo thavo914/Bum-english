@@ -22,7 +22,7 @@ nephew-study/
 │
 ├── math/                            # 📐 MÔN TOÁN HỌC (LỚP 9 & ÔN THI VÀO 10)
 │   ├── topics/                      # Chuyên đề kiến thức trọng tâm (Căn thức, Đồ thị, Hệ PT, Vi-ét, Hình 9...)
-│   ├── lessons/                     # Lộ trình luyện tập Tuần/Ngày (2-File Daily Practice)
+│   ├── lessons/                     # Cặp kiến thức/bài tập theo tuần, buổi hoặc bài về nhà
 │   │   └── week-01-can-thuc-dai-so/
 │   ├── exams/                       # Bộ đề thi vào 10 môn Toán (Hà Nội, TP.HCM, Cần Thơ,...)
 │   ├── assessments/                 # Sổ tay bẫy tử thần (MISTAKE_LOG.md) & Bài test định kỳ
@@ -46,11 +46,18 @@ nephew-study/
 
 Mở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev). Trên màn hình **Log in to Study Hub**, Bum chọn **Google ・ Study Hub** và dùng Gmail đã được cấp quyền. Nếu cần, nhập cùng địa chỉ vào ô **Email**, bấm **Send login code** rồi nhập mã nhận qua Gmail. Thành viên tài khoản Cloudflare chọn **Cloudflare**. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại và máy tính để học tiếp. Bấm biểu tượng đám mây để tải thay đổi từ máy kia.
 
-1. Mở **Hôm nay → Chọn tuần** để chọn riêng tuần Anh và Toán. Lần đầu trang đề xuất tuần mới nhất. Ngày học tính theo giờ Việt Nam.
+1. Tiếng Anh và Toán bắt đầu ở **Tuần 1**. Bấm số tuần trong **Bài học** hoặc vào **Hôm nay → Chọn tuần** để đổi. Study Hub tự lưu ngay, riêng từng môn theo tài khoản. Nhãn **Đang học** cho biết tuần hiện tại. Ngày học tính theo giờ Việt Nam.
 2. Chọn môn → **Bài học**, **Tài liệu** hoặc **Luyện đề**. Có thể tìm không dấu bằng `Ctrl+K`. Bài tập về nhà nằm dưới phần trên lớp.
 3. Làm trên giấy hoặc nhập nháp. Mở đáp án để tự kiểm tra, đánh dấu tiêu chí sao và nhấn **Hoàn thành**. Tích sao, hoàn thành và xem đáp án là ba thao tác độc lập.
 4. Trong bài Anh, bấm vào từ trong bảng hoặc chọn cụm rồi **Lưu để ôn**. Luyện nói với Leo bằng câu hỏi biên soạn, nói trực tiếp hoặc gõ câu trả lời. Không cần mic hoặc API AI.
 5. **Ghi lỗi** để hẹn ngày thử lại trong **Ôn lại**. **Tiến độ → Xuất JSON** tải bản sao cá nhân sau khi lưu xong. Khi hiện **Cần thử lại**, bấm để gửi lại hoặc chọn bản ghi khi hai thiết bị cùng sửa. Tệp JSON hiện là bản sao, chưa có chức năng nhập lại.
+
+Để ôn bài cũ, mở một tuần từ **Tiến độ** hoặc tìm bài bằng `Ctrl+K`. Tuần đang học vẫn giữ nguyên đến khi em chủ động đổi. Study Hub nhớ vị trí đọc riêng từng tuần để em có thể quay lại học tiếp.
+
+### Bắt đầu Tuần 1
+
+- [Tiếng Anh · Game và thiết bị](english/lessons/week-01-myself-tech-gaming/week-overview.md): 5 buổi, mỗi buổi 5 từ và 5 câu trắc nghiệm tự chấm ở Part 1. Viết câu ở Part 2–3 rồi trả lời Leo ở Part 4. Cuối tuần ghép bốn mẫu câu thành lời giới thiệu của mình.
+- [Toán · Căn bậc hai](math/lessons/week-01-can-thuc-dai-so/week-overview.md): học theo 5 chặng. Dùng **Mục lục** để đến từng chặng, làm trên giấy rồi mở lời giải ngay dưới mỗi bài. Bài 3.1 có liên kết đến PDF đề tham khảo để đối chiếu.
 
 ### Tuần 6 và Luyện đề tiếng Anh
 
@@ -128,16 +135,41 @@ Mở [http://127.0.0.1:3001](http://127.0.0.1:3001). Dữ liệu SQLite trong vo
 
 ## Thêm bài và kiểm tra
 
-- Giữ workflow trong `.antigravity/workflows/`. Thêm Markdown vào `english/lessons/week-NN-…` hoặc `math/lessons/week-NN-…`. Hỗ trợ cặp tệp ngay dưới tuần, `day-NN/`, các phần đánh số, `week-overview.md` và `homework/thu-4.md` đến `thu-7.md`. Khởi động lại server hoặc `docker compose restart app` sau khi cập nhật học liệu. Bản online cập nhật qua GitHub `main`.
-- Đường dẫn tương đối tính từ tệp Markdown. Chỉ những tài liệu được phân loại trong `src/content/catalog.js` mới vào gói web. Đề kiểm tra mới trong `assessments/` cần được duyệt trước khi thêm vào danh sách. Học liệu gốc vẫn là nguồn chuẩn.
+Các [workflow](.antigravity/workflows/) chạy trong IDE để **soạn học liệu**. Website đọc Markdown và cấu hình khi build. Bum dùng các nút trên web; không cần nhập lệnh `/...`, dùng dịch vụ AI hay sửa tệp.
+
+| Công việc | Tiếng Anh | Toán |
+|---|---|---|
+| Lập kế hoạch | [Gom ý tưởng](.antigravity/workflows/add-next-week-material.md) → [Chọn chủ đề](.antigravity/workflows/suggest-next-week-curriculum.md) | [Chọn chuyên đề](.antigravity/workflows/suggest-math-curriculum.md) |
+| Soạn bài | [Từng buổi](.antigravity/workflows/generate-daily-lesson.md) · [Lịch học](.antigravity/workflows/weekly-exercise-schedule.md) | [Theo tuần](.antigravity/workflows/generate-math-weekly-lesson.md) |
+| Tạo đề | [Kiểm tra Anh](.antigravity/workflows/generate-weekly-assessment.md) | [Kiểm tra Toán](.antigravity/workflows/generate-math-weekly-assessment.md) |
+| Chữa bài được gửi | [Chữa tiếng Anh](.antigravity/workflows/evaluate-daily-practice.md) | [Chữa Toán](.antigravity/workflows/evaluate-math-daily-practice.md) |
+| Số hóa đề | [Đề Anh](.antigravity/workflows/classify-exam-questions.md) | [Đề Toán](.antigravity/workflows/classify-math-exam-questions.md) |
+
+Hỗ trợ trong IDE: [Hội thoại](.antigravity/workflows/generate-daily-conversation.md), [Giải nghĩa từ](.antigravity/workflows/generate-vocabulary-definition.md), [Linearthinking](.antigravity/workflows/linearthinking.md).
+
+### Quy ước chung khi soạn
+
+- Đọc `AGENTS.md`, xác định môn và tuần đích. Tuần đang học của từng tài khoản khác với tuần cuối trong kho. Nếu soạn cho buổi kế tiếp của Bum, dùng tuần người hướng dẫn cung cấp. Chỉ chọn số lớn nhất + 1 khi cần **thêm tuần mới**.
+- Ghi nháp, ý tưởng và nhận xét riêng ở `.data/authoring/<môn>/week-NN/` trên máy soạn (ngoài Git và website). Sổ lỗi, sao, nháp và bài nộp trên web thuộc từng tài khoản. Chỉ dùng phần người học chia sẻ; `MISTAKE_LOG.md` không tự đồng bộ với web. Không chép dữ liệu riêng vào bài, ghi tiến độ thay Bum hay dùng báo cáo quản trị làm bài nộp.
+- Soạn Markdown trong `english/lessons/week-NN-…` hoặc `math/lessons/week-NN-…`. Hỗ trợ cặp tệp ngay dưới tuần, `day-NN/`, các phần đánh số, `week-overview.md` và `homework/thu-4.md` đến `thu-7.md`. Bài chưa phân loại vẫn có thể lên web. Thư mục `notes/` cũ trong tuần được loại khi đóng gói.
+- Dùng liên kết tương đối từ tệp Markdown tới tài liệu hoặc PDF có trong [danh mục](src/content/catalog.js). Không liên kết tới ổ đĩa cá nhân, mã workflow, JSON hay hồ sơ riêng. Ngân hàng câu hỏi chỉ giúp tìm đề; kiểm tra lại PDF, ghi số đề, trang, câu và phân biệt đề tham khảo, đề chính thức, bài phỏng theo.
 - Có thể đặt `id` ổn định trong YAML đầu tệp. Nếu đổi tên, đặt `overrides[đường_dẫn_mới].originalPath` bằng đường dẫn đầu tiên trong `config/curriculum.json` để giữ khóa tiến độ và tự chuyển hướng đường dẫn cũ. Khai báo thêm `aliases` cho các tên trung gian. Hai tệp tuần 6 cũ chuyển sang buổi 4, giữ khóa bài, nháp và bộ nghe. `overrides` cũng hỗ trợ `title`, `weekday` (1 = thứ hai), `rubric` gồm ba tiêu chí và `hints` theo mã bài. `config/leo.json` dùng khóa `tuần.ngày` hoặc `tuần`.
+- Khi sửa bài đã học, giữ mã bước (`main`, `p1`, `b7`…), thứ tự câu, lựa chọn và từ gốc. Kết quả trắc nghiệm được tính từ lựa chọn lưu theo vị trí và đáp án hiện hành. Tạo bài mới nếu thay bằng bộ câu hỏi khác.
+
+### Dữ liệu tương tác
+
 - Bộ nghe lấy từ bảng có cột IPA trong `day-NN/01-knowledge.md` (125 dòng ở tuần 1–4 và 6). Ghi từ loại ngay trong ô từ gốc, ví dụ `**predict** *(v)*`, `**pick up** *(phrasal verb)*`, hoặc dùng cột `Type` riêng. Chọn theo nghĩa trong bài; ghi các từ liên quan ở cột `Word Family`. [Danh sách nhãn](public/js/word-types.js) dùng chung cho học liệu và thẻ cá nhân.
 - Với bài theo tuần, khai báo `words` ở `overrides` của `01-knowledge.md` như tuần 5. Mỗi mục có `term`, `pos`, `ipa`, `meaningVi`, `example` và có thể thêm `wordFamily`. Giữ nguyên dạng từ trong câu, ví dụ từ gốc `health` nhưng trong câu là `unhealthy`. Nhãn `pos` tách khỏi `term`, nên việc sửa từ loại không đổi mã thẻ, phát âm hay đáp án điền từ.
 - Bổ sung câu tập nói trong [english/flashcards/smart-review.md](english/flashcards/smart-review.md): `tuần.ngày` (hoặc `tuần`), từ gốc, Plain English, cấu trúc, câu mẫu chứa nguyên cụm và bản dịch. Dùng ` / ` giữa các cụm đọc, không ngắt giữa các từ của đáp án. Kho thẻ được tạo tại `/api/vocabulary`; ID phụ thuộc mã bài và từ, không phụ thuộc thứ tự bảng hoặc câu mẫu.
-- Đề mới: dùng YAML `quiz: 20` (số câu tự chấm), `written: 10` (nếu có tự luận) và `minutes: 45`. Viết `#### Question 1`, nội dung và bốn dòng `- A. ...` đến `- D. ...`. Sau `## ĐÁP ÁN` đặt lời giải dạng `- **Câu 1: B** Vì ...` trong `<details>`. Câu True/False dùng `T` hoặc `F` và không cần liệt kê hai lựa chọn. Đánh số liên tiếp, xếp tự luận sau phần trắc nghiệm. Build kiểm tra số câu, lựa chọn, lời giải và đối chiếu bảng đáp án nếu có.
-- Bài tập chia theo buổi: xem [mẫu buổi 1](english/lessons/week-06-future-tech-linearthinking/day-01/02-exercises.md). Khai báo `quiz: { p1: 5, p4: 2 }` và `dictation: dd-451` trong YAML. Mỗi `## Part N` có một `<details>` riêng. Chỉ phần có mã trong `quiz` được chấm tự động.
+- Đề tuần đã soát: `<môn>/assessments/test-week-NN.md` tự vào **Luyện đề**. Với tuần có `day-NN/`, web còn gắn đề vào cuối danh sách buổi. Đề trắc nghiệm dùng YAML `quiz: 20` (số câu tự chấm), `written: 10` (nếu có tự luận) và `minutes: 45`. Viết `#### Question 1`, nội dung và bốn dòng `- A. ...` đến `- D. ...`. Sau `## ĐÁP ÁN` đặt lời giải dạng `- **Câu 1: B** Vì ...` trong `<details>`. Câu True/False dùng `T` hoặc `F` và không liệt kê hai lựa chọn. Đánh số liên tiếp, xếp tự luận sau phần trắc nghiệm. [Bộ chấm](src/content/quiz.js) kiểm tra số câu, lựa chọn, lời giải và đối chiếu bảng đáp án nếu có.
+- Bài tập tiếng Anh theo buổi: [mẫu 4 phần](english/lessons/week-01-myself-tech-gaming/day-01/02-exercises.md) dùng `quiz: { p1: 5 }`; [mẫu 5 phần](english/lessons/week-06-future-tech-linearthinking/day-01/02-exercises.md) dùng `quiz: { p1: 5, p4: 2 }` và `dictation: dd-451`. Mỗi `## Part N` có một `<details>` riêng. Chỉ phần có mã trong `quiz` được chấm tự động. Leo hiện ở Part cuối khi mở riêng, dùng đúng ba cặp câu hỏi và gợi ý. Sau `## 3-Star Scorecard` đặt đúng ba dòng `- [ ] ...`.
 - Chọn bài DailyDictation trong `config/dailydictation.json`. `path` là phần giữa `/exercises/` và `/listen-and-type` của bài hội thoại hoặc truyện ngắn. Số cuối đường dẫn là mã lưu tiến độ, ví dụ `.451` → `dd-451`.
+- Toán: xem [mẫu chia chặng](math/lessons/week-01-can-thuc-dai-so/02-bai-tap-thuc-chien.md). Dùng KaTeX `$...$`, `$$...$$`, tiêu đề cho mục lục, `<details>` cho lời giải và `rubric` ba tiêu chí trong YAML. Các chặng chung một bước `main`; tách bài về nhà theo [quy tắc tách phần](src/content/sections.js).
 - Tuần 7 Toán ghi 6 bài trên lớp ở tổng quan nhưng có 14 bài trong tệp chính. Website giữ đủ, phân biệt với 8 bài về nhà. Với tài liệu OCR lỗi, dùng **Mở PDF gốc**.
+
+### Kiểm tra trước khi đưa lên web
+
+Chạy từ gốc repo, xử lý cảnh báo của bài vừa soạn. Khởi động lại server cục bộ hoặc `docker compose restart app` để xem học liệu mới. Kiểm tra đúng tuần, đáp án, công thức và các liên kết trong bài. Chỉ commit và push khi người dùng yêu cầu; bản online cập nhật qua GitHub `main` và Workers Builds.
 
 ```bash
 npm run content:check

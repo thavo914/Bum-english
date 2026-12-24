@@ -29,8 +29,10 @@ function validChange({ key, value, mutationId, baseRevision }, docs, daily, voca
   if (type === 'active') return index === undefined && validActivity(id, step, value);
   if (type === 'week') return step === undefined && docs.some(d => d.subject === id && d.week === value && positive(value));
   if (type === 'resume') {
-    return step === undefined && fields(value, ['docId', 'step', 'at']) && text(value.at, 300)
-      && docs.some(d => d.subject === id && d.id === value.docId && d.week && validStep(d, value.step));
+    // Accept legacy resume:<subject> and bind new bookmarks to the document's week.
+    return index === undefined && fields(value, ['docId', 'step', 'at']) && text(value.at, 300)
+      && docs.some(d => d.subject === id && d.id === value.docId && d.week
+        && (step === undefined || step === String(d.week)) && validStep(d, value.step));
   }
   const doc = docs.find(d => d.id === id);
   const isDaily = source => daily.some(d => d.id === source);

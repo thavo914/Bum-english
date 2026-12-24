@@ -77,6 +77,10 @@ export function sections(doc, source, options, render, report) {
         `<div data-part="${id}">${part.html}${part.answer ?? ''}</div>`).join('');
       return { html, fragments, ...extra };
     }
+    // The legacy format stops at the first shared answer key.
+    if (/<details>[\s\S]*^## Part \d+\b/m.test(body)) {
+      report('<details>', 'Bài có đáp án riêng từng Part cần khai báo quiz trong YAML để tách đủ các phần');
+    }
   }
   if (doc.subject === 'english' && doc.kind === 'knowledge') {
     const rows = doc.day ? vocabulary(body, report) : options.words ?? [];

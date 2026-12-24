@@ -1,94 +1,145 @@
-# ⚡ Tuần 1: Căn Thức Bậc Hai & Rút Gọn Biểu Thức Đại Số
-### Chuyên Đề Nền Tảng Tuyển Sinh Vào Lớp 10 – Dành Cho Bum (14 Tuổi)
-
-> 🎯 **Mục tiêu chuyên đề tuần này**: Làm chủ toàn bộ kiến thức về Căn thức, nắm vững thuật toán 4 bước rút gọn biểu thức đại số, triệt tiêu mọi bẫy sai ngu để **ăn trọn 2.0 điểm Câu 1 trong đề thi vào 10**!
-
 ---
-
-## 1. Bản Chất Kiến Thức Cốt Lõi (Core Theory) 💡
-
-### 1.1. Căn Bậc Hai Số Học
-- Với số dương $a$, số $\sqrt{a}$ được gọi là **căn bậc hai số học** của $a$.
-- Số dương $a$ có đúng hai căn bậc hai đối nhau: $\sqrt{a}$ (dương) và $-\sqrt{a}$ (âm).
-- *Lưu ý sống còn*: Ký hiệu $\sqrt{a}$ luôn luôn $\ge 0$.  
-  *Ví dụ*: Căn bậc hai của $25$ là $5$ và $-5$, nhưng $\sqrt{25} = 5$ (không bao giờ bằng $-5$).
-
-### 1.2. Điều Kiện Xác Định (ĐKXĐ) Của Căn Thức 🛡️
-Biểu thức $\sqrt{A}$ chỉ xác định (có nghĩa) khi biểu thức dưới dấu căn **không âm**:
-$$
-\sqrt{A} \text{ có nghĩa} \iff \mathbf{A \ge 0}
-$$
-
-| Biểu thức | Điều kiện xác định | Ví dụ cụ thể |
-| :--- | :---: | :--- |
-| $\sqrt{A}$ | $A \ge 0$ | $\sqrt{2x - 6}$ có nghĩa $\iff 2x - 6 \ge 0 \iff x \ge 3$ |
-| $\dfrac{1}{\sqrt{A}}$ | $A > 0$ *(mẫu phải khác 0)* | $\dfrac{1}{\sqrt{x - 1}}$ có nghĩa $\iff x - 1 > 0 \iff x > 1$ |
-| $\sqrt{\dfrac{1}{A}}$ | $A > 0$ | $\sqrt{\dfrac{3}{x + 2}}$ có nghĩa $\iff x + 2 > 0 \iff x > -2$ |
-
+rubric:
+  - Phân biệt được căn số học với hai nghiệm của phương trình bình phương.
+  - Xét đúng dấu khi bỏ trị tuyệt đối và biết chọn lượng liên hợp.
+  - Tự làm lại ví dụ bốn bước, ghi đủ điều kiện và thử lại.
 ---
+# Tuần 1: Căn bậc hai · Từ dấu căn đến phân thức
 
-## 2. Hằng Đẳng Thức "Phá Giáp" $\sqrt{A^2} = |A|$ ⚔️
+Một sân hình vuông trong game chiếm 64 ô vuông đơn vị. Mỗi cạnh dài mấy đơn vị? Em chọn **8**. Dù $(-8)^2=64$, độ dài không thể âm. Dấu căn $\sqrt{\phantom{x}}$ cũng chọn kết quả không âm như thế.
 
-> [!IMPORTANT]
-> Căn bậc hai và lũy thừa bậc hai triệt tiêu nhau nhưng **BẮT BUỘC** phải đưa về dấu Giá trị tuyệt đối:
-> $$
-> \sqrt{A^2} = \mathbf{|A|} = \begin{cases} A & \text{khi } A \ge 0 \\ -A & \text{khi } A < 0 \end{cases}
-> $$
+## Căn và điều kiện
 
-### Thuật toán phá căn 2 bước không trượt phát nào:
-1. **Bước 1**: Đưa về trị tuyệt đối $|A|$.
-2. **Bước 2**: Xét dấu biểu thức bên trong:
-   - Nếu $A \ge 0 \implies$ Giữ nguyên: $|A| = A$.
-   - Nếu $A < 0 \implies$ Đổi dấu toàn bộ: $|A| = -A$.
+### 1. Đọc đúng câu hỏi
 
-*Ví dụ mẫu*:
-- $\sqrt{(\sqrt{5} - 2)^2} = |\sqrt{5} - 2| = \sqrt{5} - 2$ *(vì $\sqrt{5} > 2 \implies \sqrt{5} - 2 > 0$)*.
-- $\sqrt{(2 - \sqrt{5})^2} = |2 - \sqrt{5}| = -(2 - \sqrt{5}) = \sqrt{5} - 2$ *(vì $2 < \sqrt{5} \implies 2 - \sqrt{5} < 0$)*.
+- **Tính $\sqrt{64}$:** chỉ có một kết quả là $8$. Đây là căn bậc hai số học của $64$.
+- **Tìm các căn bậc hai của $64$:** giải $y^2=64$, được $y=8$ hoặc $y=-8$.
+- Với $a=0$, chỉ có $\sqrt{0}=0$. Nếu $a<0$, không có số thực nào bình phương bằng $a$.
 
----
+### 2. Khi nào được thay số?
 
-## 3. Các Phép Biến Đổi Căn Thức Cốt Lõi 🛠️
+Xét trong tập số thực. Đọc biểu thức từ trong ra ngoài: **dưới căn không âm, mẫu khác 0, số chia khác 0**. Viết điều kiện từ đề gốc, trước khi rút gọn.
 
-### 3.1. Khai phương một tích và một thương
-- Với $A \ge 0, B \ge 0$: $\sqrt{A \cdot B} = \sqrt{A} \cdot \sqrt{B}$
-- Với $A \ge 0, B > 0$: $\sqrt{\dfrac{A}{B}} = \dfrac{\sqrt{A}}{\sqrt{B}}$
+| Biểu thức | Điều kiện | Kết quả |
+|---|---|---|
+| $\sqrt{2x-6}$ | $2x-6\ge 0$ | $x\ge 3$ |
+| $\dfrac{1}{\sqrt{x-3}}$ | $x-3\ge 0$ và $\sqrt{x-3}\ne 0$ | $x>3$ |
+| $\dfrac{1}{\sqrt{x}-3}$ | $x\ge 0$ và $\sqrt{x}\ne 3$ | $x\ge 0,\ x\ne 9$ |
+| $\sqrt{\dfrac{3}{x+2}}$ | Tử dương nên mẫu phải dương: $x+2>0$ | $x>-2$ |
 
-### 3.2. Đưa thừa số ra ngoài / vào trong dấu căn
-- Đưa ra ngoài: $\sqrt{A^2 B} = |A| \sqrt{B} = \begin{cases} A\sqrt{B} & (A \ge 0, B \ge 0) \\ -A\sqrt{B} & (A < 0, B \ge 0) \end{cases}$
-- Đưa vào trong: Với $A \ge 0 \implies A\sqrt{B} = \sqrt{A^2 B}$; Với $A < 0 \implies A\sqrt{B} = -\sqrt{A^2 B}$.
+> [!WARNING]
+> **TRAP-01 · Quên điều kiện.** Ở hai dòng giữa, số $3$ nằm **trong** hay **ngoài** căn? Thử $x=0$: dòng thứ hai không xác định, dòng thứ ba bằng $-1/3$.
 
-### 3.3. Trục căn thức ở mẫu (Kỹ thuật Nhân Liên Hợp)
-| Dạng phân thức | Lượng liên hợp nhân cả tử & mẫu | Kết quả sau khi trục căn |
-| :---: | :---: | :---: |
-| $\dfrac{m}{\sqrt{A}}$ | Nhân với $\sqrt{A}$ | $\dfrac{m\sqrt{A}}{A}$ |
-| $\dfrac{m}{\sqrt{A} - B}$ | Nhân liên hợp với $(\sqrt{A} + B)$ | $\dfrac{m(\sqrt{A} + B)}{A - B^2}$ |
-| $\dfrac{m}{\sqrt{A} + \sqrt{B}}$ | Nhân liên hợp với $(\sqrt{A} - \sqrt{B})$ | $\dfrac{m(\sqrt{A} - \sqrt{B})}{A - B}$ |
+### 3. Vì sao phải lấy trị tuyệt đối?
 
----
+Hai số $3$ và $-3$ cùng có bình phương là $9$. Khi lấy căn của $9$, em chỉ thu lại $3$. Vì thế, với mọi số thực $A$:
 
-## 4. Thuật Toán 4 Bước Rút Gọn Biểu Thức Đại Số Vào 10 📋
+$$\sqrt{A^2}=|A|=\begin{cases}A&\text{khi }A\ge 0,\\-A&\text{khi }A<0.\end{cases}$$
 
-Khi làm bài toán rút gọn dạng $P = \left( \frac{\sqrt{x}}{\sqrt{x}-1} - \frac{1}{x-\sqrt{x}} \right) : \frac{\sqrt{x}+1}{x-1}$, tuân thủ đúng 4 bước:
+**Ví dụ.** Tính $\sqrt{(2-\sqrt{5})^2}$.
 
-- **Bước 1 (Soi ĐKXĐ)**: Tìm hoặc ghi lại ĐKXĐ đề bài đã cho (thường là $x \ge 0, x \ne 1, x \ne 4$). *(0.25đ)*
-- **Bước 2 (Quy đồng mẫu thức)**:
-  - Phân tích các mẫu thức thành nhân tử: $x - 1 = (\sqrt{x}-1)(\sqrt{x}+1)$, $x - \sqrt{x} = \sqrt{x}(\sqrt{x}-1)$.
-  - Xác định mẫu thức chung (MTC).
-  - Nhân tử phụ cho từng phân thức.
-- **Bước 3 (Thu gọn tử thức)**:
-  - Phá ngoặc cẩn thận (đặc biệt chú ý dấu trừ trước phân thức).
-  - Gom các hạng tử đồng dạng ($x$, $\sqrt{x}$, số tự do).
-  - Phân tích tử thức thành nhân tử để triệt tiêu với mẫu thức.
-- **Bước 4 (Kết luận)**:
-  - Viết kết luận rõ ràng: *"Vậy với $x \ge 0, x \ne 1$ thì $P = ...$"*. *(0.25đ)*
+1. Giữ nguyên cả ngoặc trong dấu trị tuyệt đối: $|2-\sqrt{5}|$.
+2. So sánh $2=\sqrt{4}<\sqrt{5}$, suy ra $2-\sqrt{5}<0$.
+3. Đổi dấu **cả ngoặc**: $-(2-\sqrt{5})=\sqrt{5}-2$.
 
----
+> [!TIP]
+> **TRAP-02 · Bỏ quên trị tuyệt đối.** Nếu đề cho $x<3$ thì $\sqrt{(x-3)^2}=3-x$. Nếu chưa biết dấu của $x-3$, hãy giữ $|x-3|$.
 
-## 5. Bẫy Tử Thần Đề Thi Cần Né (Watch Out Traps!) ⚠️
+**Thử ngay:** Tìm ĐKXĐ của $\dfrac{\sqrt{x-2}}{x-5}$. Tính $\sqrt{(\sqrt{7}-3)^2}$.
 
-> 🚨 **TRAP-01: Quên Đối Chiếu ĐKXĐ Ở Câu Hỏi Phụ**:  
-> Sau khi tìm được giá trị của $x$ (ví dụ giải $P = 2 \implies x = 4$), học sinh thường mừng rỡ kết luận ngay mà quên rằng điều kiện ban đầu là $x \ne 4$!  
-> 💡 *Quy tắc sống còn*: Luôn viết chữ **(TMĐK)** hoặc **(Loại)** bên cạnh mỗi giá trị $x$ tìm được.
+<details>
+<summary>Đối chiếu rồi làm chặng 1</summary>
 
-> 🚨 **TRAP-02: Nhầm Dấu Trừ Trước Ngoặc Khi Quy Đồng**:  
-> Khi trừ một phân thức: $-\dfrac{\sqrt{x} - 2}{x - 1}$, khi đưa lên tử chung phải đặt dấu ngoặc: $-(\sqrt{x} - 2) = -\sqrt{x} + 2$. Nếu quên ngoặc thành $-\sqrt{x} - 2$ là sai toàn bộ bài toán!
+1. Cần $x-2\ge 0$ và $x-5\ne 0$, tức $x\ge 2,\ x\ne 5$.
+2. Vì $\sqrt{7}<3$ nên $|\sqrt{7}-3|=3-\sqrt{7}$. Kết quả dương.
+
+</details>
+
+[Làm chặng 1](02-bai-tap-thuc-chien.md#chặng-1)
+
+## Biến đổi căn
+
+### 1. Tách thừa số chính phương
+
+- Với $A,B\ge 0$: $\sqrt{AB}=\sqrt{A}\sqrt{B}$.
+- Với $A\ge 0,\ B>0$: $\sqrt{\dfrac{A}{B}}=\dfrac{\sqrt{A}}{\sqrt{B}}$.
+- Với $B\ge 0$: $\sqrt{A^2B}=|A|\sqrt{B}$. Theo chiều ngược lại, $A\sqrt{B}=\sqrt{A^2B}$ nếu $A\ge 0$; nếu $A<0$, giữ dấu trừ ở ngoài: $A\sqrt{B}=-\sqrt{A^2B}$.
+
+**Ví dụ.** Với $\sqrt{48}-\sqrt{12}$, tìm ước là số chính phương lớn nhất của từng số dưới căn:
+
+1. $48=16\cdot 3$ nên $\sqrt{48}=4\sqrt{3}$.
+2. $12=4\cdot 3$ nên $\sqrt{12}=2\sqrt{3}$.
+3. Cùng có $\sqrt{3}$, ta trừ hệ số: $(4-2)\sqrt{3}=2\sqrt{3}$.
+
+**Tự bắt lỗi:** $\sqrt{9+16}=5$, còn $\sqrt{9}+\sqrt{16}=7$. Quy tắc tách tích không dùng cho tổng.
+
+### 2. Trục căn thức ở mẫu
+
+Muốn mẫu hết căn, nhân **cả tử và mẫu** với cùng một số khác 0. Nếu mẫu có hai hạng tử, thử đổi dấu ở giữa để dùng $(u-v)(u+v)=u^2-v^2$.
+
+| Mẫu ban đầu | Nhân cả tử và mẫu với | Mẫu mới | Điều kiện để làm bước này |
+|---|---|---|---|
+| $\sqrt{A}$ | $\sqrt{A}$ | $A$ | $A>0$ |
+| $\sqrt{A}-B$ | $\sqrt{A}+B$ | $A-B^2$ | $A\ge 0,\ A\ne B^2$ |
+| $\sqrt{A}+\sqrt{B}$ | $\sqrt{A}-\sqrt{B}$ | $A-B$ | $A,B\ge 0,\ A\ne B$ |
+
+**Ví dụ.** Mẫu $\sqrt{3}-1$ có lượng liên hợp $\sqrt{3}+1$. Mẫu mới là $3-1=2$.
+
+$$\frac{2}{\sqrt{3}-1}=\frac{2(\sqrt{3}+1)}{3-1}=\sqrt{3}+1.$$
+
+**Nếu lượng liên hợp bằng 0 thì sao?** Với $\dfrac{1}{\sqrt{2}+\sqrt{2}}$, hãy cộng mẫu thành $2\sqrt{2}$ rồi nhân với $\sqrt{2}$ để được $\dfrac{\sqrt{2}}{4}$. Nhân với $\sqrt{2}-\sqrt{2}$ sẽ tạo mẫu 0.
+
+[Làm chặng 2](02-bai-tap-thuc-chien.md#chặng-2)
+
+## Bốn bước rút gọn
+
+**Ví dụ.** Tìm ĐKXĐ và rút gọn:
+
+$$P=\left(\frac{\sqrt{x}}{\sqrt{x}-1}-\frac{1}{x-\sqrt{x}}\right):\frac{\sqrt{x}+1}{x-1}.$$
+
+### Bước 1 · Đặt ẩn phụ và ghi điều kiện
+
+Đặt $t=\sqrt{x}$ nên $t\ge 0$ và $x=t^2$. Ta có:
+
+- $\sqrt{x}-1=t-1$ nên loại $t=1$.
+- $x-\sqrt{x}=t(t-1)$ nên loại thêm $t=0$.
+- $x-1=(t-1)(t+1)$. Vì $t+1>0$, không cần loại thêm giá trị nào. Tử của số chia cũng là $t+1$, luôn khác 0.
+
+Vậy **$t>0,\ t\ne 1$**, hay **$x>0,\ x\ne 1$**.
+
+### Bước 2 · Quy đồng trong ngoặc
+
+Mẫu chung là $t(t-1)$. Phân thức thứ nhất thiếu thừa số $t$ ở mẫu, nên nhân cả tử và mẫu với $t$:
+
+$$\frac{t}{t-1}-\frac{1}{t(t-1)}=\frac{t^2-1}{t(t-1)}.$$
+
+### Bước 3 · Phân tích rồi chia
+
+Tách $t^2-1=(t-1)(t+1)$. Vì $t\ne 1$, trong ngoặc còn $\dfrac{t+1}{t}$. Đổi phép chia thành nhân với phân thức nghịch đảo:
+
+$$P=\frac{t+1}{t}\cdot\frac{t^2-1}{t+1}=\frac{t^2-1}{t}.$$
+
+### Bước 4 · Thay lại và thử số
+
+Vậy $P=\dfrac{x-1}{\sqrt{x}}$ với **$x>0,\ x\ne 1$**. Dù biểu thức cuối tính được tại $x=1$, đề ban đầu vẫn có mẫu bằng 0 ở đó.
+
+Thử $x=4$: đề gốc cho $(2-\frac12):\frac33=\frac32$. Kết quả rút gọn cũng cho $\frac{4-1}{2}=\frac32$.
+
+> [!WARNING]
+> **TRAP-03 · Dấu trừ trước ngoặc.** Viết $3t+1-2(t-1)$ thành $3t+1-2t+2=t+3$. Hãy gạch chân hai hạng tử chịu dấu trừ.
+
+[Làm chặng 3](02-bai-tap-thuc-chien.md#chặng-3)
+
+## Khoanh vùng giá trị
+
+**Muốn tìm giá trị nguyên:** nếu $x$ nguyên, $\sqrt{x}$ chưa chắc nguyên. Chẳng hạn $x=2$. Hãy tìm khoảng chứa kết quả trước.
+
+Ví dụ với $x\ge 0$, ta có $\sqrt{x}+3\ge 3$, nên $0<\dfrac{2}{\sqrt{x}+3}\le\dfrac23$. Cả khoảng nằm giữa 0 và 1, không chứa số nguyên nào.
+
+**Muốn tìm giá trị nhỏ nhất:** tìm một cận dưới rồi chỉ ra khi nào đạt cận đó. Ví dụ với $u>0$:
+
+$$u+\frac{9}{u}-6=\frac{u^2-6u+9}{u}=\frac{(u-3)^2}{u}\ge 0.$$
+
+Tử là bình phương, mẫu dương. Vậy $u+\dfrac9u\ge 6$. Khi $u=3$, tử bằng 0 nên giá trị nhỏ nhất đúng là $6$.
+
+[Thử chặng 4](02-bai-tap-thuc-chien.md#chặng-4) rồi [sửa ba lỗi ở chặng 5](02-bai-tap-thuc-chien.md#chặng-5).

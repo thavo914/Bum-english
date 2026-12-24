@@ -1,85 +1,123 @@
-# Day 5: Boss Battle Quests & Final Voice Talk 🚀
-
-This is the final test of Week 1! Defeat the boss and earn your weekly badge!
-
 ---
-
-## Part 1: Week 1 Vocabulary Master Quiz
-
-Fill in the blanks using words from Week 1:
-`[ avatar | wireless | teamwork | relax | victory ]`
-
-1. We won the game! The announcer shouted: "____________!"
-2. My gaming mouse has no cable; it is ____________.
-3. Good ____________ helps the team solve difficult puzzles.
-4. I listen to chill music to ____________ after a long school day.
-5. I created a custom pixel art ____________ for my gamer card.
-
+quiz: { p1: 5 }
 ---
+# Day 5: Tin nhắn của đồng đội mới
 
-## Part 2: Grammar Boss Arena (Fix the Mistake!)
+## Part 1 · Đọc tin nhắn và chọn đáp án
 
-Each sentence below has **ONE mistake**. Find it and rewrite the correct sentence:
+Đọc tin của Linh. Với ba câu đầu, tìm cụm từ chứng minh lựa chọn của em. Hai câu cuối kiểm tra cách kể lại thông tin. Bấm **Nộp bài** khi đã chọn xong.
 
-1. *He have got a mechanical keyboard.*  
-   👉 Fix: __________________________________________________
-2. *I has 14 years old.*  
-   👉 Fix: __________________________________________________
-3. *She can plays Minecraft very well.*  
-   👉 Fix: __________________________________________________
-4. *Do he play games on school nights?*  
-   👉 Fix: __________________________________________________
-5. *I usually am happy when I win.*  
-   👉 Fix: __________________________________________________
+> Hi, I'm Linh. My nickname is Fox. I've got a wireless keyboard, but I haven't got a headset. I can build a bridge in a minute. I usually play one match after dinner. I want to improve my score. Can I join your team?
 
----
+#### Question 1
+What is Linh's nickname?
 
-## Part 3: Gamer Profile Card (Build Your Own!)
+- A. Ace
+- B. Linh
+- C. Fox
+- D. Leo
 
-Write 4 short sentences about yourself in English:
-1. (Your name and age): __________________________________________________
-2. (One tech gear you have got): __________________________________________________
-3. (One thing you can do well): __________________________________________________
-4. (What you usually do after school): __________________________________________________
+#### Question 2
+What has Linh got?
 
----
+- A. A wireless keyboard
+- B. A wireless headset
+- C. A new phone
+- D. A spare battery
 
-## Part 4: Big Speaking Mission with Leo (10 Mins) 🎙️
+#### Question 3
+When does Linh usually play?
 
-Open ChatGPT Voice Mode (or Gemini Live) and paste this:
+- A. Before school
+- B. At lunch
+- C. Before dinner
+- D. After dinner
 
-> **Your Boss Mission Prompt**:  
-> *"Hey Leo! Today is my Week 1 Boss Battle. I am a 14-year-old student. Please do a 5-minute English interview with me. Ask me about my name, age, gaming setup, skills, and daily routine. Keep your English simple at CEFR A1-A2 level and give me feedback on my pronunciation!"*
+#### Question 4
+Linh can ______ a bridge in a minute.
 
----
+- A. builds
+- B. build
+- C. to build
+- D. building
+
+#### Question 5
+Linh ______ to improve her score.
+
+- A. want
+- B. wanting
+- C. wants
+- D. is want
 
 <details>
-<summary>Click to reveal Answer Key 🔍</summary>
+<summary>Đáp án và bằng chứng trong tin nhắn</summary>
 
-### Part 1 Answers:
-1. victory
-2. wireless
-3. teamwork
-4. relax
-5. avatar
+- **Câu 1: C** *My nickname is Fox.* Linh là tên thật của bạn, Fox là biệt danh.
+- **Câu 2: A** *I've got a wireless keyboard* là thông tin khẳng định. Sau *but*, Linh nói mình không có tai nghe.
+- **Câu 3: D** *I usually play one match after dinner.* Đề hỏi *when* nên tìm cụm chỉ thời gian *after dinner*.
+- **Câu 4: B** Đổi *I* thành *Linh* không làm thay đổi *can build*. Sau *can* dùng nguyên mẫu.
+- **Câu 5: C** *I want* đổi thành *Linh wants* vì Linh là một người và đây là câu kể ở hiện tại đơn.
 
-### Part 2 Fixes:
-1. *He has got a mechanical keyboard.* (or *He's got...*)
-2. *I am 14 years old.*
-3. *She can play Minecraft very well.* (no 's' after can!)
-4. *Does he play games on school nights?*
-5. *I am usually happy when I win.* (frequency adverbs go after 'to be')
-
-### Part 3 Sample Answers:
-1. *I am Nam and I am 14 years old.*
-2. *I have got a wireless headset and a gaming laptop.*
-3. *I can speak basic English and play football well.*
-4. *I usually do my homework and play one game match.*
 </details>
 
----
+## Part 2 · Sửa hồ sơ của đội
 
-## 🏆 Week 1 Champion Badge
-- [ ] All 5 Days Completed
-- [ ] Weekly Score: ⭐ ⭐ ⭐ ⭐ ⭐ / 5 Days
-**Status: Week 1 Cleared! Ready for Week 2! 🎖️**
+Mỗi câu có một lỗi. Viết lại cả câu và giải thích em đã sửa từ nào.
+
+1. *My nickname are Blue.*
+2. *He have got a black keyboard.*
+3. *She can plays Minecraft very well.*
+4. *Do he play on school nights?*
+5. *I usually watches football on Sundays.*
+
+<details>
+<summary>Đối chiếu năm chỗ cần sửa</summary>
+
+1. **My nickname is Blue.** Chủ ngữ là một biệt danh → *is*.
+2. **He has got a black keyboard.** *He* đi với *has got*.
+3. **She can play Minecraft very well.** Bỏ *-s* sau *can*.
+4. **Does he play on school nights?** *He* cần *does*; giữ nguyên *play*.
+5. **I usually watch football on Sundays.** *I* đi với *watch*, không thêm *-es*.
+
+</details>
+
+## Part 3 · Dịch rồi viết hồ sơ của em
+
+1. Biệt danh của mình là Sky.
+2. Mình có một chiếc tai nghe có mic không dây.
+3. Mình có thể giúp đội giải câu đố này.
+4. Mình thường chơi sau khi làm bài tập về nhà.
+
+Dịch bốn câu, sau đó thay ít nhất hai chi tiết để thành lời giới thiệu của em.
+
+<details>
+<summary>So với bản dịch mẫu</summary>
+
+1. **My nickname is Sky.**
+2. **I've got a wireless headset.**
+3. **I can help the team solve this puzzle.** *Help someone do something* = giúp ai làm gì.
+4. **I usually play after I finish my homework.** *After* nối hai việc theo đúng thứ tự thời gian.
+
+</details>
+
+## Part 4 · Phỏng vấn với Leo
+
+**5 phút.** Gấp nháp lại. Leo sẽ hỏi ba câu. Câu cuối có hai ý: **em làm được gì** và **em thường chơi lúc nào**. Trả lời hai ý đó bằng hai câu riêng.
+
+- [ ] Em đã nói biệt danh và một món đồ mình có.
+- [ ] Em đã nói một kỹ năng và một thói quen.
+
+<details>
+<summary>Đủ bốn ý chưa?</summary>
+
+*My nickname is Red. I've got a keyboard. I can build houses. I usually play on Saturdays.*
+
+Trong 30 giây cuối, thử giới thiệu lại với thông tin của em. Muốn kể về bạn khác, so sánh *She can play* và *She usually plays*.
+
+</details>
+
+## 3-Star Scorecard
+
+- [ ] ⭐ Đúng ít nhất 4/5 câu và tìm được bằng chứng cho ba câu đọc hiểu.
+- [ ] ⭐ Sửa được ít nhất bốn câu sai và giải thích được một lỗi.
+- [ ] ⭐ Giới thiệu bản thân bằng bốn câu mà không nhìn mẫu.

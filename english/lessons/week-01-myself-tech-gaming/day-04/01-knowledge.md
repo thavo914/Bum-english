@@ -1,48 +1,43 @@
-# Day 4: Daily Routine & Stream Time ⏰
+# Day 4: After School · Khi nào em rảnh?
 
-Today we look at how to talk about your daily schedule, after-school habits, and gaming time using the **Present Simple**!
+Leo muốn chọn giờ tập cho cả đội. Hãy kể một việc em **thường làm** sau giờ học, rồi hỏi xem bạn em có rảnh lúc 7 giờ không.
 
----
+## Năm từ về thói quen
 
-## 1. Word Power (5 Words for Today)
+| Từ gốc | IPA | Nghĩa | Ví dụ |
+|---|---|---|---|
+| **routine** *(n)* | /ruːˈtiːn/ | những việc thường làm theo trình tự | Reading is part of my evening routine. |
+| **usually** *(adv)* | /ˈjuːʒuəli/ | thường, vào phần lớn các dịp | I usually do my homework at seven. |
+| **relax** *(v)* | /rɪˈlæks/ | thư giãn | I listen to music to relax. |
+| **stream** *(v)* | /striːm/ | phát trực tiếp trên mạng | We stream our games on Fridays. |
+| **match** *(n)* | /mætʃ/ | trận đấu | We play one match after dinner. |
 
-| Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
-| :--- | :--- | :--- | :--- |
-| **routine** *(n)* | /ruːˈtiːn/ | thói quen hàng ngày, lịch trình | *My evening **routine** starts after homework.* |
-| **usually** *(adv)* | /ˈjuː.ʒu.ə.li/ | thường thường (khoảng 80% lúc) | *I **usually** do my homework at 7 PM.* |
-| **relax** *(v)* | /rɪˈlæks/ | thư giãn, xả hơi | *I listen to music to **relax** after school.* |
-| **stream** *(v)* | /striːm/ | phát trực tiếp / xem stream | *He **streams** gameplay on Twitch every Friday.* |
-| **match** *(n)* | /mætʃ/ | trận đấu (game hoặc thể thao) | *Let's play one quick **match** before dinner.* |
+*We stream the match* là **chúng mình phát** trận đấu. *We watch the match online* là **chúng mình xem** trận đấu trên mạng.
 
----
+## Hiện tại đơn · Thói quen của ai?
 
-## 2. Grammar Bite: Present Simple (Thì Hiện Tại Đơn)
+**Bước 1.** Tìm chủ ngữ. Với động từ thường, chọn mẫu theo hàng dưới đây. `V` là động từ nguyên mẫu.
 
-We use the **Present Simple** for things we do regularly, habits, and daily routines.
+| Chủ ngữ | Câu kể | Câu phủ định | Câu hỏi |
+|---|---|---|---|
+| I / you / we / they | I play. | I don't play. | Do you play? |
+| he / she / it / Nam | Nam plays. | Nam doesn't play. | Does Nam play? |
 
-### The Rule Formula:
-- **I / You / We / They** + **Verb (raw)**
-  - *I **play** games after school.*
-  - *We **watch** YouTube in the evening.*
-- **He / She / It** + **Verb + s / es**
-  - *He **plays** football on Saturdays.*
-  - *She **watches** anime.*
+**Bước 2.** Ở câu kể với *he / she / it*, thường thêm *-s*: *play → plays*. Với đuôi *-ch*, *-sh*, thêm *-es*: *watch → watches*, *finish → finishes*. Trong `Does + chủ ngữ + V?` hay `chủ ngữ + doesn't + V`, giữ động từ nguyên mẫu.
 
-### Frequency Words (Always, Usually, Sometimes, Never):
-Put them **BEFORE** the main verb:
-- *I **usually** finish my homework early.*
-- *He **sometimes** plays online games.*
+**Bước 3.** Đặt *usually* vào vị trí tự nhiên:
 
-### Negatives & Questions:
-- *I **don't** play games late at night.*
-- *He **doesn't** stream during the week.*
-- *Do you play Minecraft?* -> *Yes, I do! / No, I don't.*
+- Trước động từ thường: *I **usually play** after dinner.*
+- Sau *be*: *I **am usually** free at seven.* Hỏi với *be*: *Are you free at seven?*
 
----
+> [!WARNING]
+> *Does she plays?* có hai dấu hiệu ngôi thứ ba. Giữ *does*, bỏ *-s*: **Does she play?** Trả lời: *Yes, she does.* / *No, she doesn't.*
 
-## 3. Mini-Dialogue: After-School Chat 🎒
+## Hội thoại · Hẹn cả đội
 
-- **Ken**: "What do you usually do after school?"
-- **Nam**: "I **usually** do my homework first, then I **relax** and watch a live **stream**."
-- **Ken**: "Do you play games on weekdays?"
-- **Nam**: "Only for 45 minutes! My parents say one **match** per day is enough."
+**Leo:** What do you usually do after school?<br>
+**Bum:** I usually finish my homework / before dinner.<br>
+**Leo:** Are you free at seven?<br>
+**Bum:** Yes, I am. Let's play one match!
+
+**Đọc theo cụm:** *My friend / usually watches football / on Sundays.* Bỏ phần chỉ tần suất và thời gian, còn *My friend watches football.* Thay *My friend* bằng *We* rồi [hẹn giờ chơi với Leo](02-exercises.md).

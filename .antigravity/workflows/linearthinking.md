@@ -16,7 +16,8 @@ description: Interactive English coaching engine based on Linearthinking (hệ p
 >
 > **Storage & Persistence Policy**:
 > - In interactive chat sessions, display all breakdowns directly in chat **without** auto-creating files.
-> - Only save content to `english/lessons/week-<N>/notes/` when the user explicitly instructs you to do so (e.g., *"thêm vào bài học tuần sau"*, *"lưu câu này vào notes"*).
+> - Nếu được yêu cầu lưu ý tưởng, dùng [ghi chú người soạn](add-next-week-material.md) trong `.data/authoring/english/`. Khi tích hợp vào bài, theo [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra) và [mẫu buổi học](generate-daily-lesson.md).
+> - `/linearthinking` là lệnh trong IDE. Trên Study Hub, Bum dùng **Tiếng Anh → Transcript** để phân tích đoạn tiếng Anh, **Lưu để ôn** để ghi cụm từ hoặc mở riêng Part cuối để luyện ba câu [Leo](generate-daily-conversation.md). Viết hướng dẫn web theo các thao tác đó.
 > - Never auto-commit or auto-push (`git commit` / `git push`).
 
 ---
@@ -24,10 +25,10 @@ description: Interactive English coaching engine based on Linearthinking (hệ p
 ## 🧭 Core Methodology (Linearthinking + Sound-Block Rules for Bum)
 
 Always apply these core pedagogical anchors when coaching Bum:
-1. **No Word-by-Word Translation (Không Dịch Chay)**: Tuyệt đối không dịch từng từ tiếng Việt sang tiếng Anh. Luôn xây dựng bộ khung xương sống ngữ pháp (`Subject - Verb - Object`) trước, sau đó mới bổ sung chi tiết.
+1. **No Word-by-Word Translation (Không Dịch Chay)**: Tìm ai/cái gì, làm gì hoặc như thế nào, rồi bổ sung chi tiết. Dùng `S–V–O` khi có tân ngữ; cũng có `S–V` (*We won*) và `S–be–bổ ngữ` (*I'm ready*).
 2. **Simplify (Bóc Tách Giản Lược Trong Đọc Hiểu)**: Khi gặp một câu dài 2–3 dòng trong đề thi:
-   - Gạch bỏ thành phần phụ (nhiễu): mệnh đề quan hệ (*who, which, that...*), cụm giới từ bổ nghĩa (*in the middle of...*), cụm phân từ (*starting from...*).
-   - Trích xuất bộ khung chính `S - V - O` dưới 10 từ.
+   - Khoanh phần bổ sung, chỉ tạm lược chi tiết không thay đổi ý cần trả lời. Giữ phủ định, điều kiện, từ chỉ lượng và phần xác định đúng đối tượng.
+   - Trích xuất khung chính ngắn nhất vẫn đúng nghĩa. Ví dụ *If it rains, we won't play* không thể rút thành *We will play*.
    - Ghép ngữ cảnh trở lại để hiểu trọn vẹn ý nghĩa logic của tác giả.
 3. **Read Connection (Liên Kết Đoạn Văn)**: Xác định rõ mối quan hệ logic giữa các câu liên tiếp trong bài đọc (ví dụ: *Problem ➔ Solution*, *Cause ➔ Effect*, *Contrast [However/Although]*, *Addition [In addition/Besides]*).
 4. **Specify (Cụ Thể Hóa Khi Nói)**: Khi gặp một chủ đề rộng hoặc trừu tượng (ví dụ: *"Healthy habits"* hay *"Smart gadgets"*), hướng dẫn Bum bẻ nhỏ thành 2 góc nhìn cụ thể trước khi trả lời (ví dụ: Góc 1: Thói quen ngủ; Góc 2: Thói quen dùng điện thoại).
@@ -49,7 +50,7 @@ Always apply these core pedagogical anchors when coaching Bum:
 Quy trình phản hồi:
 1. **Sentence-by-Sentence Simplify (Bóc Tách Giản Lược)**:
    - **Secondary Modifiers (Thành phần phụ lược bỏ)**: Chỉ rõ mệnh đề quan hệ, cụm giới từ hoặc trạng ngữ được gỡ ra.
-   - **Core Skeleton (`S - V - O`)**: Khung xương sống cốt lõi dưới 10 từ.
+   - **Core Skeleton**: Khung chính đủ nghĩa; không ép câu nào cũng có tân ngữ.
    - **Reconstructed Meaning (Tái thiết nghĩa)**: Giải thích cách các thành phần phụ bổ sung điều kiện, thời gian, tính chất cho khung chính.
 2. **Read Connection Map (Sơ đồ liên kết logic)**:
    - Vẽ đường dẫn logic giữa các câu: `Câu 1 [Vấn đề / Problem] ➔ Câu 2 [Cơ chế tác động / Mechanism] ➔ Câu 3 [Giải pháp / Solution]`.
@@ -73,7 +74,7 @@ Quy trình phản hồi:
 3. **Model Response With Sound Blocks (2 Cấp Độ Ngắt Nhịp `/`)**:
    - **Level 1 (Clean & Direct - Chuẩn A2)**: Câu từ đơn giản, rõ ràng, chia Sound-Block chuẩn để Bum dễ đọc theo.
    - **Level 2 (Natural Teen Polish - Chuẩn A2+/B1)**: Nâng cấp liên từ và collocations đề thi (*turn off, run out of, break the habit*), chia Sound-Block nhịp nhàng.
-4. **Voice Practice Turn**: Mời Bum tự nói/gõ câu trả lời của mình, sau đó nhận xét ngay về **tính logic (`S - V - O`)**, **nhịp ngắt hơi (Sound Blocks)**, và **loại bỏ thói quen dịch từng chữ tiếng Việt**.
+4. **Voice Practice Turn**: Trong chat, mời Bum tự nói/gõ câu trả lời. Với văn bản, nhận xét ý, cấu trúc và gợi ý cách ngắt nhịp. Leo trên web dùng câu hỏi và gợi ý có sẵn, không tự chấm phát âm.
 
 ---
 
@@ -95,7 +96,7 @@ Quy trình phản hồi:
 
 Quy trình phản hồi:
 1. **Topic Sentence Spotting (Nhận diện câu chủ đề)**:
-   - Hướng dẫn Bum tìm câu mở đầu: câu mang ý bao quát nhất, **không** chứa các từ nối liên kết như *In addition, Therefore, As a result, However*.
+   - Tìm câu mang ý bao quát và xác định từ nào cần thông tin trước đó. Từ nối như *However* là dấu hiệu cần đọc ngữ cảnh, không phải luật loại trừ tuyệt đối.
 2. **Transition Marker Mapping (Giải mã từ nối logic)**:
    - Nhận diện các liên từ chỉ sự bổ sung (*In addition, Also, Besides*).
    - Nhận diện các liên từ chỉ nguyên nhân - kết quả (*Because of these, As a result, Therefore*).

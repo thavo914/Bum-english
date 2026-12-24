@@ -303,4 +303,4 @@ Sau khi đã có đối tượng cụ thể, hãy lắp vào đường thẳng 4
 ```
 
 > 👉 **Bước tiếp theo**: Sau khi đã tạo được câu trả lời mạch lạc bằng **Linearthinking**, làm thế nào để Bum phát âm và nói ra câu đó trôi chảy, có nhịp điệu tự nhiên như người bản xứ mà không bị giật cục?  
-> Hãy mở ngay tài liệu số 2: **[02-sound-block-chunking-comprehensive-guide.md](file:///c:/Users/Admin/source/repos/nephew-english/english/documents/02-sound-block-chunking-comprehensive-guide.md)**!
+> Đọc tiếp: **[Cẩm nang ngắt nhịp theo cụm](02-sound-block-chunking-comprehensive-guide.md)**.

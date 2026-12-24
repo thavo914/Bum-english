@@ -1,45 +1,41 @@
-# Day 2: Gaming Gear & Gadgets 🎧
+# Day 2: Gaming Gear · Góc học tập của em
 
-Today we level up by talking about our desk setup, gaming gear, and tech gadgets!
+Leo định gọi cho cả đội. Em có tai nghe có mic, còn Nam chỉ có bàn phím để nhắn tin. Dùng **have got** để nói mỗi người có gì.
 
----
+## Năm từ trên bàn
 
-## 1. Word Power (5 Words for Today)
+| Từ gốc | IPA | Nghĩa | Ví dụ |
+|---|---|---|---|
+| **headset** *(n)* | /ˈhedset/ | tai nghe có mic | I've got a headset for team chat. |
+| **wireless** *(adj)* | /ˈwaɪələs/ | không dây | My mouse is wireless. |
+| **keyboard** *(n)* | /ˈkiːbɔːd/ | bàn phím | I type on this keyboard. |
+| **screen** *(n)* | /skriːn/ | màn hình | His phone has got a small screen. |
+| **battery** *(n)* | /ˈbætəri/ | pin | My phone battery is low. |
 
-| Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
-| :--- | :--- | :--- | :--- |
-| **headset** *(n)* | /ˈhed.set/ | tai nghe chụp tai (có micro) | *I wear a gaming **headset** during voice chat.* |
-| **wireless** *(adj)* | /ˈwaɪə.ləs/ | không dây | *A **wireless** mouse gives you more desk space.* |
-| **keyboard** *(n)* | /ˈkiː.bɔːd/ | bàn phím máy tính | *My mechanical **keyboard** has RGB lights.* |
-| **screen** *(n)* | /skriːn/ | màn hình hiển thị | *This monitor has a curved **screen**.* |
-| **battery** *(n)* | /ˈbæt.ər.i/ | pin sạc | *My controller ran out of **battery**.* |
+**Ghép cụm:** *a headset* → *a wireless headset*. Tính từ *wireless* đứng trước tên đồ vật.
 
----
+## Have got hay has got?
 
-## 2. Grammar Bite: *Have got / Has got* (Sở hữu)
+**Bước 1.** Chọn người sở hữu. **Bước 2.** Thêm *have got* hoặc *has got*, rồi thêm tên đồ vật.
 
-In casual British and international English, people frequently use **have got** / **has got** to say what they possess.
+| Người sở hữu | Khẳng định | Phủ định |
+|---|---|---|
+| I / You / We / They | I **have got** a headset. | I **haven't got** a headset. |
+| He / She / It / Nam | Nam **has got** a keyboard. | Nam **hasn't got** a headset. |
 
-### The Rule Formula:
-- **I / You / We / They** + **have got** (Short form: *I've got / You've got*)
-  - *I've got a wireless mouse.*
-- **He / She / It** + **has got** (Short form: *He's got / She's got*)
-  - *He's got a big curved screen.*
+**Hỏi:** đưa *have* hoặc *has* lên đầu, giữ *got* sau chủ ngữ.
 
-### Negatives & Questions:
-- **Negative**: *haven't got* / *hasn't got*
-  - *I haven't got a webcam.*
-  - *She hasn't got a new phone.*
-- **Question**: *Have you got...?* / *Has he got...?*
-  - *Have you got a gaming headset?* -> *Yes, I have! / No, I haven't.*
+- *You have got a headset.* → **Have you got** a headset? → *Yes, I have.* / *No, I haven't.*
+- *Nam has got a keyboard.* → **Has Nam got** a keyboard? → *Yes, he has.* / *No, he hasn't.*
 
-> 💡 **Watch out**: *He's got* = *He has got*. (It does NOT mean *He is* here!)
+> [!WARNING]
+> *He's online* = *He **is** online* (trạng thái). *He's got a headset* = *He **has** got a headset* (sở hữu). Nhìn từ ngay sau **'s** để chọn.
 
----
+## Hội thoại · Nói hay nhắn tin?
 
-## 3. Mini-Dialogue: Comparing Setups 💻
+**Leo:** Have you got a headset?<br>
+**Bum:** Yes, I have. It's wireless.<br>
+**Leo:** Has Nam got one too?<br>
+**Bum:** No, he hasn't. He's got a keyboard. Let's type!
 
-- **Tom**: "Have you got a new **keyboard**?"
-- **Leo**: "Yeah! I've got a mechanical one with red switches. And look at this **wireless** mouse!"
-- **Tom**: "Awesome! How long does the **battery** last?"
-- **Leo**: "About 40 hours. But I haven't got a good **headset** yet."
+*One* thay cho *a headset*. Nhìn quanh bàn em, nói một câu *I've got ...* và một câu *I haven't got ...* rồi [kiểm tra thiết bị cùng Leo](02-exercises.md).

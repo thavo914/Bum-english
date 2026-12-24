@@ -1,57 +1,26 @@
 ---
-description: Capture and organize user-suggested vocabulary, phrases, or grammar notes into the upcoming week's backlog to prioritize in daily lessons.
+description: Lưu ý tưởng, từ vựng hoặc điểm ngữ pháp cho tuần tiếng Anh sắp tới vào bản nháp riêng của người soạn.
 ---
 
-# Workflow: /add-next-week-material
+# /add-next-week-material
 
-Use this workflow whenever the user shares a new word, phrase, topic, or grammar question that they want included in their nephew's upcoming English lessons.
+Dùng khi người hướng dẫn muốn lưu ý tưởng cho bài tới. Nếu chỉ hỏi nghĩa, dùng [giải nghĩa từ](generate-vocabulary-definition.md) trong chat.
 
----
+1. Đọc [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra). Xác định tuần đích theo yêu cầu: “tuần sau của Bum” tính từ tuần Bum đang học, “thêm tuần mới vào kho” tính từ thư mục cuối trong `english/lessons/`. Nếu chưa rõ, lưu ở `pending/` thay vì gán nhầm tuần.
+2. Dùng `.data/authoring/english/week-NN/<chủ-đề>.md` hoặc `.data/authoring/english/pending/<chủ-đề>.md`. Đây là bản cục bộ ngoài Git và gói web. Không tạo tuần rỗng trong thư viện để chứa ghi chú. Gộp ý trùng, giữ các yêu cầu cũ chưa xử lý.
+3. Nếu được gửi danh sách từ hoặc bản xuất từ **Tiến độ**, chỉ lấy từ, nghĩa và ngữ cảnh cần thiết. Viết ví dụ mới, tránh đưa thông tin tài khoản và nháp cá nhân vào học liệu.
+4. Dùng mẫu ngắn sau; với ngữ pháp thay IPA/từ loại bằng khung câu:
 
-## 🎯 Purpose & Scope
-1. **Capture Spontaneous Requests**: Examples: *"Chỉ cho cháu cách dùng like vs prefer"*, *"Cháu mới xem clip thấy từ respawn, loot"*, *"Tuần tới cho học về chủ đề bóng đá"*.
-2. **Store in Target Notes**: Save as a clean markdown note in `lessons/week-<N>/notes/<topic-name>.md`.
-3. **Format for A1-A2**: Keep definitions super clear, relatable for 14-year-olds, and free of complex linguistic jargon.
-
----
-
-## 🛠️ Step-by-Step Execution Guide
-
-### Step 1: Resolve Target Week
-- Find the upcoming week directory `lessons/week-<N>/`.
-- Create `lessons/week-<N>/notes/` if it does not exist.
-
-### Step 2: Create Note File: `lessons/week-<N>/notes/<topic-slug>.md`
-Structure the note simply:
 ```markdown
-# Note: <Word or Grammar Point> 📝
+# wireless
 
-> **Suggested for**: Week <N>  
-> **Level**: CEFR A1–A2  
-> **Target Audience**: 14-year-old student  
-
----
-
-## 1. What does it mean? (Ý nghĩa)
-- **Pronunciation (IPA)**: /.../
-- **Vietnamese Meaning**: <Nghĩa tiếng Việt rõ ràng, dễ hiểu>
-- **Simple English Meaning**: <1 câu tiếng Anh đơn giản>
-
----
-
-## 2. Real-Life Examples (Ví dụ thực tế)
-1. *<Ví dụ trong game / công nghệ / đời sống học đường>*  
-   👉 *Dịch: ...*
-2. *<Ví dụ khi trò chuyện với bạn bè>*  
-   👉 *Dịch: ...*
-
----
-
-## 3. Watch Out! (Lưu ý tránh nhầm lẫn)
-❌ **Sai / Chưa tự nhiên**: ...  
-✅ **Đúng chuẩn bản xứ**: ...  
-💡 **Mẹo ghi nhớ**: ...
+- Mục tiêu: phân biệt chuột có dây và không dây.
+- Từ loại / IPA: adj /ˈwaɪələs/.
+- Nghĩa: không dây · working without a cable.
+- Ví dụ: My mouse is wireless. → Chuột của mình không dây.
+- Lỗi dễ nhầm: a mouse wireless → a wireless mouse.
+- Gợi ý dùng: câu chọn thiết bị trong Part 1 và một câu cho Leo.
+- Trạng thái: chờ xếp buổi.
 ```
 
-### Step 3: Confirm to User
-Notify the user that the note is saved and will be included in the next week's lesson generation.
+5. Trả đường dẫn và tuần dự kiến cho người hướng dẫn. [Lập kế hoạch](suggest-next-week-curriculum.md) sẽ đọc các ghi chú này. Chỉ đánh dấu đã dùng khi ý tưởng thực sự có trong bài, ghi rõ buổi. Việc lưu ghi chú không tự tạo thẻ, thay tuần học hay đăng lên website.

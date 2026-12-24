@@ -145,6 +145,10 @@ main { padding: 32px 0 56px; }
 .filters a.current, .steps a.current, .switch a.current { color: var(--accent); background: var(--shade); }
 .filters small { color: var(--teal); font-size: .72rem; }
 .filters a:hover, .steps a:hover, .switch a:hover, .doc-row:hover, #contents button:hover, .side-link:hover { background: #f0f8f8; }
+.week-preview { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 12px 10px 16px; margin-bottom: 14px; background: var(--shade); color: #066c60; border-radius: 14px; font-weight: 700; font-size: .88rem; }
+.week-preview .secondary { color: inherit; border-color: #a4ded2; }
+.week-picker label span { display: flex; align-items: center; gap: 8px; color: var(--accent); }
+.week-picker select { text-overflow: ellipsis; cursor: pointer; }
 .search { background: white; border-radius: 14px; padding-left: 18px; border: 1px solid #dce5eb; color: var(--muted); }
 .search input { border: 0; outline: none; background: none; font-size: .96rem; }
 .search:focus-within { border-color: var(--teal); }
@@ -155,6 +159,8 @@ main { padding: 32px 0 56px; }
 .doc-row strong { display: block; margin-top: 3px; }
 .tile.complete { background: #def9ed; color: var(--teal); }
 .week-progress { display: grid; grid-template-columns: 64px 1fr 75px 52px; align-items: center; gap: 16px; font-size: .9rem; margin-top: 22px; }
+.week-progress[aria-current] strong { color: var(--accent); }
+.week-progress small { display: block; font-size: .82em; white-space: nowrap; color: inherit; }
 .week-progress .icon, #rubric strong .icon { fill: #ffc739; color: #eca71a; }
 .week-progress progress { width: 100%; accent-color: var(--accent); height: 12px; }
 .note { display: block; font-size: .92rem; padding-top: 14px; white-space: pre-line; }
@@ -223,6 +229,8 @@ input[type=checkbox] { accent-color: var(--teal); width: 18px; height: 18px; ver
   .lesson { min-height: 135px; }
   .filters { position: static; display: flex; gap: 5px; overflow: auto; padding: 7px; border-radius: 15px; }
   .filters a { flex: none; gap: 7px; }
+  .week-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+  .week-list a { flex-direction: column; justify-content: center; gap: 0; min-height: 44px; padding: 2px; font-size: .85rem; }
   .page-head h1 { font-size: 26px; }
   .page-head .secondary { padding: 8px 12px; font-size: .82rem; }
   .page-head .tile { width: 38px; height: 38px; font-size: 16px; }

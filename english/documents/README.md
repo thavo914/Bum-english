@@ -9,8 +9,8 @@
 
 | STT | Tên Tài Liệu | Trọng Tâm Phương Pháp | Ứng Dụng Trong Đề Thi & Thực Tế |
 | :---: | :--- | :--- | :--- |
-| **01** | **[01-linearthinking-comprehensive-guide.md](file:///c:/Users/Admin/source/repos/nephew-english/english/documents/01-linearthinking-comprehensive-guide.md)** | **Hệ Phương Pháp Học Tiếng Anh Tư Duy Tuyến Tính (Linearthinking)** | • **Simplify**: Bóc tách khung `S - V - O`, loại bỏ 5 loại nhiễu trong câu dài.<br>• **Read Connection**: Đọc liên kết câu để tìm Main Idea, đoán từ vựng khó (*indispensable, obsolete*) không cần từ điển.<br>• **Exam Logic**: Giải bài Sắp xếp đoạn văn (a–b–c) & Chèn câu khuyết (Gapped Text).<br>• **Mental Model**: Học từ vựng theo chuỗi `Cause ➔ Problem ➔ Solution` & biến đổi Word Formation.<br>• **Linear Transformation & O-R-E-O**: Viết lại câu bảo toàn lõi hành động & trả lời nói theo trục thẳng. |
-| **02** | **[02-sound-block-chunking-comprehensive-guide.md](file:///c:/Users/Admin/source/repos/nephew-english/english/documents/02-sound-block-chunking-comprehensive-guide.md)** | **Phương Pháp Ngắt Cụm Âm Thanh & Nhịp Điệu (Sound-Block Chunking – Keith Method)** | • **5 Quy tắc chia Sound Blocks (`/`)**: Ngắt câu dài thành các cụm 2–5 từ thuận theo hơi thở.<br>• **Focus Words & Weak Forms (`/ə/`)**: Nhấn từ nội dung, lướt nhẹ từ chức năng.<br>• **Linking (`‿`) & Intonation (`↗ ↘`)**: Nối âm bên trong mỗi Sound Block và điều khiển ngữ điệu tự nhiên.<br>• **O-R-E-O + Sound Blocks**: Luyện phản xạ nói trôi chảy, không giật cục cùng AI Buddy Leo. |
+| **01** | **[Linearthinking](01-linearthinking-comprehensive-guide.md)** | Tư duy tuyến tính | Tìm khung câu, liên kết ý, sắp xếp đoạn văn, học từ theo chuỗi nguyên nhân → vấn đề → giải pháp và viết lại câu. |
+| **02** | **[Sound-Block Chunking](02-sound-block-chunking-comprehensive-guide.md)** | Ngắt cụm và nhịp điệu | Ngắt câu theo cụm nghĩa `/`, nhấn từ quan trọng, nối âm `‿` và luyện ngữ điệu `↗ ↘` khi nói với Leo. |
 
 ---
 
@@ -37,6 +37,6 @@ flowchart LR
 
 ## 🚀 Hướng Dẫn Sử Dụng Bộ Tài Liệu Này
 
-1. **Trước khi làm bài Đọc hiểu hoặc Sắp xếp đoạn văn trong Đề thi**: Mở [Cẩm nang Linearthinking](file:///c:/Users/Admin/source/repos/nephew-english/english/documents/01-linearthinking-comprehensive-guide.md) để ôn lại quy trình 3 bước `Bracket ➔ Strip ➔ Connect` và bảng **Móc xích Lego**.
-2. **Trước khi luyện nói với AI Buddy Leo hoặc đọc to đoạn văn**: Mở [Cẩm nang Sound-Block Chunking](file:///c:/Users/Admin/source/repos/nephew-english/english/documents/02-sound-block-chunking-comprehensive-guide.md) để thực hành kỹ thuật ngắt hơi `/` và nối âm `‿`.
-3. **Khi cần AI kèm trực tiếp 1-1**: Gõ lệnh `/linearthinking` trong khung chat (theo workflow [`.antigravity/workflows/linearthinking.md`](file:///c:/Users/Admin/source/repos/nephew-english/.antigravity/workflows/linearthinking.md)).
+1. **Trước khi đọc hiểu hoặc sắp xếp đoạn văn**: Mở [Cẩm nang Linearthinking](01-linearthinking-comprehensive-guide.md) để ôn lại quy trình `Bracket ➔ Strip ➔ Connect`.
+2. **Trước khi luyện nói với Leo hoặc đọc to đoạn văn**: Mở [Cẩm nang Sound-Block Chunking](02-sound-block-chunking-comprehensive-guide.md) để thực hành ngắt hơi `/` và nối âm `‿`.
+3. **Trên Study Hub**: Vào **Tiếng Anh → Transcript** để phân tích đoạn tiếng Anh. Để luyện nói, mở riêng Part cuối của bài tập và trả lời ba câu của Leo. Người hướng dẫn có thể dùng [workflow `/linearthinking`](../../.antigravity/workflows/linearthinking.md) trong IDE.

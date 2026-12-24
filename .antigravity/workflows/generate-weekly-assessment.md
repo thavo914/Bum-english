@@ -1,161 +1,66 @@
 ---
-description: Generates a standardized 30-question weekly checkpoint test (assessments/test-week-<N>.md) modeled after Grade 10 entrance exams (Hybrid format: MCQs + Productive writing from Week 4 onwards).
+description: Tạo đề kiểm tra tiếng Anh 30 câu cho Study Hub, có thời gian làm bài, chấm trắc nghiệm và đáp án viết riêng.
 ---
 
-# Workflow: /generate-weekly-assessment
+# /generate-weekly-assessment
 
-Use this workflow at the end of each study week (after Day 5) or during weekend review to generate a comprehensive 30-question assessment in `assessments/test-week-<N>.md`.
+Đọc [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra), tổng quan và các buổi thực có của tuần. Đề đã soát đặt ở `english/assessments/test-week-NN.md` (hai chữ số). Kiểm tra xem đã có đề trước khi ghi. Bản nháp ở `.data/authoring/english/week-NN/`. Tệp đúng tên có thể xuất hiện ngay trong **Luyện đề** sau khi build.
 
----
+## 1. Chọn cấu trúc 45 phút
 
-## 🎯 Purpose & Design Principles (Cơ Chế Phân Tầng 2 Giai Đoạn)
+- **Tuần 1–3**: 30 câu A–D A1–A2. Chọn `quiz: 30`, `minutes: 45`, bỏ `written`. Phối hợp từ vựng, ngữ pháp, phản hồi hội thoại, đọc tin nhắn, tìm chi tiết và sửa câu. Tham khảo [đề tuần 2](../../english/assessments/test-week-02.md).
+- **Từ tuần 4**: 20 câu trắc nghiệm rồi 10 câu viết; xem [đề tuần 6](../../english/assessments/test-week-06.md). Gợi ý: 1–4 ngữ âm/trọng âm, 5–10 từ và câu trong hội thoại, 11–12 thông báo, 13–16 đọc điền, 17–18 sắp xếp hoặc suy luận, 19–20 ôn bẫy. Câu 21–24 cấu tạo từ, 25–26 tra mục từ cho sẵn, 27–30 viết lại hoặc viết tin nhắn.
+- Kiểm tra đúng những gì đã dạy. Ưu tiên 1–2 lỗi còn cần ôn nếu được chia sẻ, dùng tình huống mới. Khi lấy câu từ [kho đề](classify-exam-questions.md), so với PDF cả phương án, hình và đáp án. Đánh dấu rõ câu phỏng theo.
 
-1. **Chuẩn Đề Tuyển Sinh Lớp 10 Theo Giai Đoạn**:
-   - 🟢 **Giai đoạn 1 (Tuần 1 – Tuần 3)**: 30 câu trắc nghiệm 4 lựa chọn (A, B, C, D) cấp độ A1–A2 nhằm củng cố nhận thức cơ bản.
-   - 🚀 **Giai đoạn 2 (Tuần 4 – Tuần 10)**: **Chuẩn Hybrid Đột Phá** gồm **20 câu trắc nghiệm khách quan** (mô phỏng kỹ năng tư duy & đọc hiểu của Đề Hà Nội) + **10 câu tự luận sản sinh** (Word Formation, Tra cứu mục từ điển, Viết lại câu chuẩn xác của Đề TP.HCM).
-2. **Đánh Giá Toàn Diện Sau 1 Tuần**: Tổng hợp ngữ pháp và 25 từ vựng đã học trong 5 ngày vừa qua, kết hợp kiểm tra 1–2 bẫy ngữ pháp của tuần trước để đánh giá mức độ làm chủ.
-3. **Cập Nhật Vòng Đời Lỗi Sai (`MISTAKE_LOG.md`)**:
-   - Những câu Bum làm đúng -> Chuyển trạng thái sang 🟢 **Mastered** (không hỏi lại nữa).
-   - Những câu Bum làm sai -> Ghi nhận vào [assessments/MISTAKE_LOG.md](file:///c:/Users/Admin/source/repos/nephew-english/assessments/MISTAKE_LOG.md) với trạng thái 🔴 **Active** để đưa vào tuần kế tiếp.
-4. **Không Baby Talk - Teen Focused**: Bối cảnh đề thi sinh động, xoay quanh game, công nghệ, bóng đá, đời sống bạn bè, đồ ăn vặt và phim ảnh.
+## 2. Định dạng web
 
----
-
-## 📂 Target File Location
-Mỗi bài test tuần được lưu tại:
-```
-assessments/
-└── test-week-<N>.md   # Ví dụ: test-week-01.md, test-week-02.md, test-week-04.md
-```
-
----
-
-## 📋 Cấu Trúc Chuẩn 30 Câu Hỏi (Hybrid Blueprint Dành Cho Tuần 4 Trở Đi)
-
-Thời gian làm bài: **45 phút**, gồm đúng 2 phần lớn:
-
-### 🅰️ PHẦN 1: TRẮC NGHIỆM KHÁCH QUAN (20 Câu: Q1 – Q20)
-- **Q1 – Q4: Ngữ âm & Trọng âm (Phonetics)**:
-  - 2 câu phát âm (ưu tiên bẫy đuôi *-ed* ngoại lệ và các âm dễ nhầm /s/, /k/, /tʃ/).
-  - 2 câu trọng âm từ 2 và 3 âm tiết.
-- **Q5 – Q10: Ngữ pháp, Từ vựng & Hội thoại đời sống (Conversational Grammar & Vocab)**:
-  - Đặt câu hỏi trong bối cảnh đối thoại 2 người (Son-Mom, Bum-Leo, Clerk-Customer).
-  - Kiểm tra thì động từ, liên từ (*although, because, or, if*), mạo từ, đại từ quan hệ và phrasal verbs.
-- **Q11 – Q12: Đọc hiểu Biển báo & Tin nhắn thực tế (Signs & Notices)**:
-  - Đọc biển thông báo thiết bị điện tử / siêu thị / quy định công cộng.
-- **Q13 – Q16: Đọc điền đoạn văn (Cloze Test)**:
-  - Đoạn văn ngắn 120-150 từ về chủ đề Teen Tech, AI, thói quen sinh hoạt (kiểm tra từ loại, liên từ, từ vựng theo ngữ cảnh).
-- **Q17 – Q18: Tư duy cấu trúc văn bản (Text Coherence - Form Hà Nội 2025)**:
-  - 1 câu chọn câu chủ đề (Topic Sentence) mở đầu đoạn văn.
-  - 1 câu sắp xếp 3 mệnh đề (a–b–c) thành đoạn văn logic.
-- **Q19 – Q20: Spiral Review (Phục thù bẫy cũ)**:
-  - 2 câu trắc nghiệm bẫy kiểm tra lại các lỗi 🔴 **Active** trong `MISTAKE_LOG.md`.
-
----
-
-### 🅱️ PHẦN 2: TỰ LUẬN SẢN SINH (10 Câu: Q21 – Q30)
-- **Q21 – Q24: Cấu tạo từ tự luận (Word Formation - Form TP.HCM Q29–Q34)**:
-  - Cho từ gốc trong ngoặc `(CAPITALS)`, thí sinh tự xác định và viết từ loại (Noun/Adj/Adv) đúng chính tả. Tuyệt đối không cho gợi ý trắc nghiệm.
-- **Q25 – Q26: Khai thác mục từ điển (Dictionary Entry Comprehension - Form TP.HCM Q35–Q36)**:
-  - Cho 1 khung trích xuất mục từ điển (ví dụ: từ `habit`, `routine`, `energy`), yêu cầu điền cụm từ phù hợp ngữ cảnh (không quá 3 từ).
-- **Q27 – Q30: Viết lại câu tự luận hoàn chỉnh (Sentence Transformation - Form TP.HCM Q37–Q40)**:
-  - Viết lại câu giữ nguyên nghĩa với cấu trúc tuyển sinh: *wish*, *don't mind + V-ing*, *run out of*, *Although / In spite of*, *look forward to + V-ing*.
-
----
-
-## 📝 Template Chuẩn Của File `assessments/test-week-<N>.md` (Tuần 4+)
+Đặt YAML từ dòng đầu. Mẫu dưới minh họa **một** câu và cấu trúc khóa; hoàn thiện đủ 30 câu và lời giải trước khi kiểm tra.
 
 ```markdown
-# 🎯 CEFR A2 → A2+ Progress Test: Week <N> Checkpoint (Bài Test Chuẩn Hybrid)
-### Dành riêng cho Bum (14 tuổi – THCS Lớp 8/9 chuẩn bị thi vào lớp 10)
-> **Mục tiêu**: Đánh giá toàn diện kiến thức Tuần <N> (<Tên Theme>), rèn luyện phản xạ trắc nghiệm logic (chuẩn Hà Nội) và năng lực tự luận sản sinh (chuẩn TP.HCM).
-
 ---
-
-## 📌 Hướng dẫn làm bài (Test Instructions)
-- **Thời gian làm bài gợi ý**: 45 phút.
-- **Cấu trúc đề**: 20 câu Trắc nghiệm khách quan + 10 câu Tự luận viết tay.
-- **Lưu ý**: Viết câu trả lời tự luận thật cẩn thận, đúng chính tả từng từ. Sau khi hoàn thành toàn bộ, nhấp vào phần Đáp án chi tiết để tự chấm điểm!
-
+quiz: 20
+written: 10
+minutes: 45
 ---
+# Tuần 6: Hẹn giờ ra sân
 
-## 📝 PHẦN 1: TRẮC NGHIỆM KHÁCH QUAN (20 Questions - 6.0 Điểm)
-*Mark the letter A, B, C or D on your answer sheet to indicate the correct answer.*
+Chọn đáp án, làm phần viết trong nháp hoặc trên giấy rồi bấm **Nộp bài**.
 
-#### Question 1 (Pronunciation)
-...
-#### Question 5 (Conversational Grammar)
-...
-#### Question 11 (Sign & Notice)
-...
-#### Question 13 (Cloze Reading)
-...
-#### Question 17 (Text Coherence / Sentence Ordering)
-...
-#### Question 19 (Spiral Review)
-...
+## I. Trắc nghiệm
 
----
+#### Question 1
+My sister usually ______ the bus at seven.
 
-## 📝 PHẦN 2: TỰ LUẬN SẢN SINH (10 Questions - 4.0 Điểm)
+- A. catch
+- B. catches
+- C. catching
+- D. to catch
 
-### I. Word Formation (Use the correct form of the word in capitals)
-21. Teenagers should develop __________ habits to stay energetic. (HEALTH)
-22. We are looking forward to __________ our robotics project next week. (PRESENT)
-23. The cleaning robot works __________ and saves a lot of time. (AUTOMATIC)
-24. He made a sudden __________ to change his daily routine. (DECIDE)
+## II. Viết
 
-### II. Dictionary Entry Comprehension
-> ### 📖 Dictionary Entry: <Word>
-> <Extract from dictionary with definitions and bold examples>
+21. My ______ was right. (PREDICT)
 
-25. Bum is trying to ______________________ of staying up late. (Do not use more than THREE words)
-26. Healthy ______________________ play an important role in focus and health. (Do not use more than THREE words)
-
-### III. Sentence Transformation (Rewrite each sentence so that it means the same)
-27. Bum doesn't have a smartwatch, and he really wants to have one.  
-   → Bum wishes _______________________________________________________________.
-28. Lucie doesn't mind helping her friends with math exercises after class.  
-   → It doesn't matter to Lucie to ______________________________________________.
-29. Our wireless mouse has run out of battery.  
-   → There is no battery left __________________________________________________.
-30. Although the technology project was challenging, our team completed it on time.  
-   → In spite of ______________________________________________________________.
-
----
+## ĐÁP ÁN
 
 <details>
-<summary>Click to reveal Answer Key & Detailed Explanations 🔍</summary>
+<summary>Giải thích trắc nghiệm</summary>
 
-### 🔑 BẢNG ĐÁP ÁN TRẮC NGHIỆM (Part 1)
-| 1. | 2. | 3. | 4. | 5. | 6. | 7. | 8. | 9. | 10. |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| | | | | | | | | | |
-
-| 11. | 12. | 13. | 14. | 15. | 16. | 17. | 18. | 19. | 20. |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| | | | | | | | | | |
-
-### ✍️ ĐÁP ÁN TỰ LUẬN (Part 2)
-- **21. healthy** *(Giải thích từ loại & cấu trúc)*
-- **22. presenting**
-- **23. automatically**
-- **24. decision**
-- **25. break the habit**
-- **26. eating habits**
-- **27. he had a smartwatch**
-- **28. help her friends with math exercises after class**
-- **29. in our wireless mouse**
-- **30. the challenge of the technology project, our team...**
+- **Câu 1: B** *My sister* là một người. Động từ *catch* kết thúc bằng *-ch* nên thêm *-es*.
 
 </details>
 
----
+<details>
+<summary>Bài viết mẫu</summary>
 
-## 📊 BẢNG ĐÁNH GIÁ KẾT QUẢ & ĐIỀU CHỈNH TIẾN ĐỘ
-| Điểm số quy đổi | Xếp loại năng lực | Đánh giá & Hướng xử lý |
-| :---: | :---: | :--- |
-| **8.5 – 10.0 đ (26–30 câu)** | ⭐ ⭐ ⭐ **Mastered (Xuất sắc)** | Hoàn toàn làm chủ cả trắc nghiệm và tự luận. Sẵn sàng bứt phá các chủ đề tiếp theo! Chuyển các lỗi kiểm tra sang 🟢 **Mastered** trong `MISTAKE_LOG.md`. |
-| **6.5 – 8.0 đ (20–25 câu)** | ⭐ ⭐ **Good (Khá tốt)** | Nắm chắc trắc nghiệm, cần rèn thêm độ chính xác khi viết từ loại và viết lại câu tự luận. Cập nhật các lỗi sai vào `MISTAKE_LOG.md`. |
-| **< 6.5 đ (< 20 câu)** | ⭐ **Review Needed (Cần ôn lại)** | Cần xem lại các bảng Word Family trong `01-knowledge.md` và luyện viết lại câu trước khi sang tuần mới. |
+21. **prediction** — điền danh từ chỉ lời dự đoán sau *my*.
+
+</details>
 ```
+
+- `quiz` là **số nguyên** chỉ phần máy chấm. Không dùng `## Part N` hay bản đồ `p1` của bài hằng ngày. Viết từng phương án trên một dòng, số câu liên tiếp. Với phát âm, dùng `<u>...</u>` đánh dấu phần cần xét. Đặt đoạn đọc trước nhóm câu liên quan.
+- Đặt mọi lời giải sau tiêu đề `## ĐÁP ÁN`. Mỗi câu máy chấm có đúng một dòng `- **Câu N: B** ...` và lý do tiếng Việt. Phần viết dùng `21. ...` v.v. trong khối riêng để không bị đọc thành khóa trắc nghiệm. Nêu cách chấp nhận câu tương đương.
+- Dùng 1 điểm/câu nếu tự tính tổng 30. Web chấm và hiển thị phần trắc nghiệm theo đúng mẫu số 20 hoặc 30. Đối chiếu bài viết riêng, không dùng phần trăm trắc nghiệm làm điểm toàn đề.
+
+## 3. Nghiệm thu
+
+Tự làm độc lập, so lại từng đáp án, kiểm tra một đáp án đúng duy nhất. Chạy `npm run content:check` và [kiểm tra trước khi đưa lên web](../../README.md#kiểm-tra-trước-khi-đưa-lên-web). Mở **Luyện đề**, thử đồng hồ, nộp bài và xem lời giải. Chỉ [chữa bài](evaluate-daily-practice.md) khi có bài làm được gửi; không cập nhật sổ lỗi từ việc tạo đề.

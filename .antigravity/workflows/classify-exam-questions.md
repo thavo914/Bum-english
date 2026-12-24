@@ -1,136 +1,55 @@
 ---
-description: Classifies, tags, and registers Grade 10 English entrance exam questions by category, CEFR level (A1-B2), Bloom taxonomy, and Bum's curriculum week into a searchable registry.
+description: Tra cứu hoặc số hóa đề thi tiếng Anh vào 10, đối chiếu PDF, phân loại câu và kiểm tra bản trắc nghiệm trên Study Hub.
 ---
 
-# Workflow: /classify-exam-questions
+# /classify-exam-questions
 
-Use this workflow whenever new Grade 10 entrance/graduation exam papers are added to the repository, or when creating targeted practice drills, review tests, and "Boss Battle" quizzes for **Bum** (14 years old, Grade 8/9, CEFR A1–A2).
+Chạy từ gốc repo. Đọc [quy ước Study Hub](../../README.md#thêm-bài-và-kiểm-tra). Website dùng `english/exams/md/` và PDF, ảnh đi kèm. `english/exams/question-registry.json` và `QUESTION_REGISTRY.md` là chỉ mục cho người soạn, không phải dữ liệu chấm trên web.
 
----
+## 1. Nếu chỉ tìm câu, dừng sau khi xác minh nguồn
 
-## 🎯 Objectives & Pedagogical Vision
-
-1. **Systematic Classification**: Organize every single question from provincial entrance exams (Hà Nội, TP.HCM, Cần Thơ, Thừa Thiên Huế, etc.) into a normalized, searchable Question Bank.
-2. **CEFR & Difficulty Leveling**: Tag every question from **A1** (Elementary foundation) to **B1/B2** (Discriminator questions) so Bum is neither overwhelmed nor unchallenged.
-3. **Curriculum Alignment**: Automatically map real exam questions to Bum's 10-week themes (e.g. Present Simple, Past Adventures, Comparisons, Phrasal Verbs) so he can solve *real exam questions* right after finishing daily lessons.
-4. **Permanent Reusability**: Ensure future exam PDFs can be digitized, converted to Markdown, and ingested into the registry with a single command.
-
----
-
-## 📂 Architecture & Files
-
-```
-graduation exam/
-├── README.md                  # Master exam index (provinces, years, page counts)
-├── question-registry.json     # Primary machine-readable question database (390+ items)
-├── QUESTION_REGISTRY.md       # Human-readable catalog with statistics & sample lookups
-├── *.pdf                      # Official PDF exam papers
-├── images/                    # Extracted signs, notices, and question illustrations
-└── md/                        # Standardized Markdown exam files
-
-scripts/
-├── convert_exam_pdf_to_md.py  # PDF -> Markdown parser & image extractor
-├── build_question_registry.py # Parses all md/ exams -> updates JSON & MD registry
-└── query_registry.py          # Interactive CLI query & quiz generator
-```
-
----
-
-## 🏷️ Standardized Taxonomy
-
-### 1. Categories & Sub-Categories
-
-| Category | Sub-Category | Focus & Description |
-| :--- | :--- | :--- |
-| **`phonetics`** | `pronunciation_ed`<br>`pronunciation_s_es`<br>`pronunciation_vowel`<br>`word_stress` | Pronunciation of suffixes (`-ed`, `-s/-es`), vowels/consonants, and 2-3 syllable word stress. |
-| **`grammar`** | `conditional_sentences`<br>`relative_clauses`<br>`verb_tenses`<br>`passive_voice`<br>`comparisons`<br>`conjunctions_and_linkers`<br>`prepositions`<br>`modal_verbs` | Core grammatical patterns tested in Grade 9 & entrance exams. |
-| **`vocabulary`** | `phrasal_verbs`<br>`collocations`<br>`synonyms_antonyms`<br>`contextual_vocabulary`<br>`topic_environment` | Word meanings in context, common phrasal verbs (`look for`, `turn off`), and thematic vocabulary. |
-| **`communication`** | `social_interaction`<br>`dialogue_ordering`<br>`making_suggestions`<br>`giving_compliments` | Everyday teen exchanges, situational replies, and conversation sequencing. |
-| **`sign_notice`** | `traffic_or_public_sign`<br>`notice_or_message` | Real-world visual literacy: reading signs, school/shop notices, and SMS/chat messages. |
-| **`reading`** | `cloze_test`<br>`factual_detail`<br>`main_idea_or_inference`<br>`reference_pronoun`<br>`true_false` | Reading passages, paragraph comprehension, and cloze passage fill-in-the-blanks. |
-| **`word_formation`** | `standard_derivation`<br>`advanced_derivation` | Transforming base words into correct parts of speech (noun, adjective, adverb, verb). |
-| **`sentence_transformation`** | `rewrite_conditional`<br>`rewrite_connectors`<br>`rewrite_wish_or_inversion`<br>`combine_relative_clause`<br>`sentence_building` | Paraphrasing sentences, combining clauses, or constructing sentences from word prompts. |
-
----
-
-### 2. CEFR Leveling Rubric (Grade 8/9 Context)
-
-| CEFR Level | Target Difficulty | Criteria & Typical Indicators |
-| :---: | :---: | :--- |
-| **A1** | **Easy (Cực kỳ cơ bản)** | Basic pronouns, present simple, *to be*, *can*, simple prepositions of time (`on Thursday`), basic signs (`No motorbikes`), standard polite replies (`Have a nice trip!`, `Thank you!`). |
-| **A2** | **Core Standard (Chuẩn cấp 2)** | Past simple with time markers (`two days ago`), comparative adjectives, First conditional (`If you study... will...`), relative pronouns (`who/which`), basic phrasal verbs, standard word formation (`collect` -> `collection`). **~90% of exam questions belong here.** |
-| **B1** | **Challenging (Phân hóa)** | Second conditional, *Wish* in present (`We wish we had...`), inverted sentence structures, complex passive with modals, advanced word derivation (`undesirable`, `amazingly`), reading inference questions. |
-| **B2** | **Advanced (Chuyên biệt)** | Subtle idioms, advanced collocations, double comparative inversions (`The more... the more...`), and nuanced stylistic rephrasing. |
-
----
-
-### 3. Vietnamese Exam Taxonomy (Bloom's Revised)
-
-- **`NB` (Nhận biết)**: Direct recall of phonetic sounds, signs, simple prepositions, basic vocabulary.
-- **`TH` (Thông hiểu)**: Understanding sentence meaning, dialogue matching, identifying pronoun reference in reading.
-- **`VD` (Vận dụng)**: Applying grammar rules (conditionals, tenses), word formation, rewriting sentences.
-- **`VDC` (Vận dụng cao)**: Complex sentence transformations, idioms, abstract reading inference.
-
----
-
-### 4. Curriculum Mapping (Bum's 10-Week Journey)
-
-| Week Tag | Weekly Theme | Target Grammar / Vocabulary in Exams |
-| :---: | :--- | :--- |
-| **`week-01`** | **Myself, Tech & Gaming** | Present simple, to-be, tech vocabulary, personal introductions. |
-| **`week-02`** | **School Life, Friends & Fun** | Prepositions, everyday communication exchanges, dialogue ordering. |
-| **`week-03`** | **Past Adventures & Stories** | Past simple, *ago*, *yesterday*, travel & storytelling sentence building. |
-| **`week-04`** | **Daily Habits & Chores** | Phrasal verbs (`turn off`, `look for`), frequency adverbs, word formation. |
-| **`week-05`** | **Sports, Health & Food** | Comparatives, superlatives, health & sports vocabulary. |
-| **`week-06`** | **Future Plans & Predictions** | Conditional sentences (Type 1), future tense, *wish* structures. |
-| **`week-07`** | **City Life vs Countryside** | Connectors (*although*, *because*, *so*), traffic signs & notices. |
-| **`week-08`** | **Environment & Planet** | Passive voice, modals (*should/must*), environment cloze passages. |
-| **`week-09`** | **Entertainment, Music & Cinema** | Relative clauses (*who*, *which*, *that*), movie & music topics. |
-| **`week-10`** | **Review & Boss Battle Mock Exam** | Full mock exam synthesis, mixed question drills. |
-
----
-
-## 🔄 Step-by-Step Execution Workflow
-
-### Step 1: Ingest New Exam PDFs
-1. Place new `.pdf` exam files into `graduation exam/`.
-2. Convert all PDFs into formatted Markdown in `graduation exam/md/`:
-   ```bash
-   py scripts/convert_exam_pdf_to_md.py "graduation exam"
-   ```
-
-### Step 2: Update the Question Registry Database
-Run the registry builder to automatically parse questions, extract answers, classify types/levels, and update both JSON and Markdown registries:
 ```bash
-py scripts/build_question_registry.py
+python -X utf8 scripts/query_registry.py --stats
+python -X utf8 scripts/query_registry.py --bum-week week-01 --limit 5
+python -X utf8 scripts/query_registry.py --category communication --level A2 --limit 5
+python -X utf8 scripts/query_registry.py --sub-category pronunciation_ed --limit 5
+python -X utf8 scripts/query_registry.py --category reading --province "Hà Nội" --limit 5
 ```
 
-### Step 3: Verify Registry Status
-Check overall counts and balance:
+Các lựa chọn khác: `--keyword`, `--bloom`, `--random`. Dùng `--export-quiz` chỉ để phác thảo vào thư mục riêng đã tạo trong `.data/authoring/english/`. Tệp xuất cần được biên tập theo [mẫu bài tập](generate-daily-lesson.md) hoặc [đề kiểm tra](generate-weekly-assessment.md) trước khi dùng.
+
+Đối chiếu `source_file`, số câu, đoạn đọc/hình, bốn lựa chọn và đáp án với PDF. Nhãn tự động có thể nhầm chỉ dẫn của câu sau với nội dung câu trước. Xác minh tỉnh, năm, loại đề, trang và số câu. Khi thay dữ kiện, ghi “phỏng theo”. Không lấy ID tuần hay ID sinh theo thứ tự làm bằng chứng về nguồn.
+
+## 2. Nếu thêm đề mới
+
+1. Kiểm tra đã có đề hay bản sửa tay chưa. Lưu PDF ở `english/exams/<tên>.pdf`. Dùng cùng tên gốc cho `md/<tên>.md` để nút **Mở PDF gốc** hoạt động. Dùng ảnh tương đối `../images/<tên>/...` tính từ Markdown.
+2. Cài `python -m pip install -r scripts/requirements.txt` nếu thiếu PyMuPDF. Chỉ chuyển **tệp cần thêm**, thay tên ví dụ bằng tên thật. Dùng đầu ra tạm để tránh ghi đè bài đã soát và YAML cũ:
+
 ```bash
-py scripts/query_registry.py --stats
+python -X utf8 scripts/convert_exam_pdf_to_md.py "english/exams/de-moi.pdf" -o ".data/authoring/english/exams/md"
 ```
 
----
+3. Soát cả Markdown lẫn ảnh trong thư mục tạm, đưa bản đã sửa vào `english/exams/md/` và `english/exams/images/`. Kiểm tra dấu gạch chân `<u>`, trọng âm, thứ tự lựa chọn, đoạn văn dùng chung, số câu viết và đáp án in theo cột. Với dữ liệu thiếu, ghi rõ phần cần xác minh trong nháp.
+4. Để **cả hai bộ đọc** nhận đề mới, dùng `Question 1. ...` đầu dòng, sau đó bốn dòng `- A. ...` tới `- D. ...`. Python không nhận tiêu đề `#### Question 1` của bài tập hằng ngày. Tách khóa bằng `## 📖 ĐÁP ÁN & HƯỚNG DẪN GIẢI CHI TIẾT`. Giữ bảng khóa dạng `| 1. B | 2. A |` cho chỉ mục Python, cùng lời giải riêng `- **Câu 1: B** Vì ...` trong `<details>` cho web. Hai nguồn phải khớp. Câu đúng/sai dùng `True`/`False` trong bảng, `T`/`F` trong lời giải và không thêm A–D.
+5. Trước `# ...`, khai báo YAML theo số liệu thật: `quiz` là số câu máy chấm liên tiếp ở đầu, `written` là số câu viết tiếp theo nếu có, `minutes` là số phút (1–120). Đáp án viết tách riêng, không gắn nhãn khóa trắc nghiệm. Xem [bộ chấm](../../src/content/quiz.js) và [bộ lập chỉ mục](../../scripts/build_question_registry.py).
 
-## 💡 Practical Use Cases for Bum's Study Plan
+## 3. Kiểm tra phân loại và hiển thị
 
-### Use Case 1: Friday "Boss Battle" Drill
-At the end of each study week (e.g., Week 6 on Conditionals), generate a real 5-question exam quiz:
+Sau khi thay đổi đề, chạy:
+
 ```bash
-py scripts/query_registry.py --bum-week week-06 --limit 5 --export-quiz "assessments/week-06-boss-battle.md"
+python -X utf8 scripts/build_question_registry.py
+python -X utf8 scripts/query_registry.py --stats
+npm run content:check
 ```
 
-### Use Case 2: Weak Spot Reinforcement (Phonetics & Signs)
-If Bum struggles with `-ed` pronunciation or sign reading:
-```bash
-py scripts/query_registry.py --category sign_notice --limit 5
-py scripts/query_registry.py --sub-category pronunciation_ed --limit 5
-```
+Script tạo lại cả hai chỉ mục. So sánh diff, số câu theo tệp và đáp án mẫu ở đầu, giữa, cuối. Xem lại câu bị gộp, mất lựa chọn, sai tỉnh/năm hoặc thiếu khóa. Sửa nguồn hoặc bộ đọc nếu cần; sửa tay riêng JSON sẽ mất khi tạo lại.
 
-### Use Case 3: Province Comparison
-Compare how Hanoi vs. TP.HCM test reading comprehension:
-```bash
-py scripts/query_registry.py --category reading --province "Hà Nội" --limit 5
-py scripts/query_registry.py --category reading --province "TP. Hồ Chí Minh" --limit 5
-```
+| Trường | Cách dùng khi chọn câu |
+|---|---|
+| `category`, `sub_category` | `phonetics`, `grammar`, `vocabulary`, `communication`, `sign_notice`, `reading`, `word_formation`, `sentence_transformation`; ví dụ `word_stress`, `dialogue_ordering`, `cloze_test` |
+| `cefr_level` | A1 nhận diện cơ bản, A2 vận dụng quen thuộc, B1 suy luận, B2 nâng cao. Ưu tiên A1–A2 cho Bum. |
+| `bloom_taxonomy` | `NB` nhận biết, `TH` thông hiểu, `VD` vận dụng, `VDC` vận dụng cao |
+| `bum_curriculum_week` | Gợi ý chọn câu; đối chiếu với `week-overview.md` thực tế trước khi dùng. |
+
+Đối chiếu kết quả với PDF và mở thử **Tiếng Anh → Luyện đề**: xem hình, nộp thử, xem giải thích tiếng Việt và lời giải viết. Chạy [kiểm tra trước khi đưa lên web](../../README.md#kiểm-tra-trước-khi-đưa-lên-web).

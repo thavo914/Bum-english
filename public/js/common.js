@@ -19,17 +19,25 @@ export const displayDate = day => new Intl.DateTimeFormat('vi-VN', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh'
 }).format(new Date(day));
 export const weekly = (docs, subject) => [...new Set(docs.filter(d => d.subject === subject && d.week).map(d => d.week))].sort((a,b) => a-b);
+export const resolveWeek = (weeks, chosen) => weeks.includes(chosen) ? chosen : weeks[0];
 export function teachingWeek(docs, subject, store) {
-  const weeks = weekly(docs, subject);
-  const chosen = store.get(`week:${subject}`);
-  return weeks.includes(chosen) ? chosen : weeks.at(-1);
+  return resolveWeek(weekly(docs, subject), store.get(`week:${subject}`));
+}
+export function readingPosition(store, subject, week) {
+  // Older accounts have a single bookmark per subject. Keep it as a fallback.
+  if (week) return store.row(`resume:${subject}:${week}`) ?? store.row(`resume:${subject}`);
+  // From a reference sheet, return to the lesson that was just open.
+  return store.entries('resume').filter(r => r.key.split(':')[1] === subject)
+    .sort((a, b) => b.updated - a.updated)[0];
 }
 export function schedule(docs, subject, store, day) {
   const week = teachingWeek(docs, subject, store);
+  if (!week) return;
   const list = docs.filter(d => d.subject === subject && d.week === week);
   const tasks = list.filter(d => d.kind !== 'overview');
   const remaining = tasks.filter(d => !isDone(d, store));
-  const resume = store.get(`resume:${subject}`);
+  const position = readingPosition(store, subject, week);
+  const resume = position?.value;
   const active = remaining.find(d => d.id === resume?.docId);
   const due = remaining.find(d => d.weekday === isoDay(day));
   const doc = active ?? due ?? remaining.find(d => !d.weekday)
@@ -42,7 +50,7 @@ export function schedule(docs, subject, store, day) {
   const done = session.filter(d => isDone(d, store)).length;
   const href = docLink(doc, step) + (active && step === resume.step && resume.at ? `&at=${encodeURIComponent(resume.at)}` : '');
   return { doc, href, step, done, total: session.length, active: !!active, due: !!due && doc === due,
-    finished: !remaining.length, updated: store.row(`resume:${subject}`)?.updated || 0 };
+    finished: !remaining.length, updated: position?.updated || 0 };
 }
 
 let hide;

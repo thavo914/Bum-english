@@ -179,7 +179,7 @@ Dưới đây là 3 bài luyện đọc thành tiếng (*Read-Aloud Drills*) đ�
 
 ---
 
-## PHẦN 6: QUY TRÌNH 10 PHÚT LUYỆN TẬP HÀNG NGÀY CÙNG AI BUDDY LEO
+## Phần 6: Luyện nói cùng Leo trong 10 phút
 
 Để biến **Linearthinking** và **Sound-Block Chunking** thành phản xạ tự nhiên trong não bộ, mỗi ngày Bum chỉ cần thực hiện **3 bước trong 10 phút**:
 
@@ -187,6 +187,4 @@ Dưới đây là 3 bài luyện đọc thành tiếng (*Read-Aloud Drills*) đ�
    Khi đọc đoạn văn hoặc hội thoại trong bài học ngày (`01-knowledge.md`), dùng mắt (hoặc bút chì) chia câu thành các cụm Sound Blocks `/` (2–5 từ) và gạch chân từ nội dung chính (*Content Word*).
 2. **Phút 4 – 6 (Rhythmic Read-Aloud – Đọc to thành tiếng theo cụm hơi)**:  
    Đọc to đoạn văn hoặc hội thoại đó 2 lần. Ở mỗi dấu `/`, dừng lại 0.5 giây để lấy hơi nhẹ bằng mũi, nối âm `‿` các cụm động từ (*turn‿off, run‿out‿of, pick‿up*).
-3. **Phút 7 – 10 (Live Sparring with Leo – Đấu phản xạ O-R-E-O)**:  
-   Mở ChatGPT Voice Mode hoặc Gemini Live và dùng câu lệnh:
-   > *"Hey Leo! Let's practice speaking with Sound-Block Chunking and the O-R-E-O method about today's topic. Ask me 2 questions and tell me if my sentences are clear, logical, and well-paced!"*
+3. **Phút 7 – 10 (Nói với Leo)**: Mở **Bài tập** trên Study Hub, chọn riêng Part cuối. Trả lời ba câu của Leo thành tiếng hoặc gõ vào ô dưới câu hỏi. Mở **Gợi ý** để so cách ngắt cụm, rồi chọn **Tập lại**. Lần hai, thử thêm một lý do với *because*.

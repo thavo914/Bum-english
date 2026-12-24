@@ -1,45 +1,37 @@
-# Day 3: Superpowers & Gaming Skills ⚡
+# Day 3: Team Skills · Em làm được gì?
 
-Today we discover how to describe our skills, character abilities, and team powers using **Can** and **Can't**!
+Cả đội cần qua sông trước khi rồng xuất hiện. Em xây được cầu nhưng chưa tự đánh bại rồng. Nói hai ý đó với Leo bằng **can** và **can't**.
 
----
+## Năm từ để phân công
 
-## 1. Word Power (5 Words for Today)
+| Từ gốc | IPA | Nghĩa | Ví dụ |
+|---|---|---|---|
+| **skill** *(n)* | /skɪl/ | kỹ năng | Passing the ball is a useful skill. |
+| **level up** *(phrasal verb)* | /ˌlevəl ˈʌp/ | lên cấp | I need ten more points to level up. |
+| **defeat** *(v)* | /dɪˈfiːt/ | đánh bại | We can defeat the dragon together. |
+| **speed** *(n)* | /spiːd/ | tốc độ | I can run at full speed. |
+| **teamwork** *(n)* | /ˈtiːmwɜːk/ | sự phối hợp đồng đội | Good teamwork helps us win. |
 
-| Word | Pronunciation (IPA) | Vietnamese Meaning | Example Sentence |
-| :--- | :--- | :--- | :--- |
-| **skill** *(n)* | /skɪl/ | kỹ năng, tuyệt chiêu | *Aiming fast is an important **skill** in FPS games.* |
-| **level up** *(phrasal verb)* | /ˈlev.əl ʌp/ | lên cấp, thăng cấp | *You need 500 XP to **level up** your character.* |
-| **defeat** *(v)* | /dɪˈfiːt/ | đánh bại (đối thủ / boss) | *We can **defeat** the dragon together.* |
-| **speed** *(n)* | /spiːd/ | tốc độ, độ nhanh | *This potion increases your running **speed**.* |
-| **teamwork** *(n)* | /ˈtiːm.wɜːk/ | làm việc nhóm / phối hợp đồng đội | *Good **teamwork** wins the match, not solo play.* |
+*Skill* là khả năng làm một việc, *speed* cho biết nhanh đến mức nào. Chuyền bóng đúng chỗ là một kỹ năng, còn 20 km/h là một tốc độ.
 
----
+## Can và can't + động từ nguyên mẫu
 
-## 2. Grammar Bite: *Can / Can't* for Abilities
+Chọn **can** nếu làm được, **can't** (*cannot*) nếu không làm được. Giữ nguyên động từ đứng ngay sau đó, kể cả khi chủ ngữ là *he* hoặc *she*.
 
-We use **can** to express what we are able to do, and **can't** (cannot) for what we cannot do.
+- `Chủ ngữ + can + động từ` → *She can build a bridge.*
+- `Chủ ngữ + can't + động từ` → *She can't swim.*
+- `Can + chủ ngữ + động từ ...?` → *Can she swim?* → *Yes, she can.* / *No, she can't.*
 
-### The Rule Formula:
-- **Subject** + **can** + **Verb (base form)**
-  - *I can build a fortress in Fortnite.*
-  - *He can run at high speed.*
-- **Subject** + **can't** + **Verb (base form)**
-  - *I can't beat this level alone.*
-  - *They can't speak Japanese.*
+**Tự sửa:** *He can plays football.* → Tìm *can* → bỏ đuôi *-s* ở động từ sau nó → *He can play football.*
 
-### Questions:
-- **Can you + Verb...?**
-  - *Can you jump over the lava?* -> *Yes, I can!* / *No, I can't.*
+> [!WARNING]
+> Muốn nói “mình không thể”, dùng *I can't ...*, không dùng *I don't can ...*. Muốn nói “chưa làm được”, thêm *yet* ở cuối: *I can't swim yet.*
 
-> 💡 **Super Easy Rule**: **Can** never changes! No *-s*, no *-ed*, no *-ing*.  
-> *He can plays* ❌ -> *He can play* ✅
+## Hội thoại · Cùng qua sông
 
----
+**Leo:** Can you build a bridge?<br>
+**Bum:** Yes, I can. But I can't defeat the dragon alone.<br>
+**Leo:** I can help. Can we cross the bridge now?<br>
+**Bum:** Yes, we can. Let's go!
 
-## 3. Mini-Dialogue: Raid Strategy 🛡️
-
-- **Dan**: "Can you play the healer role in this match?"
-- **Sam**: "Yes, I **can**! I have high healing **skills**."
-- **Dan**: "Great! With high **speed** and good **teamwork**, we can **defeat** the final boss and **level up**!"
-- **Sam**: "Let's do it! Ready in 3, 2, 1... Go!"
+**Đổi tình huống:** thay *build a bridge* bằng *play football* hoặc *ride a bike*. Rồi [chọn vai cho trận đấu](02-exercises.md).

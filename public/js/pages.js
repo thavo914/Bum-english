@@ -30,23 +30,40 @@ export function searchBox({ docs, store }) {
   input.focus();
 }
 
-export function chooseWeeks({ docs, store, refresh }) {
-  const dialog = modal('Chọn tuần học', `<p>Chọn riêng tuần đang học cho từng môn.</p><form>
-    ${subjectsList.map(subject => `<label>${subjects[subject]}<select name="${subject}">${weekly(docs, subject).map(week => {
-      const overview = docs.find(d => d.subject === subject && d.kind === 'overview' && d.week === week);
-      return `<option value="${week}"${week === teachingWeek(docs, subject, store) ? ' selected' : ''}>Tuần ${week} · ${esc(overview?.title)}</option>`;
-    }).join('')}</select></label>`).join('')}
-    <button class="primary">Lưu tuần học ${icon('check')}</button></form>`);
-  $('form', dialog).onsubmit = e => {
-    e.preventDefault();
-    const form = new FormData(e.target);
-    for (const subject of subjectsList) store.set(`week:${subject}`, Number(form.get(subject)));
-    dialog.close();
-    const current = location.hash.match(/^#(english|math)(?:\/lessons)?(?:\?|$)/);
-    if (current) history.replaceState(null, '', `#${current[1]}/lessons`);
-    refresh();
-    notify('Đã cập nhật tuần học.');
-  };
+function changeWeek({ docs, store }, subject, week) {
+  if (week === teachingWeek(docs, subject, store) || !weekly(docs, subject).includes(week)) return false;
+  store.set(`week:${subject}`, week);
+  return true;
+}
+
+export function chooseWeeks(ctx) {
+  const { docs, store, signal } = ctx;
+  const dialog = modal('Chọn tuần học', `<p>Tự động lưu lựa chọn cho từng môn.</p>
+    <form method="dialog" class="week-picker">${subjectsList.map(subject => {
+      const current = teachingWeek(docs, subject, store);
+      if (!current) return '';
+      return `<label class="${subject}"><span>${icon(subject === 'english' ? 'languages' : 'calculator')}${subjects[subject]}</span>
+        <select name="${subject}">${weekly(docs, subject).map(week => {
+          const overview = docs.find(d => d.subject === subject && d.kind === 'overview' && d.week === week);
+          return `<option value="${week}"${week === current ? ' selected' : ''}>Tuần ${week}${overview ? ` · ${esc(overview.title)}` : ''}</option>`;
+        }).join('')}</select></label>`;
+    }).join('')}<button class="primary">Xong ${icon('check')}</button></form>`);
+  const selects = all('select', dialog);
+  for (const select of selects) {
+    select.onchange = () => changeWeek(ctx, select.name, Number(select.value));
+  }
+  dialog.addEventListener('close', () => {
+    const changed = new Set(selects.filter(s => !s.selectedOptions[0].defaultSelected).map(s => s.name));
+    if (!changed.size) return;
+    const [page, id] = location.hash.slice(1).split('?')[0].split('/');
+    if (page === 'read') {
+      const doc = docs.find(d => d.id === id);
+      if (doc?.week && changed.has(doc.subject)) location.hash = `#${doc.subject}/lessons`;
+    } else if (changed.has(page) && (!id || id === 'lessons')) {
+      history.replaceState(null, '', `#${page}/lessons`);
+      ctx.refresh();
+    } else if (!page || page === 'today' || page === 'progress') ctx.refresh();
+  }, { once: true, signal });
 }
 
 function activity({ docs, store, today }, times = studyDays(store)) {
@@ -144,7 +161,9 @@ export function home(ctx) {
 export function library(ctx, subject, tab = 'lessons', params) {
   const { main, docs, store } = ctx;
   const selected = teachingWeek(docs, subject, store);
-  const week = Number(params.get('week')) || selected;
+  const weeks = weekly(docs, subject);
+  const requested = Number(params.get('week'));
+  const week = weeks.includes(requested) ? requested : selected;
   const filter = params.get('filter');
   const list = docs.filter(d => d.subject === subject && group(d) === tab);
   const lessons = tab === 'lessons';
@@ -165,15 +184,32 @@ export function library(ctx, subject, tab = 'lessons', params) {
     if (tab === 'vocabulary') return vocabulary(ctx, params, header);
     return listening(ctx, params, header, lastListening(ctx));
   }
-  const groups = lessons ? weekly(docs, subject).map(n => [n, `Tuần ${n}`])
+  const groups = lessons ? weeks.map(n => [n, `Tuần ${n}`])
     : [...new Set(list.map(d => d.kind))].map(kind => [kind, labels[kind]]);
   const select = (id, name) => `<a href="#${subject}/${tab}${id ? `?${lessons ? 'week' : 'filter'}=${id}` : ''}"
-    class="${id === (lessons ? week : filter) ? 'current' : ''}">${name}${lessons && id === selected ? '<small>Đang học</small>' : ''}</a>`;
+    ${lessons ? `data-week="${id}"` : ''} ${id === (lessons ? week : filter) ? 'class="current" aria-current="page"' : ''}>
+    ${name}${lessons && id === selected ? '<small>Đang học</small>' : ''}</a>`;
   main.innerHTML = `${header}
-    <div class="columns"><aside class="panel filters">${lessons ? '' : select(null,'Tất cả')}${groups.map(([n,name]) => select(n,name)).join('')}</aside>
-    <section><label class="search">${icon('search')}<input id="filter" type="search" aria-label="Tìm trong môn" placeholder="Tìm trong ${tabs[tab].toLowerCase()} ${subjects[subject]}…" value="${esc(params.get('q'))}"></label>
+    <div class="columns"><aside class="panel filters${lessons ? ' week-list' : ''}">${lessons ? '' : select(null,'Tất cả')}${groups.map(([n,name]) => select(n,name)).join('')}</aside>
+    <section>${lessons && week !== selected ? `<div class="week-preview">
+        <span>Đang học Tuần ${selected}</span><button class="secondary small" data-week="${week}">Chuyển sang Tuần ${week}${icon('arrow-right')}</button>
+      </div>` : ''}
+      <label class="search">${icon('search')}<input id="filter" type="search" aria-label="Tìm trong môn" placeholder="Tìm trong ${tabs[tab].toLowerCase()} ${subjects[subject]}…" value="${esc(params.get('q'))}"></label>
       <div id="list"></div></section></div>`;
   $('#weeks').onclick = () => chooseWeeks(ctx);
+  // Only an intentional choice changes the schedule. Links from progress and browser history can preview a week.
+  for (const item of all('[data-week]', main)) {
+    item.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const next = Number(item.dataset.week);
+      if (!changeWeek(ctx, subject, next)) return;
+      notify(`${subjects[subject]} · Đã chuyển sang Tuần ${next}`);
+      if (!item.hash || item.hash === location.hash) {
+        e.preventDefault();
+        ctx.refresh();
+      }
+    };
+  }
   const input = $('#filter');
   function showList() {
     const matches = input.value.trim() ? search(list, input.value) : list.filter(d => lessons ? d.week === week : !filter || d.kind === filter);
@@ -254,7 +290,9 @@ export function progress(ctx) {
           const list = docs.filter(d => d.week === n && d.subject === s && d.kind !== 'overview');
           const done = list.filter(d => isDone(d, store)).length;
           const stars = store.entries('star').filter(r => r.value && list.some(d => d.id === r.key.split(':')[1])).length;
-          return `<a class="week-progress" href="#${s}/lessons?week=${n}"><strong>Tuần ${n}</strong>
+          const current = n === teachingWeek(docs, s, store);
+          return `<a class="week-progress" href="#${s}/lessons?week=${n}"${current ? ' aria-current="step"' : ''}>
+            <strong>Tuần ${n}${current ? '<small>Đang học</small>' : ''}</strong>
             <progress value="${done}" max="${list.length}"></progress><span>${done}/${list.length} bài</span><span>${icon('star')} ${stars}</span></a>`;
         }).join('')}</section>`).join('')}</div>
       <aside class="stack">${activity(ctx, times)}
