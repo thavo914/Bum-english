@@ -5,12 +5,19 @@ import { DatabaseSync } from 'node:sqlite';
 import { buildAssets } from './src/content/assets.js';
 import { route, security } from './src/domain/routes.js';
 
-export function createApp({ database = process.env.STUDY_DB || '.data/study.sqlite', dir = '.generated/assets' } = {}) {
+export function createApp({ database = process.env.STUDY_DB || '.data/study.sqlite', admin = false,
+  dir = admin ? '.generated/admin-assets' : '.generated/assets' } = {}) {
   const manifest = buildAssets(dir);
   fs.mkdirSync(path.dirname(database), { recursive: true });
   const db = new DatabaseSync(database);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 3000;');
   db.exec(fs.readFileSync('migrations/0001_progress.sql', 'utf8'));
+  db.exec(fs.readFileSync('migrations/0002_study_roles.sql', 'utf8'));
+  // The local preview has one fixed identity per process, never per URL/header.
+  const identity = admin ? { owner: 'local-admin', email: 'admin@local.invalid' }
+    : { owner: 'local', email: 'bum@local.invalid' };
+  if (admin) db.exec(`INSERT OR IGNORE INTO study_roles(role,email,subject) VALUES
+    ('admin','admin@local.invalid','local-admin'), ('bum','bum@local.invalid','local')`);
   const query = (sql, ...args) => db.prepare(sql).all(...args);
   const app = express();
   app.disable('x-powered-by');
@@ -23,7 +30,7 @@ export function createApp({ database = process.env.STUDY_DB || '.data/study.sqli
     }
     const result = await route({
       url: new URL(req.originalUrl, 'http://localhost'), method: req.method, json: async () => req.body,
-      owner: 'local', query, manifest, asset: file => file
+      ...identity, query, manifest, asset: file => file
     });
     if (typeof result === 'string') return res.sendFile(result.slice(1), { root: dir, cacheControl: false });
     res.status(result.status).set(Object.fromEntries(result.headers)).end(await result.text());
@@ -36,8 +43,9 @@ export function createApp({ database = process.env.STUDY_DB || '.data/study.sqli
 }
 
 if (import.meta.main) {
-  const port = Number(process.env.PORT || 3000);
-  const host = process.env.STUDY_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1';
-  const { app } = createApp();
-  app.listen(port, host, () => console.log(`Bum Study Hub: http://127.0.0.1:${port}`));
+  const admin = process.argv.includes('--admin');
+  const port = Number(process.env.PORT || (admin ? 3002 : 3000));
+  const host = !admin && process.env.STUDY_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1';
+  const { app } = createApp({ admin });
+  app.listen(port, host, () => console.log(`Bum Study Hub: http://127.0.0.1:${port}/${admin ? '#admin' : ''}`));
 }

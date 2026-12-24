@@ -334,6 +334,51 @@ test('Vietnam midnight, homework priority and resume by subject', () => {
   assert.equal(fold('Điện Máy'), 'dien may');
 });
 
+test('Admin summarizes only the linked learner, merging overlaps and grading submitted work without free text', async t => {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  for (const file of ['0001_progress', '0002_study_roles']) db.exec(fs.readFileSync(`migrations/${file}.sql`, 'utf8'));
+  const query = (sql, ...args) => db.prepare(sql).all(...args);
+  query(`INSERT INTO study_roles VALUES ('admin','admin@example.test','parent'),('bum','student@example.test','student')`);
+  const report = () => route({ url: new URL('https://example.test/api/admin/progress'), method: 'GET',
+    owner: 'parent', email: 'admin@example.test', query, manifest });
+  const today = dayKey(), midnight = Date.parse(`${today}T00:00:00+07:00`);
+  const save = (item, value, owner = 'student') => query(`INSERT INTO learning_progress
+    VALUES (?,?,?,1,'mutation',?)`, owner, item, JSON.stringify(value), midnight);
+  for (let i = 0; i < 101; i++) save(`active:${today}:${crypto.randomUUID()}`, [[0, 60, 'math']]);
+  save(`active:${today}:${crypto.randomUUID()}`, [[30, 100, 'english']]);
+  save(`active:${today}:${crypto.randomUUID()}`, [[300, 390, 'listening']], 'parent');
+  save(`active:${dayKey(midnight - 30 * 86400000)}:${crypto.randomUUID()}`, [[20, 50, 'english']]);
+  save(`review:${crypto.randomUUID()}`, [[midnight - 1, 1], [midnight, 3]]);
+  save(`review:${crypto.randomUUID()}`, [[midnight + 1, 1]]);
+  save(`review:${crypto.randomUUID()}`, [[midnight + 2, 4]], 'other');
+  save(`notes:${inClass.id}:b7`, 'PRIVATE notes');
+  save(`draft:${homework.id}:b7`, 'PRIVATE draft');
+  save(`word:personal:${crypto.randomUUID()}`, { term: 'PRIVATE term' });
+  save(`word:personal:${crypto.randomUUID()}`, null);
+  save(`mistake:${inClass.id}:b7`, { reason: 'PRIVATE reason', done: false });
+  save(`dictation:dictation:${crypto.randomUUID()}`, { answer: 'PRIVATE answer', corrected: false });
+  save('daily:dd-451:done', true);
+  save(`done:${homework.id}:b7`, true);
+  save(`star:${homework.id}:b7:1`, true);
+  const quiz = docs.find(d => d.week === 6 && d.day === 1 && d.kind === 'exercises');
+  const { fragments } = built.get(quiz.id);
+  const right = fragments.p1.quiz.questions[0].correct;
+  save(`quiz:${quiz.id}:p1`, { submitted: true, choices: `${right}${right === 'A' ? 'B' : 'A'}---` });
+  save(`quiz:${quiz.id}:p4`, { submitted: false, choices: 'AB' });
+  const data = await (await report()).json();
+  assert.deepEqual(data.days, { [today]: { total: 100, math: 60, english: 40, listening: 0 } });
+  assert.deepEqual([data.reviewed, data.fresh, data.ratings, data.again], [2, 1, 2, 1]);
+  assert.deepEqual([data.saved, data.mistakes, data.dictation, data.dailyDone], [1, 1, 1, 1]);
+  const week = data.subjects.find(s => s.subject === 'math').weeks.find(w => w.week === 7);
+  assert.equal(week.completed, 0);
+  assert.equal(week.tasks.find(t => t.id === homework.id).completed, 1);
+  assert.equal(week.stars, 1);
+  assert.equal(data.quizzes.find(q => q.step === 'p1').correct, 1);
+  assert.equal(data.quizzes.find(q => q.step === 'p4').correct, null);
+  assert.doesNotMatch(JSON.stringify(data), /PRIVATE|mutation|choices|@example|scope/);
+});
+
 test('SQLite persists by key across restarts, retries are idempotent and stale edits conflict', async t => {
   fs.mkdirSync('.generated', { recursive: true });
   const root = fs.mkdtempSync('.generated/sqlite-');

@@ -8,7 +8,7 @@ const iconNames = `house book-open calculator history chart-no-axes-column cloud
   notebook-pen bookmark pen-line files download arrow-left external-link refresh-cw
   languages circle-alert library clock-3 file-text lightbulb target graduation-cap
   plus minus pencil ruler sigma layers eye trash-2 message-circle circle-help
-  list-checks wallet-cards file-down sparkles audio-lines headphones volume-2 turtle maximize minimize`.split(/\s+/);
+  list-checks wallet-cards file-down sparkles audio-lines headphones volume-2 turtle maximize minimize shield-check`.split(/\s+/);
 
 export function buildAssets(dir = '.generated/assets') {
   fs.rmSync(dir, { recursive: true, force: true });

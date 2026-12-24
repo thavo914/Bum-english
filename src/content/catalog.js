@@ -132,7 +132,7 @@ export function catalog({ root = '.', check = false, output } = {}) {
     if (!files.has(to) || files.has(from)) throw Error(`${from}: alias không hợp lệ`);
     files.set(from, files.get(to));
   }
-  const vocabulary = [];
+  const vocabulary = [], quizKeys = {};
   let words = 0;
   for (const doc of docs) {
     const { body, source, opts } = sources.get(doc.path);
@@ -142,6 +142,11 @@ export function catalog({ root = '.', check = false, output } = {}) {
     };
     const compile = md => render(md, doc.path, files, report, check);
     const content = sections(doc, body, opts, compile, report);
+    // Keep grading keys out of the public catalog and out of admin responses.
+    for (const step of Object.keys(doc.quizzes ?? {})) {
+      const quiz = step === 'main' ? content.quiz : content.fragments[step].quiz;
+      quizKeys[`${doc.id}:${step}`] = quiz.questions.map(q => q.correct).join('');
+    }
     if (doc.subject === 'english' && doc.kind === 'exercises') {
       content.leo = missions[doc.day ? `${doc.week}.${doc.day}` : doc.week];
       if (opts.dictation) {
@@ -175,6 +180,6 @@ export function catalog({ root = '.', check = false, output } = {}) {
   }
   for (const key of examples.keys()) warnings.add(`english/flashcards/smart-review.md: chưa tìm thấy thẻ ${key}`);
   const aliases = Object.fromEntries(Object.keys(redirects).map(key => [key, files.get(key).id]));
-  const manifest = { version: version.update(JSON.stringify([curriculum, missions, daily])).digest('hex').slice(0, 16), docs, media, aliases, daily, vocabulary };
+  const manifest = { version: version.update(JSON.stringify([curriculum, missions, daily])).digest('hex').slice(0, 16), docs, media, aliases, daily, vocabulary, quizKeys };
   return { manifest, warnings: [...warnings], excluded, words };
 }

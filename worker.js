@@ -17,13 +17,13 @@ async function readBody(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const owner = await identify(request, env);
-    if (!owner || (request.method === 'POST' && request.headers.get('origin') !== url.origin)) {
+    const identity = await identify(request, env);
+    if (!identity || (request.method === 'POST' && request.headers.get('origin') !== url.origin)) {
       return new Response('Cần đăng nhập Cloudflare Access.', { status: 403, headers: security });
     }
     try {
       const result = await route({
-        url, method: request.method, owner, manifest, json: () => readBody(request),
+        url, method: request.method, ...identity, manifest, json: () => readBody(request),
         query: async (sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results,
         asset: file => env.ASSETS.fetch(new Request(new URL(file, url), request))
       });

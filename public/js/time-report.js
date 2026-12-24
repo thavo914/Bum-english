@@ -5,7 +5,7 @@ const subjects = { english: 'Tiếng Anh', listening: 'Luyện nghe', math: 'To�
 const kinds = Object.keys(subjects);
 const total = (days, date) => days.get(date)?.total ?? 0;
 
-function duration(seconds = 0) {
+export function duration(seconds = 0) {
   if (!seconds) return '0 phút';
   if (seconds < 60) return `${seconds} giây`;
   const minutes = Math.floor(seconds / 60);

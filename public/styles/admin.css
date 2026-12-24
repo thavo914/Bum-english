@@ -1,0 +1,56 @@
+.admin-head { justify-content: space-between; margin-bottom: 14px; }
+.admin-head > div > span { display: flex; align-items: center; gap: 7px; color: #07685b; font-size: .85rem; font-weight: 750; margin-bottom: 5px; }
+.admin-head button { white-space: nowrap; }
+.admin-updated { font-size: .87rem; color: var(--muted); margin-bottom: 20px; }
+.admin-overview, .admin-subjects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.admin-overview section { padding: 20px; }
+.admin-overview section:nth-child(2) { --shade: #e8f3ff; --accent: #2468da; }
+.admin-overview section:nth-child(3) { --shade: #fff2d9; --accent: #ad640a; }
+.admin-overview section:nth-child(4) { --shade: #f1ebff; --accent: #7546d5; }
+.admin-overview .tile { display: inline-flex; margin-right: 9px; vertical-align: middle; }
+.admin-overview strong { display: block; font-size: 1.42rem; margin: 10px 0 1px; font-variant-numeric: tabular-nums; }
+#admin-report .dashboard { gap: 16px; margin: 16px 0 26px; }
+.admin-practice h2:not(:first-child) { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 22px; }
+.admin-practice p, .admin-quizzes p { font-size: .88rem; }
+.admin-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .93rem; margin: 14px 0; }
+.admin-pair strong { color: #07685b; white-space: nowrap; }
+.admin-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.admin-weeks h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
+.admin-weeks details { margin: 0; border-top: 1px solid var(--line); }
+.admin-weeks summary { display: grid; grid-template-columns: 80px minmax(0, 1fr) 72px 50px 20px; align-items: center; gap: 16px; padding: 15px 0; font-size: .92rem; }
+.admin-weeks summary small { display: block; color: var(--accent); font-size: .73rem; }
+.admin-weeks summary progress { width: 100%; accent-color: var(--accent); height: 12px; }
+.admin-stars .icon { color: #d7900f; fill: #ffc739; }
+.admin-weeks details[open] summary > .icon { transform: rotate(180deg); }
+.admin-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; font-size: .9rem; }
+.admin-row + .admin-row { border-top: 1px solid var(--line); }
+.admin-weeks .admin-row { background: #f6f9fc; padding: 10px 14px; font-size: .85rem; }
+.admin-weeks .admin-row:last-child { margin-bottom: 10px; }
+.admin-row > span { color: var(--muted); text-align: right; flex: none; font-size: .84rem; }
+.admin-row strong, .admin-row small { display: block; }
+.admin-row .done, .admin-row b { font-weight: 750; color: #07685b; }
+.admin-quizzes { margin-top: 16px; }
+.admin-quizzes > div { max-height: 380px; overflow-y: auto; }
+@media (min-width: 801px) and (max-width: 1130px) {
+  .top nav:has([href="#admin"]) { gap: 13px; }
+  .top nav:has([href="#admin"]) a .icon { display: none; }
+  .bar:has([href="#admin"]) #save span { display: none; }
+}
+@media (max-width: 940px) {
+  .admin-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-subjects { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 550px) {
+  .admin-overview { gap: 9px; }
+  .admin-overview section { padding: 12px; }
+  .admin-overview .tile { display: flex; width: 30px; height: 30px; margin: 0 0 4px; }
+  .admin-overview strong { font-size: 1.08rem; margin-top: 3px; }
+  .admin-overview small, .admin-updated { font-size: .73rem; }
+  .admin-head > div > span { font-size: .75rem; }
+  .admin-head button { padding: 8px; gap: 5px; }
+  .admin-weeks summary { grid-template-columns: 58px minmax(0, 1fr) 55px 37px 16px; gap: 8px; font-size: .8rem; }
+  .admin-weeks summary small { font-size: .68rem; }
+  .admin-weeks .admin-row { padding: 9px; }
+  .admin-row > span { font-size: .76rem; }
+  .top nav:has([href="#admin"]) a { font-size: clamp(.58rem, 2.8vw, .69rem); }
+}

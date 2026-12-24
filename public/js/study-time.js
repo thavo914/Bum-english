@@ -116,6 +116,19 @@ export function trackStudy(store) {
 
 // Union intervals before summing: retries and simultaneous tabs/devices must
 // not inflate the total. The earlier interval keeps the overlapping seconds.
+export function sumStudyTime(spans) {
+  const sums = { english: 0, math: 0, listening: 0, total: 0 };
+  spans.sort((a,b) => a[0] - b[0] || b[1] - a[1] || a[2].localeCompare(b[2]));
+  let until = 0;
+  for (const [start, end, kind] of spans) {
+    const seconds = Math.max(0, end - Math.max(until, start));
+    sums[kind] += seconds;
+    sums.total += seconds;
+    until = Math.max(until, end);
+  }
+  return sums;
+}
+
 export function studyDays(store) {
   const grouped = new Map();
   for (const { key, value } of store.entries('active')) {
@@ -123,18 +136,5 @@ export function studyDays(store) {
     if (!grouped.has(day)) grouped.set(day, []);
     grouped.get(day).push(...value);
   }
-  const days = new Map();
-  for (const [day, spans] of grouped) {
-    const sums = { english: 0, math: 0, listening: 0, total: 0 };
-    spans.sort((a,b) => a[0] - b[0] || b[1] - a[1] || a[2].localeCompare(b[2]));
-    let until = 0;
-    for (const [start, end, kind] of spans) {
-      const seconds = Math.max(0, end - Math.max(until, start));
-      sums[kind] += seconds;
-      sums.total += seconds;
-      until = Math.max(until, end);
-    }
-    days.set(day, sums);
-  }
-  return days;
+  return new Map([...grouped].map(([day, spans]) => [day, sumStudyTime(spans)]));
 }

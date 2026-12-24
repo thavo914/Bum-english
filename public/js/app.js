@@ -4,14 +4,13 @@ import { home, library, progress, review, searchBox, chooseWeeks } from './pages
 import { reader } from './reader.js';
 import { speaker } from './words.js';
 import { trackStudy } from './study-time.js';
+import { admin } from './admin.js';
 
 const main = $('#main');
 const routes = [
   ['today','house','Hôm nay'], ['english','book-open','Tiếng Anh'], ['math','calculator','Toán'],
   ['review','history','Ôn lại'], ['progress','chart-no-axes-column','Tiến độ']
 ];
-$('#navigation').innerHTML = routes.map(([key, name, label]) =>
-  `<a href="#${key}">${icon(name)}${label}</a>`).join('');
 history.scrollRestoration = 'manual';
 $('.skip').onclick = e => { e.preventDefault(); main.focus(); };
 
@@ -22,7 +21,10 @@ function failure(message) {
 }
 
 async function start() {
-  const { docs, version, daily, newCardLimit } = await (await fetch('/api/catalog')).json();
+  const { docs, version, daily, newCardLimit, role } = await (await fetch('/api/catalog')).json();
+  if (role === 'admin') routes.push(['admin', 'shield-check', 'Quản trị']);
+  $('#navigation').innerHTML = routes.map(([key, name, label]) =>
+    `<a href="#${key}">${icon(name)}${label}</a>`).join('');
   const store = await openStore(version, () => show(window.scrollY));
   const study = trackStudy(store);
   let controller, today, speech, firstLoad = true;
@@ -54,6 +56,7 @@ async function start() {
       else if (Object.hasOwn(subjects, page)) await library(context(), page, id, params);
       else if (page === 'review') review(context(), id);
       else if (page === 'progress') progress(context());
+      else if (page === 'admin') await admin(context(), role);
       else home(context());
       if (signal.aborted) return;
       if (!firstLoad) main.focus({ preventScroll: true });
@@ -90,9 +93,17 @@ async function start() {
   });
   window.addEventListener('hashchange', () => { store.flush(); show(history.state?.y || 0); });
   const newDay = () => {
-    if (today !== dayKey() && ['', '#today', '#progress'].includes(location.hash)) show();
+    if (today !== dayKey() && ['', '#today', '#progress', '#admin'].includes(location.hash)) show();
   };
   window.addEventListener('focus', newDay);
+  // A back/forward cache restore must re-check access before showing a report.
+  window.addEventListener('pagehide', () => {
+    if ($('#admin-report')) {
+      controller.abort();
+      main.replaceChildren();
+    }
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted && !main.childElementCount) show(); });
   setInterval(newDay, 60000);
   await show(history.state?.y || 0);
 }

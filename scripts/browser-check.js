@@ -5,8 +5,11 @@ import { createApp } from '../server.js';
 
 fs.mkdirSync('.generated', { recursive: true });
 const dir = fs.mkdtempSync('.generated/browser-');
-const { app, db, manifest: { docs } } = createApp({ database: ':memory:', dir });
+const database = `${dir}/preview.sqlite`;
+const { app, db, manifest: { docs } } = createApp({ database, dir: `${dir}/student` });
 const srv = app.listen(0, '127.0.0.1');
+const viewer = createApp({ database, dir: `${dir}/admin`, admin: true });
+const adminServer = viewer.app.listen(0, '127.0.0.1');
 const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
 const errors = [];
 try {
@@ -38,6 +41,8 @@ try {
   const math = docs.find(d => d.week === 7 && d.weekday === 3);
   await page.goto(origin);
   await page.waitForSelector('.hero');
+  assert.equal(await page.locator('#navigation a[href="#admin"]').count(), 0);
+  assert.equal((await page.request.get(origin + '/api/admin/progress', { headers: { 'X-Role': 'admin' } })).status(), 403);
   await page.keyboard.press('Tab');
   assert.ok(await page.evaluate(() => document.activeElement.classList.contains('skip')));
   await page.click('#weeks');
@@ -615,11 +620,47 @@ try {
   await timed.evaluate(() => window.clip.onend());
   await timed.click('#navigation a[href="#progress"]');
   assert.match(await timed.innerText('#time-report .time-listening b'), /^[56] giây$/);
+  await timed.goto(`${origin}/#admin`);
+  await timed.waitForSelector('h1:text("Không có quyền xem")');
+  assert.equal(await timed.locator('#admin-report').count(), 0);
+  await timed.close();
+
+  const dashboard = await browser.newPage({ viewport: { width: 1366, height: 850 } });
+  dashboard.setDefaultTimeout(8000);
+  dashboard.on('pageerror', error => errors.push(error.message));
+  db.prepare(`UPDATE study_roles SET subject=NULL WHERE role='bum'`).run();
+  await dashboard.goto(`http://127.0.0.1:${adminServer.address().port}/`);
+  await dashboard.click('#navigation a[href="#admin"]');
+  await dashboard.waitForSelector('h2:text("Chờ Bum đăng nhập")');
+  assert.equal(await dashboard.locator('.admin-overview').count(), 0);
+  assert.equal((await dashboard.request.get(origin + '/api/catalog')).status(), 200);
+  await dashboard.click('#admin-refresh');
+  await dashboard.waitForSelector('.admin-overview');
+  assert.match(await dashboard.innerText('.admin-head'), /Chỉ xem.*\s+Tiến độ của Bum/);
+  assert.match(await dashboard.innerText('.admin-quizzes'), /đúng/);
+  assert.doesNotMatch(await dashboard.innerText('#admin-report'), /Kiểm tra lại giá|Ghi khi mất kết nối|kick off/);
+  assert.equal(await dashboard.locator('#admin-report [data-study], #admin-report textarea, #admin-report input').count(), 0);
+  await dashboard.click('[data-days="30"]');
+  assert.equal(await dashboard.locator('.time-history details').count(), 30);
+  for (const width of [1366, 820, 375]) {
+    await dashboard.setViewportSize({ width, height: 812 });
+    assert.ok(await dashboard.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Admin width ${width}`);
+  }
+  await dashboard.locator('.admin-weeks.english details:not([open]) summary').first().click();
+  assert.equal(await dashboard.locator('.admin-weeks.english details[open]').count(), 2);
+  db.prepare(`DELETE FROM study_roles WHERE role='admin'`).run();
+  await dashboard.click('#admin-refresh');
+  await dashboard.waitForSelector('h1:text("Không có quyền xem")');
+  assert.equal(await dashboard.locator('.admin-overview').count(), 0);
+  assert.equal(await dashboard.locator('#navigation a[href="#admin"]').count(), 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM learning_progress WHERE owner='local-admin'").get().n, 0);
   assert.deepEqual(errors, []);
-  console.log('Chrome desktop + 375px: embedded DailyDictation, transcripts, vocabulary, FSRS, quizzes, Week 6, active time, listening, KaTeX, PDF, review, timer, drafts, export, offline retry OK.');
+  console.log('Chrome desktop + 375px: admin roles, progress, DailyDictation, transcripts, vocabulary, FSRS, quizzes, Week 6, active time, listening, KaTeX, PDF, review, timer, drafts, export, offline retry OK.');
 } finally {
   await browser.close();
   srv.close();
+  adminServer.close();
   db.close();
+  viewer.db.close();
   fs.rmSync(dir, { recursive: true, force: true });
 }

@@ -10,7 +10,7 @@ const issuer = 'https://test.invalid', audience = config.env.ACCESS_AUD.value;
 assert.match(audience, /^[0-9a-f]{64}$/);
 const { privateKey, publicKey } = await generateKeyPair('RS256');
 const keys = [{ ...await exportJWK(publicKey), kid: 'test', alg: 'RS256' }];
-const token = (user, aud = audience) => new SignJWT({ email: `${user}@test.invalid`, type: 'app' })
+const token = (user, aud = audience, email = `${user}@test.invalid`) => new SignJWT({ email, type: 'app' })
   .setProtectedHeader({ alg: 'RS256', kid: 'test' }).setSubject(user).setAudience(aud)
   .setIssuer(issuer).setExpirationTime('2m').sign(privateKey);
 const mf = new Miniflare(convertV4MiniflareOptions({
@@ -34,18 +34,39 @@ try {
   assert.equal(config.previewUrls, false);
   const db = await mf.getD1Database('DB');
   await db.prepare(fs.readFileSync('migrations/0001_progress.sql', 'utf8')).run();
-  const a = await token('a'), b = await token('b');
-  for (const path of ['/', '/index.html', '/js/app.js', '/api/catalog', '/api/vocabulary', '/api/media?id=x', '/_library/docs/x.json']) {
+  const a = await token('a'), b = await token('b'), admin = await token('viewer');
+  const report = '/api/admin/progress';
+  for (const path of ['/', '/index.html', '/js/app.js', '/api/catalog', '/api/vocabulary', report, '/api/media?id=x', '/_library/docs/x.json']) {
     assert.equal((await call(path)).status, 403, path);
   }
   assert.equal((await call('/', await token('a', 'different-app'))).status, 403);
+  // The preceding production schema must keep serving the learner during rollout.
+  assert.equal((await (await call('/api/catalog', a)).json()).role, 'student');
+  assert.equal((await call(report, admin)).status, 403);
+  await db.prepare(fs.readFileSync('migrations/0002_study_roles.sql', 'utf8')).run();
+  assert.equal((await call(report, admin)).status, 403);
+  await db.prepare(`INSERT INTO study_roles VALUES ('admin','viewer@test.invalid','viewer')`).run();
+  assert.deepEqual(await (await call(report, admin)).json(), { status: 'unconfigured' });
+  await db.prepare(`INSERT INTO study_roles VALUES ('bum','A@test.invalid',NULL)`).run();
+  assert.equal((await (await call('/api/catalog', admin)).json()).role, 'admin');
+  assert.equal((await (await call('/api/catalog', b)).json()).role, 'student');
+  assert.deepEqual(await (await call(report, admin)).json(), { status: 'waiting' });
+  for (const wrong of [a, b, await token('other', audience, 'viewer@test.invalid'),
+    await token('viewer', audience, 'other@test.invalid'), await token('viewer', 'different-app')]) {
+    assert.equal((await call(report, wrong)).status, 403);
+  }
+  assert.equal((await call(report + '?owner=b', admin)).status, 400);
+  assert.equal((await call(report, admin, { owner: 'a', role: 'admin' })).status, 405);
   const index = await call('/', a);
   assert.equal(index.status, 200);
   assert.match(index.headers.get('content-security-policy'), /frame-src https:\/\/dailydictation\.com;/);
   const bank = await (await call('/api/vocabulary', a)).json();
   const [card] = bank;
   assert.ok(card.word.meaningVi && card.word.pos && card.practice.exampleVi);
-  const { docs, newCardLimit } = await (await call('/api/catalog', a)).json();
+  const { docs, newCardLimit, role } = await (await call('/api/catalog', a)).json();
+  assert.equal(role, 'student');
+  assert.equal((await (await call(report, admin)).json()).updated, null);
+  await call('/api/catalog', await token('replacement', audience, 'a@test.invalid'));
   assert.equal(newCardLimit, 10);
   const doc = docs.find(d => d.pdf);
   assert.ok((await (await call(`/api/document?id=${doc.id}`, a)).json()).html);
@@ -92,7 +113,26 @@ try {
   assert.equal((await call('/api/study/sync', a, { ...rate(0), baseRevision: 2 })).status, 409);
   assert.equal((await call('/api/study/sync', a, rate(11, at + 180000))).status, 200);
   assert.equal((await call('/api/study/sync', b, { ...rate(11), scope: (await read(b)).scope })).status, 200);
-  console.log('Worker: Access, assets, D1 and two isolated profiles OK.');
+  const viewerScope = (await read(admin)).scope;
+  assert.equal((await call('/api/study/sync', admin, { ...change, owner: 'a' })).status, 403);
+  assert.equal((await call('/api/study/sync', b, { ...change, key: 'role:admin',
+    scope: (await read(b)).scope, value: true })).status, 400);
+  assert.equal((await call('/api/study/sync', admin, { ...change, key: 'week:math',
+    scope: viewerScope, owner: 'a', value: 3 })).status, 200);
+  const response = await call(report, admin);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('cache-control'), /no-store/);
+  const summary = await response.json();
+  assert.equal(summary.status, 'linked');
+  assert.equal(summary.subjects.find(s => s.subject === 'math').current, 7);
+  assert.equal(summary.quizzes[0].answered, 2);
+  assert.equal(summary.reviewed, 11); // Excludes b's review, even after an attempted re-link.
+  assert.doesNotMatch(JSON.stringify(summary), /@test\.invalid|choices|mutation|scope|play soccer|transcript|owner/);
+  assert.equal((await read(admin)).rows.length, 1);
+  await db.prepare(`DELETE FROM study_roles WHERE role='admin'`).run();
+  assert.equal((await call(report, admin)).status, 403);
+  assert.equal((await (await call('/api/catalog', admin)).json()).role, 'student');
+  console.log('Worker: Access, assets, D1, isolated profiles, read-only admin and revocation OK.');
 } finally {
   await mf.dispose();
 }

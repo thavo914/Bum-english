@@ -44,7 +44,7 @@ nephew-study/
 
 ## Học trên web
 
-Mở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev). Trên màn hình **Log in to Study Hub**, Bum nhập địa chỉ Gmail đã được cấp quyền vào ô **Email**, bấm **Send login code**, mở Gmail lấy mã rồi nhập mã và bấm **Sign in**. Thành viên tài khoản Cloudflare chọn **Cloudflare**. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại và máy tính để học tiếp. Bấm biểu tượng đám mây để tải thay đổi từ máy kia.
+Mở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev). Trên màn hình **Log in to Study Hub**, Bum chọn **Google ・ Study Hub** và dùng Gmail đã được cấp quyền. Nếu cần, nhập cùng địa chỉ vào ô **Email**, bấm **Send login code** rồi nhập mã nhận qua Gmail. Thành viên tài khoản Cloudflare chọn **Cloudflare**. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại và máy tính để học tiếp. Bấm biểu tượng đám mây để tải thay đổi từ máy kia.
 
 1. Mở **Hôm nay → Chọn tuần** để chọn riêng tuần Anh và Toán. Lần đầu trang đề xuất tuần mới nhất. Ngày học tính theo giờ Việt Nam.
 2. Chọn môn → **Bài học**, **Tài liệu** hoặc **Luyện đề**. Có thể tìm không dấu bằng `Ctrl+K`. Bài tập về nhà nằm dưới phần trên lớp.
@@ -97,6 +97,12 @@ Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.00
 - DailyDictation có thống kê riêng. Màn DailyDictation và tab ngoài không cộng giờ vào Study Hub. **Tiến độ → Luyện nghe** hiển thị số bài đã tự đánh dấu và số câu còn lưu trong sổ. Luyện từ vựng, câu tự nhập hoặc làm lại lỗi ngay trong Study Hub thuộc mục **Luyện nghe**.
 - Các khoảng đã xác nhận được gom để lưu sau 30 giây hoặc khi rời bài. Bản sao JSON có khóa `active:ngày:mã-lô` và các bộ `[giây bắt đầu, giây kết thúc, môn]` tính từ đầu ngày. Bấm biểu tượng đám mây để nhận thêm dữ liệu từ máy khác. Báo cáo chỉ tính một lần những giây trùng nhau giữa các tab và thiết bị.
 
+### Quản trị · Tiến độ của Bum
+
+- Đăng nhập bằng tài khoản được cấp quyền, mở **Quản trị** (`#admin`) và bấm **Làm mới** để xem dữ liệu Bum đã đồng bộ. Nếu thấy **Chờ Bum đăng nhập**, hãy để Bum mở Study Hub bằng tài khoản của em rồi tải lại báo cáo.
+- Xem thời gian học theo môn trong 7 hoặc 30 ngày. Mở từng tuần Tiếng Anh hoặc Toán để xem bài đã xong, số phần đã hoàn thành và số sao. Báo cáo còn có kết quả trắc nghiệm của lượt đang lưu, lượt ôn từ, lỗi cần ôn và số bài DailyDictation tự đánh dấu. Chỉ bài đã nộp mới tính vào tỉ lệ đúng.
+- Quản trị viên chỉ xem báo cáo tổng hợp. Ghi chú, nháp, nội dung thẻ cá nhân, transcript và lựa chọn từng câu vẫn riêng tư. **Tiến độ**, đồng bộ và **Xuất JSON** luôn dùng tài khoản đang đăng nhập.
+
 ## Chạy local
 
 Dùng Node.js 24 LTS và npm từ thư mục gốc. Không cần `.env`, Python, dịch vụ cloud hoặc repo khác.
@@ -106,7 +112,9 @@ npm ci
 npm run dev
 ```
 
-Mở [http://127.0.0.1:3000](http://127.0.0.1:3000). Một hồ sơ local trong `.data/study.sqlite`. Có thể đặt biến môi trường `PORT` và `STUDY_DB` trước khi chạy. Dữ liệu này độc lập với D1 online.
+Mở [http://127.0.0.1:3000](http://127.0.0.1:3000) để học. Có thể đặt biến môi trường `PORT` và `STUDY_DB` trước khi chạy. Dữ liệu mặc định trong `.data/study.sqlite`, độc lập với D1 online.
+
+Để xem báo cáo local, chạy `npm run dev -- --admin` ở cửa sổ thứ hai rồi mở [http://127.0.0.1:3002/#admin](http://127.0.0.1:3002/#admin). Dùng cùng `STUDY_DB` và hai cổng khác nhau. Hai tiến trình mô phỏng hai danh tính riêng, chỉ trang quản trị trên máy này được cấp quyền xem hồ sơ học ở cổng 3000.
 
 ### Docker
 ```bash
@@ -175,6 +183,27 @@ Worker `studyhub` sử dụng D1 `studyhub-progress`. Mọi request đi qua Work
 Ứng dụng Access **Study Hub** dùng ba chính sách Allow: **Cloudflare account members**, **Study Hub - Bum (Google)** và **Study Hub - Bum** (One-time PIN). Hai chính sách của Bum đều giới hạn đúng địa chỉ email và phương thức đăng nhập tương ứng, chỉ gắn vào ứng dụng này. Quản lý email và thông tin OAuth trong Access, không lưu vào mã nguồn. Để thu hồi quyền, gỡ cả hai chính sách của Bum và thu hồi phiên đăng nhập của người học.
 
 Sau khi `npm ci`, dùng CLI `cf` (có thể thay `cf` bằng `npx cf`). Khi có migration mới, thử `cf d1 migrations apply <id-D1-trong-cloudflare.config.ts> --local` trước, rồi mới áp dụng cùng lệnh bỏ `--local` cho D1 thật. Không cần migration khi chỉ thêm bài.
+
+### Cấp và thu hồi quyền xem báo cáo
+
+Cloudflare Access kiểm tra quyền vào website. Quyền xem báo cáo do người vận hành cấp riêng trong D1 sau migration `0002_study_roles.sql`. Mặc định mọi người chỉ xem được tiến độ của chính mình, kể cả thành viên Cloudflare. Worker kiểm tra cả email và ID người dùng (`sub`) trong JWT đã xác minh ở mỗi lần đọc `GET /api/admin/progress`.
+
+Để thiết lập lần đầu, người quản trị cần đăng nhập Study Hub ít nhất một lần. Chạy PowerShell sau với đúng tài khoản Cloudflare và ID D1 trong `cloudflare.config.ts`. Nhập email quản trị và email đúng theo chính sách Access của Bum, không ghi vào mã nguồn:
+
+```powershell
+$db = Read-Host 'ID D1 studyhub-progress'
+$adminEmail = (Read-Host 'Email quản trị').Trim().ToLowerInvariant()
+$bumEmail = (Read-Host 'Email của Bum').Trim().ToLowerInvariant()
+$admins = @((cf zero-trust access users list --email $adminEmail | ConvertFrom-Json) |
+  Where-Object { $_.email -eq $adminEmail })
+if ($admins.Count -ne 1 -or !$admins[0].id -or !$bumEmail -or $bumEmail -eq $adminEmail) {
+  throw 'Cần một tài khoản quản trị Access duy nhất và một email học sinh riêng.'
+}
+$sql = "INSERT INTO study_roles(role,email,subject) VALUES ('admin',?,?),('bum',?,NULL)"
+cf d1 query $db --sql $sql --params $adminEmail ($admins[0].id) $bumEmail
+```
+
+Lần đầu Bum mở ứng dụng sau khi cấp quyền, Worker gắn `sub` đã xác minh với email học sinh đang chờ. Báo cáo đọc cả tiến độ cũ của đúng `sub` đó. Nếu xóa rồi tạo lại người dùng Access, cần kiểm tra lại liên kết vì `sub` có thể đổi; ứng dụng không tự chuyển hồ sơ. Để thu hồi quyền xem, chạy `cf d1 query $db --sql "DELETE FROM study_roles WHERE role='admin'"`. Lần đọc báo cáo tiếp theo sẽ bị từ chối, dữ liệu học vẫn còn.
 
 ---
 

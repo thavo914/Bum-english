@@ -12,7 +12,8 @@ export async function identify(request, env) {
     const { payload } = await jwtVerify(token, keySets.get(issuer), {
       algorithms: ['RS256'], issuer, audience, requiredClaims: ['exp', 'sub', 'email']
     });
-    if (payload.type !== 'app' || !payload.email || !payload.sub) return null;
-    return payload.sub;
+    if (payload.type !== 'app' || typeof payload.email !== 'string' || !payload.email.trim()
+      || typeof payload.sub !== 'string' || !payload.sub.trim()) return null;
+    return { owner: payload.sub, email: payload.email.trim().toLowerCase() };
   } catch { return null; }
 }
