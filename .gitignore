@@ -7,8 +7,13 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Build outputs & Cloudflare / Local DB caches
 dist/
+.cloudflare/
+.wrangler/
+.dev.vars*
+study.sqlite*
+.audio-cache/
 
 # Editor / IDE configs
 .idea/
