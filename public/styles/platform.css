@@ -1,0 +1,97 @@
+/* New tools use main's accessible reader, account store and responsive layout. */
+.english-tabs { flex-wrap: wrap; gap: 12px 24px; }
+.tool-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.tool-cards a { display: grid; gap: 8px; padding: 18px; }
+.tool-cards a:hover { border-color: #078575; }
+.tool-cards .icon { color: #078575; }
+.tool-cards strong { font-size: .95rem; }
+.workout-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 20px 0; }
+.workout-steps a { border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; font-size: .85rem; }
+.workout-steps a[aria-current] { color: #07685c; background: #dcf6ee; border-color: #a4dbcf; }
+.workout-steps small { display: block; margin-top: 5px; }
+.workout-clock { padding: 12px; background: #f2f7fa; border-radius: 12px; margin-bottom: 24px; }
+#workout-time, .focus-time { font-variant-numeric: tabular-nums; font-size: 1.5rem; }
+.rewrite-list { padding-left: 24px; }
+.rewrite-list li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.pre-wrap { white-space: pre-wrap; }
+.fine-print, .service-consent p { font-size: .82rem; color: var(--muted); }
+.workout blockquote { border-left: 4px solid #80cab9; padding-left: 18px; margin: 22px 0; font-weight: 650; }
+.local-recording { margin: 22px 0; }
+audio { display: block; width: 100%; max-width: 100%; margin: 14px 0; }
+audio[hidden] { display: none; }
+.local-recording p { font-size: .86rem; }
+.service-consent { background: #f1f7fa; border-radius: 12px; padding: 14px; margin: 18px 0; }
+.service-consent label { line-height: 1.8; }
+.pron-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 8px; margin: 16px 0; }
+.pron-scores div { padding: 10px; background: #edf8f4; border-radius: 12px; text-align: center; }
+.pron-scores strong { font-size: 1.5rem; display: block; }
+.pron-scores small { display: block; }
+.pron-words { display: flex; flex-wrap: wrap; gap: 12px; }
+.pron-words details { border: 1px solid var(--line); border-radius: 10px; padding: 10px; max-width: 100%; }
+.sound-blocks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sound-blocks span { padding: 5px 9px; border-radius: 8px; background: #e9f5f8; }
+.pronunciation .actions label { flex: 1; min-width: 110px; }
+#pron-history p { border-bottom: 1px solid var(--line); padding: 10px 0; }
+#pron-history small { display: block; }
+#audio-upload { display: grid; gap: 18px; }
+.audio-item { padding: 16px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.audio-item small { display: block; margin: 7px 0; }
+.player-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.player-controls label { flex: 1; min-width: 110px; font-size: .85rem; }
+.player-controls input[type=range] { width: 100%; }
+.private-player select { max-width: 100%; }
+#transcript-settings { display: grid; gap: 15px; }
+#transcript-checks { display: grid; gap: 10px; }
+#transcript-checks input { margin-right: 8px; }
+.listen-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px 0; }
+.listen-plan-grid label { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+.top .header-tools { gap: 8px; flex: none; }
+.header-chip { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 7px 12px; background: #f5f8fa; border: 1px solid #e0e7ed; border-radius: 999px; color: #17364e; font-size: .91rem; line-height: 1; white-space: nowrap; }
+.header-chip strong { font-variant-numeric: tabular-nums; }
+.header-chip:hover { border-color: #9ed2c8; background: #edf9f5; }
+.header-chip.running, .header-chip.earned { border-color: #b4decc; background: #edf9f3; }
+.header-chip[hidden] { display: none; }
+.top #save { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; justify-content: center; background: #e0f4ee; }
+.top #save .icon { display: block; width: 20px; height: 20px; }
+.header-tools #save span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top #save.error { background: #fff0eb; }
+.top #navigation { gap: 18px; }
+.top #navigation a { font-size: .88rem; }
+.focus-time { text-align: center; }
+@media (min-width: 801px) and (max-width: 1200px) {
+  .brand-name { display: none; }
+  .top #navigation { gap: 12px; }
+  .top #navigation a { font-size: .82rem; }
+}
+@media (max-width: 800px) {
+  .top #navigation { gap: 0; }
+  .top #navigation a { font-size: 11px; }
+  .workout-steps { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+  .tool-cards { grid-template-columns: minmax(0, 1fr); }
+  .tool-cards a { grid-template-columns: 24px 1fr; gap: 3px 10px; padding: 13px; }
+  .tool-cards small { grid-column: 2; }
+  .listen-plan-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 620px) {
+  .english-tabs { gap: 3px; font-size: .82rem; }
+  .workout>.heading { flex-wrap: wrap; }
+}
+@media (max-width: 550px) {
+  .top .header-tools { gap: 6px; }
+  .header-chip { min-height: 40px; gap: 6px; padding: 7px 10px; font-size: .84rem; }
+  .top #search { width: 32px; height: 40px; }
+  .top #save { width: 34px; height: 34px; }
+  .top #profile img { width: 32px; }
+}
+@media (max-width: 480px) {
+  .brand-name { display: none; }
+}
+.audience-badge { font-size: .65em; padding: 2px 5px; border-radius: 6px; background: #edf5f3; color: #376c63; vertical-align: middle; }
+.audience-notice { padding-top: 18px; padding-bottom: 24px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+.audience-notice a { color: var(--teal); text-decoration: underline; }
+.gemini-tools p { font-size: .87rem; color: var(--muted); margin-bottom: 0; }
+.gemini-model { display: grid; gap: 6px; margin-block: 12px; }
+.gemini-model select { width: 100%; min-width: 0; max-width: 100%; }
+.top #profile { width: 41px; height: 41px; background: #edf5f3; color: #376c63; }
+.top #profile .icon { width: 22px; height: 22px; }
+@media (max-width: 550px) { .top #profile { width: 32px; height: 34px; } }

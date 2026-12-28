@@ -45,6 +45,10 @@ const replacements = new Map([...Object.entries(contractions),
 const plainPattern = pattern([...replacements.keys()].sort((a, b) => b.length - a.length));
 
 const sentences = new Intl.Segmenter('en', { granularity: 'sentence' });
+// Keep a short listening dialogue together, even with many brief replies.
+// Longer transcripts remain bounded for reading and per-part analysis.
+export const transcriptPartSentences = 30;
+const partCharacterLimit = 3000;
 const speaker = /^(?:(?:\[?\d{1,2}:\d\d(?::\d\d)?\]?\s+)?[\p{L}\d ._'’()-]{1,32}[:：]\s+|\[?\d{1,2}:\d\d(?::\d\d)?\]?\s+)/u;
 const clean = text => text.replace(/\s+\/\s+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -85,7 +89,7 @@ export function transcriptParts(text) {
         const space = rest.length > 1000 ? rest.lastIndexOf(' ', 1000) : -1;
         const end = space > 0 ? space : 1000;
         const original = rest.slice(0, end).trim();
-        if (!parts.length || parts.at(-1).length >= 6 || length + original.length > 1200) {
+        if (!parts.length || parts.at(-1).length >= transcriptPartSentences || length + original.length > partCharacterLimit) {
           parts.push([]);
           length = 0;
         }

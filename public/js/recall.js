@@ -1,5 +1,6 @@
 import { $, all, esc, icon, teachingWeek } from './common.js';
-import { audioButton, originLink, wordInfo } from './words.js';
+import { audioButton, originLink, removeWord, saveWord, wordInfo } from './words.js';
+import { archivedCard } from './card-model.js';
 import { gapFeedback, modes, question, reviewMaterial, reviewQueue, reviewStage } from './review.js';
 
 const grades = [
@@ -97,6 +98,7 @@ export async function study(ctx, root, cards, free) {
   const week = teachingWeek(docs, 'english', store);
   for (const card of cards) {
     const log = store.get(`review:${card.id}`) ?? [];
+    card.introducedAt = log[0]?.[0];
     Object.assign(card, reviewMaterial(card));
     card.stage = reviewStage(log);
     card.state = log.reduce((state, [at, rating]) => scheduler.next(state, new Date(at), rating).card,
@@ -136,9 +138,16 @@ export async function study(ctx, root, cards, free) {
     clearTimeout(timer);
     ctx.speech.stop();
     const now = new Date();
-    const queue = reviewQueue(cards, store.entries('review').map(r => r.value), week, newCardLimit, now, mode.value);
+    const active = cards.filter(card => !archivedCard(store, card.id));
+    const queue = reviewQueue(active, store.entries('review').map(r => r.value), week, newCardLimit, now, mode.value);
     if (day !== queue.midnight) completed = 0;
     day = queue.midnight;
+    if (free) {
+      const old = free.group[free.index];
+      free.group = free.group.filter(card => !archivedCard(store, card.id));
+      const index = free.group.indexOf(old);
+      free.index = index >= 0 ? index : Math.min(free.index, Math.max(0, free.group.length - 1));
+    }
     const card = free ? free.group[free.index] : queue.card;
     const total = free ? free.group.length : completed + queue.remaining;
     const count = free ? free.index + 1 : completed;
@@ -155,13 +164,23 @@ export async function study(ctx, root, cards, free) {
           ${Number.isFinite(wait) ? `Lượt tiếp theo sau khoảng ${interval(wait)}.` : 'Mở kho thẻ để luyện tự do.'}</p>
         <button class="secondary" id="refresh-cards">${icon('refresh-cw')}Kiểm tra thẻ đến hạn</button></div>`;
       $('#refresh-cards').onclick = next;
-      timer = setTimeout(next, Math.min(wait, day + 86400000 - now) + 250);
+      if (!free) timer = setTimeout(next, Math.min(wait, day + 86400000 - now) + 250);
       return;
     }
-    const exercise = question(card, cards, mode.value);
+    const exercise = question(card, active, mode.value);
     const fallback = mode.value !== 'smart' && exercise.type !== mode.value;
     box.innerHTML = `${fallback ? '<p>Thẻ này thiếu dữ liệu cho kiểu em chọn. Thử dạng sau nhé.</p>' : ''}
-      ${prompt(card, exercise, free)}<div id="recall-answer" tabindex="-1"></div>`;
+      <div class="actions card-management">
+        <button class="secondary small" id="edit-review-card">${icon('pencil')}Sửa thẻ</button>
+        <button class="secondary small" id="delete-review-card">${icon('trash-2')}Xóa thẻ</button>
+      </div>${prompt(card, exercise, free)}<div id="recall-answer" tabindex="-1"></div>`;
+    $('#delete-review-card').onclick = () => {
+      ctx.speech.stop();
+      removeWord(store, card, advance);
+    };
+    $('#edit-review-card').onclick = () => saveWord(store, card.origin,
+      { ...card.word, plain: card.plain, pattern: card.pattern, cardId: card.id },
+      { key: card.key, onSave: () => ctx.refresh() });
     const reveal = $('#reveal-card'), input = $('#recall-response'), solution = $('#recall-answer');
     function flip(picked) {
       if (!reveal.isConnected) return;

@@ -1,6 +1,7 @@
 import { dayKey } from './common.js';
 import { tokens } from './dictation.js';
 import { phrasePattern } from './language.js';
+import { cardKind } from './card-model.js';
 
 export const modes = {
   smart: 'Smart Review', flashcard: 'Flashcard', choice: 'Multiple Choice',
@@ -26,7 +27,12 @@ export function reviewQueue(cards, logs, week, limit, now, mode) {
   const fresh = logs.filter(log => today(log[0])).length;
   const ratings = logs.reduce((n, log) => n + log.filter(today).length, 0);
   const due = cards.filter(c => c.state.reps && c.state.due <= now).sort((a,b) => a.state.due - b.state.due);
-  const unseen = cards.filter(c => !c.state.reps);
+  const course = cards.some(c => c.provenance?.courseId);
+  const day = dayKey(now), weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
+  const courseFresh = cards.filter(c => c.provenance?.courseId && c.introducedAt >= midnight && c.introducedAt < tomorrow).length;
+  const unseen = cards.filter(c => !c.state.reps && (!course || (
+    weekday >= 1 && weekday <= 4 && !c.retired &&
+    (!c.provenance?.courseId || (c.provenance.date <= day && courseFresh < 6)))));
   const available = Math.max(0, Math.min(limit - fresh, unseen.length));
   // Prefer the selected exercise, but never pass over a due card to introduce a new one.
   const pool = due.length ? due : available ? unseen : [];
@@ -95,8 +101,10 @@ export function question(card, cards, mode) {
     return { type: 'recall', text: exampleVi || clue, task: exampleVi ?
       'Nói câu sau bằng tiếng Anh trước khi xem đáp án.' : 'Nói từ tương ứng bằng tiếng Anh, rồi dùng từ đó trong một câu.' };
   }
-  if (desired === 'speak') return { type: 'speak', text: word.term, task: 'Dùng từ này để nói một câu về chính em.' };
-  return { type: 'flashcard', text: word.term, task: 'Em nhớ nghĩa của từ này không?' };
+  if (desired === 'speak') return { type: 'speak', text: word.term, task: cardKind(word) === 'vocab' ?
+    'Dùng từ này để nói một câu về chính em.' : 'Đặt câu của riêng em theo cách dùng này.' };
+  return { type: 'flashcard', text: word.term, task: cardKind(word) === 'vocab' ?
+    'Em nhớ nghĩa của từ này không?' : 'Em nhớ quy tắc hoặc cách dùng của mẫu này không?' };
 }
 
 export function gapFeedback(typed, term) {

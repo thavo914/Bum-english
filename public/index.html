@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#087e72">
-  <title>Bum Study Hub</title>
+  <title>Study Hub · 18+</title>
   <link rel="icon" href="/art/logo.svg">
   <link rel="stylesheet" href="/font/wght.css">
   <link rel="stylesheet" href="/styles/app.css">
@@ -14,22 +14,27 @@
   <link rel="stylesheet" href="/styles/english.css">
   <link rel="stylesheet" href="/styles/time.css">
   <link rel="stylesheet" href="/styles/admin.css">
+  <link rel="stylesheet" href="/styles/platform.css">
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="#today"><img src="/art/logo.svg" alt="">Bum Study Hub</a>
+      <a class="brand" href="#today" aria-label="Study Hub · Người dùng từ 18 tuổi · Hôm nay"><img src="/art/logo.svg" alt=""><span class="brand-name">Study Hub <small class="audience-badge">18+</small></span></a>
       <nav id="navigation" aria-label="Điều hướng chính"></nav>
-      <div class="tools">
+      <div class="tools header-tools">
         <button class="round" id="search" aria-label="Tìm bài học" title="Tìm bài học (Ctrl + K)"><svg class="icon"><use href="/icons.svg#search"/></svg></button>
-        <button id="save" type="button" aria-live="polite">Đang tải</button>
-        <button id="profile" aria-label="Hồ sơ và cài đặt"><img src="/art/avatar.svg" alt="Bum"></button>
+        <button class="header-chip" id="header-streak" type="button" aria-label="Chuỗi ngày học · Xem tiến độ" aria-haspopup="dialog" aria-expanded="false" aria-controls="progress-popover"><span aria-hidden="true">🔥</span><strong>0</strong></button>
+        <button class="header-chip" id="focus-open" type="button" aria-label="Mở đồng hồ Pomodoro" aria-haspopup="dialog" aria-controls="modal" title="Pomodoro · Tập trung 25 phút"><span aria-hidden="true">🍅</span><strong>25:00</strong></button>
+        <button id="save" type="button" aria-label="Trạng thái lưu và đồng bộ tiến độ" aria-live="polite">Đang tải</button>
+        <button class="round" id="profile" aria-label="Tài khoản và cài đặt"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user-round"/></svg></button>
       </div>
     </div>
   </header>
   <main class="wrap" id="main" tabindex="-1"><p class="loading">Đang mở thư viện…</p></main>
+  <footer class="wrap audience-notice">Study Hub dành cho người dùng từ 18 tuổi. Gemini chỉ gửi nội dung khi bạn chủ động xác nhận.
+    <a href="https://ai.google.dev/gemini-api/terms#age-requirements" target="_blank" rel="noopener noreferrer">Điều khoản Gemini</a></footer>
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
   <div id="toast" role="status"></div>
   <noscript>Hãy bật JavaScript để mở bài học.</noscript>

@@ -1,6 +1,7 @@
 import { $, addDays, esc, icon, labels, subjects, weekLabel } from './common.js';
 import { duration, timeReport } from './time-report.js';
 import { adminEvents } from './admin-events.js';
+import { qualifiesStudyDay } from './streak.js';
 
 const date = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
@@ -13,10 +14,10 @@ function overview(report, days) {
   const graded = report.quizzes.filter(q => q.correct !== null);
   const total = sum(graded, q => q.total), correct = sum(graded, q => q.correct);
   const recent = Array.from({ length: 7 }, (_, i) => days.get(addDays(report.today, -i))?.total ?? 0);
-  const active = recent.filter(seconds => seconds >= 60).length;
+  const active = recent.filter(qualifiesStudyDay).length;
   const stats = [
     ['clock-3', 'Tương tác hôm nay', duration(recent[0]), 'Mục tiêu 60 phút'],
-    ['calendar-days', '7 ngày qua', `${active}/7 ngày học`, `Tổng ${duration(sum(recent, n => n))}`],
+    ['calendar-days', '7 ngày qua', `${active}/7 ngày đủ 10 phút`, `Tổng ${duration(sum(recent, n => n))}`],
     ['book-open-check', 'Bài đã hoàn thành', `${completed}/${tasks} bài`, `${sum(weeks, w => w.stars)} sao đạt được`],
     ['list-checks', 'Trắc nghiệm đã nộp', total ? `${Math.round(100 * correct / total)}% đúng` : 'Chưa nộp',
       total ? `${correct}/${total} câu đúng` : 'Chưa có điểm']
@@ -70,7 +71,7 @@ function practice(report, { daily, newCardLimit }) {
     <div class="admin-pair"><span>DailyDictation</span><strong>${report.dailyDone}/${daily.length} bài</strong></div>
     <div class="admin-pair"><span>Lỗi nghe cần ôn</span><strong>${report.dictation}</strong></div>
     <div class="admin-pair"><span>Lỗi bài tập cần ôn</span><strong>${report.mistakes}</strong></div>
-    <p>DailyDictation chỉ đếm bài Bum tự đánh dấu. Thời gian trên trang đó được tính riêng.</p></section>`;
+    <p>DailyDictation chỉ đếm bài người học tự đánh dấu. Thời gian trên trang đó được tính riêng.</p></section>`;
 }
 
 export async function admin(ctx, role) {
@@ -83,14 +84,14 @@ export async function admin(ctx, role) {
   };
   if (role !== 'admin') return denied();
   main.innerHTML = `<div class="page-head admin-head"><div><span>${icon('shield-check')} Quản trị · Chỉ xem</span>
-    <h1>Tiến độ của Bum</h1></div><button class="secondary" id="admin-refresh" disabled>${icon('refresh-cw')}Làm mới</button></div>
+    <h1>Tiến độ người học</h1></div><button class="secondary" id="admin-refresh" disabled>${icon('refresh-cw')}Làm mới</button></div>
     <div id="admin-report"><p role="status">Đang tải tiến độ…</p></div>`;
   const root = $('#admin-report', main);
   // Do not mix another account's summary into the local study store or exports.
   const res = await fetch('/api/admin/progress', { signal, cache: 'no-store', redirect: 'error' });
   if (signal.aborted) return;
   if (res.status === 403) return denied();
-  if (!res.ok) throw Error('Không tải được tiến độ của Bum. Hãy thử lại.');
+  if (!res.ok) throw Error('Không tải được tiến độ người học. Hãy thử lại.');
   const report = await res.json();
   if (signal.aborted) return;
   const button = $('#admin-refresh', main);
@@ -98,13 +99,13 @@ export async function admin(ctx, role) {
   button.onclick = refresh;
   if (report.status !== 'linked') {
     root.innerHTML = `<section class="panel empty">${report.status === 'waiting'
-      ? '<h2>Chờ Bum đăng nhập</h2><p>Khi Bum dùng tài khoản đã cấp quyền để vào Study Hub, bấm Làm mới để xem tiến độ.</p>'
-      : '<h2>Chưa liên kết tài khoản học sinh</h2><p>Cần cấu hình tài khoản của Bum trước khi xem báo cáo.</p>'}</section>`;
+      ? '<h2>Chờ người học đăng nhập</h2><p>Khi người học dùng tài khoản đã được liên kết để vào Study Hub, bấm Làm mới để xem tiến độ.</p>'
+      : '<h2>Chưa liên kết tài khoản người học</h2><p>Cần cấu hình tài khoản người học trước khi xem báo cáo.</p>'}</section>`;
     return;
   }
   const days = new Map(Object.entries(report.days)), docs = new Map(ctx.docs.map(d => [d.id, d]));
   root.innerHTML = `<p class="admin-updated" role="status">${report.updated
-    ? `Đồng bộ gần nhất: ${date.format(report.updated)} · Giờ Việt Nam` : 'Bum đã đăng nhập và chưa có hoạt động được đồng bộ.'}</p>
+    ? `Đồng bộ gần nhất: ${date.format(report.updated)} · Giờ Việt Nam` : 'Người học đã đăng nhập và chưa có hoạt động được đồng bộ.'}</p>
     ${overview(report, days)}
     <div class="dashboard"><section class="panel block" id="time-report"></section>${practice(report, ctx)}</div>
     <section class="panel block" id="study-events"></section>

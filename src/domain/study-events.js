@@ -13,6 +13,8 @@ function milestone({ key, value }, { docs, daily, vocabulary, quizKeys }) {
   const [type, id, step, index] = key.split(':');
   const english = (action, resource, amount, total) => ({ subject: 'english', action, resource, amount, total });
   if (type === 'week') return { action: 'lesson.week', subject: id, amount: value };
+  if (type === 'workout' && step === 'done') return english('practice.done', null, value.length, 5);
+  if (type === 'pron') return english('practice.pronunciation', null, value.overall, 100);
   if (type === 'resume') return { action: 'lesson.open', subject: id, resource: value.docId, step: value.step };
   if (type === 'review') {
     const card = vocabulary.find(c => c.id === id);

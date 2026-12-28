@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { catalog } from '../src/content/catalog.js';
+import { legacyCatalog as catalog } from './helpers/legacy-catalog.js';
 import { render } from '../src/content/markdown.js';
 import { quizSection } from '../src/content/quiz.js';
 import { progress } from '../src/domain/progress.js';
@@ -286,6 +286,33 @@ Leo: We might be late unless the bus comes soon.`;
   const last = dialogue.lastIndexOf('turn off');
   assert.deepEqual(selectedPhrase(dialogue, last, last + 8),
     { term: 'turn off', example: "I can't turn off the computer right now!" });
+});
+
+test('The provided short TOEIC dialogue stays in one part without losing or changing sentences', () => {
+  const text = fs.readFileSync(new URL('./fixtures/toeic-dialogue.txt', import.meta.url), 'utf8').trim();
+  const parts = transcriptParts(text);
+  assert.equal(parts.length, 1);
+  assert.equal(parts[0].map(line => line.original).join(' '), text.replace(/\s+/g, ' '));
+  assert.equal(parts[0][0].original, "Hi, I'm Demi Geard.");
+  assert.equal(parts[0].at(-1).original, "Sure, I'll do that.");
+});
+
+test('Transcript parts allow 30 sentences or 3000 characters, with longer material kept intact', () => {
+  const sentence = 'We play football.';
+  assert.equal(transcriptParts(Array(30).fill(sentence).join('\n')).length, 1);
+  const extraSentence = Array(31).fill(sentence).join('\n');
+  const sentenceParts = transcriptParts(extraSentence);
+  assert.deepEqual(sentenceParts.map(part => part.length), [30, 1]);
+  assert.equal(sentenceParts.flat().map(line => line.original).join(' '), extraSentence.replace(/\s+/g, ' '));
+  const thousand = 'a '.repeat(499) + 'a.';
+  assert.equal(thousand.length, 1000);
+  const threeThousand = Array(3).fill(thousand).join('\n');
+  assert.equal(transcriptParts(threeThousand).length, 1);
+  const extraCharacters = threeThousand + '\nWe play.';
+  const characterParts = transcriptParts(extraCharacters);
+  assert.equal(characterParts.length, 2);
+  assert.ok(characterParts.every(part => part.reduce((n, line) => n + line.original.length, 0) <= 3000));
+  assert.equal(characterParts.flat().map(line => line.original).join(' '), extraCharacters.replace(/\s+/g, ' '));
 });
 
 test('Long transcripts split without dropping text and a selected phrase keeps its local context', () => {

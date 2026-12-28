@@ -107,7 +107,8 @@ export function vocabulary(body, report) {
   if (!table) return [];
   const columns = { term: /^(?:base )?word$|Từ gốc/i, pos: /^(?:type|pos|part of speech)$|loại từ|từ loại/i,
     ipa: /IPA/i, meaningVi: /meaning|nghĩa/i,
-    example: /example|ví dụ/i, wordFamily: /word family/i };
+    example: /example|ví dụ/i, wordFamily: /word family/i, level: /^(level|cefr)$/i,
+    plain: /^plain english$/i, kind: /^(card kind|nhóm thẻ)$/i, pattern: /^(pattern|cấu trúc)$/i };
   return table.rows.map(row => {
     const word = {};
     for (const [key, match] of Object.entries(columns)) {

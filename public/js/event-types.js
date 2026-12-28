@@ -1,5 +1,5 @@
 export const eventGroups = {
-  lesson: 'Bài học', quiz: 'Trắc nghiệm', words: 'Từ vựng', listening: 'Luyện nghe', mistakes: 'Sổ lỗi'
+  lesson: 'Bài học', quiz: 'Trắc nghiệm', words: 'Từ vựng', listening: 'Luyện nghe', mistakes: 'Sổ lỗi', practice: 'Luyện hằng ngày'
 };
 
 export const eventLabels = {
@@ -12,7 +12,8 @@ export const eventLabels = {
   'listening.open': 'Chọn bài DailyDictation', 'listening.done': 'Đánh dấu đã luyện DailyDictation',
   'listening.undo': 'Bỏ đánh dấu đã luyện', 'listening.complete': 'Hoàn thành lượt nghe',
   'listening.line': 'Lưu câu nghe', 'listening.fixed': 'Sửa đúng câu nghe',
-  'mistakes.save': 'Ghi lỗi cần ôn', 'mistakes.fixed': 'Đánh dấu đã sửa lỗi', 'mistakes.remove': 'Xóa lỗi'
+  'mistakes.save': 'Ghi lỗi cần ôn', 'mistakes.fixed': 'Đánh dấu đã sửa lỗi', 'mistakes.remove': 'Xóa lỗi',
+  'practice.done': 'Cập nhật chặng luyện hằng ngày', 'practice.pronunciation': 'Lưu kết quả phát âm'
 };
 
 export const eventRetention = 7 * 86400000;

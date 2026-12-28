@@ -2,14 +2,15 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createApp } from '../server.js';
+import { legacyCatalog } from '../test/helpers/legacy-catalog.js';
 import { addDays, dayKey } from '../public/js/common.js';
 
 fs.mkdirSync('.generated', { recursive: true });
 const dir = fs.mkdtempSync('.generated/browser-');
 const database = `${dir}/preview.sqlite`;
-const { app, db, manifest: { docs } } = createApp({ database, dir: `${dir}/student` });
+const { app, db, manifest: { docs } } = createApp({ database, dir: `${dir}/student`, catalogFactory: legacyCatalog });
 const srv = app.listen(0, '127.0.0.1');
-const viewer = createApp({ database, dir: `${dir}/admin`, admin: true });
+const viewer = createApp({ database, dir: `${dir}/admin`, admin: true, catalogFactory: legacyCatalog });
 const adminServer = viewer.app.listen(0, '127.0.0.1');
 const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
 const errors = [];
@@ -234,6 +235,7 @@ try {
   await page.waitForSelector('#leo');
   assert.match(await page.innerText('#leo'), /call a friend/);
   await page.click('.steps a:text("Part 2")');
+  await page.waitForSelector('article h2:has-text("Part 2")');
   await page.waitForSelector('.answers summary');
   assert.match(await page.innerText('article'), /bigger/);
   await page.click('#navigation a[href="#english"]');
@@ -364,7 +366,8 @@ try {
   await page.click('#navigation a[href="#english"]');
   await page.click('.filters [data-week="6"]');
   await page.waitForSelector('.filters [data-week="6"] small');
-  await page.click('#navigation a[href="#progress"]');
+  await page.click('#header-streak');
+  await page.waitForSelector('#progress-popover:not([hidden])');
   assert.match(await page.innerText('.english .week-progress[aria-current]'), /Tuần 6/);
   await page.click('.week-progress[href="#english/lessons?week=1"]');
   await page.waitForSelector('.week-preview');
@@ -467,7 +470,7 @@ try {
   assert.match(await page.inputValue('[name="example"]'), /^My controller .*the match\.$/);
   await page.click('dialog .primary');
   await page.click('.transcript a:text("Bài mới")');
-  await page.fill('#lesson-input', 'A: One more game?\nB: It is getting late.\n'.repeat(3) + 'A: Charge it now! <script>bad()</script>');
+  await page.fill('#lesson-input', 'A: One more game?\nB: It is getting late.\n'.repeat(16) + 'A: Charge it now! <script>bad()</script>');
   await page.click('#lesson-run');
   await page.click('#part-next:enabled');
   assert.match(await page.innerText('.lesson-part'), /Phần 2\/2/);
@@ -557,8 +560,8 @@ try {
   await page.clock.install({ time: new Date('2026-10-22T10:00:00+07:00') });
   await page.click('.word-nav a:text("Ôn hôm nay")');
   await page.waitForSelector('[data-exercise="flashcard"]');
-  assert.match(await page.innerText('#word-stats'), /0\/10/);
-  assert.match(await page.innerText('#recall-count'), /0\/10/);
+  assert.match(await page.innerText('#word-stats'), /0\/8/);
+  assert.match(await page.innerText('#recall-count'), /0\/8/);
   await page.click('.recall-prompt .voice');
   assert.equal(await page.evaluate(() => clips.at(-1).text), 'kick off');
   await page.selectOption('#recall-mode', 'gap');
@@ -575,13 +578,13 @@ try {
   await saved();
   await page.reload();
   await page.waitForSelector('#reveal-card');
-  assert.match(await page.innerText('#word-stats'), /1\/10/);
+  assert.match(await page.innerText('#word-stats'), /1\/8/);
   assert.doesNotMatch(await page.innerText('.recall-prompt'), /kick off/);
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 7; i++) {
     await page.keyboard.press('Space');
     await page.keyboard.press('4');
   }
-  assert.match(await page.innerText('#word-stats'), /10\/10/);
+  assert.match(await page.innerText('#word-stats'), /8\/8/);
   assert.match(await page.innerText('#recall-card'), /Đã xong/);
   await noOverflow();
   await saved();
@@ -596,7 +599,8 @@ try {
   await page.waitForSelector('[data-exercise="flashcard"]');
   assert.match(await page.innerText('.recall-prompt'), /kick off/);
   await noOverflow();
-  await page.click('#navigation a[href="#progress"]');
+  await page.click('#header-streak');
+  await page.waitForSelector('#progress-popover:not([hidden])');
   assert.match(await page.innerText('.daily-progress'), /DailyDictation · 1\//);
   await noOverflow();
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
@@ -618,7 +622,7 @@ try {
   assert.equal(backup.progress.filter(r => r.key.startsWith('transcript:') && r.value).length, 2);
   assert.ok(backup.progress.some(r => r.key.startsWith('transcript:') && r.value?.source === 'dd-1400'));
   const reviews = backup.progress.filter(r => r.key.startsWith('review:'));
-  assert.equal(reviews.length, 10);
+  assert.equal(reviews.length, 8);
   const kick = backup.progress.find(r => r.key.startsWith('word:personal:') && r.value.term === 'kick off');
   assert.equal(kick.value.pos, 'phrasal verb');
   assert.equal(kick.value.pattern, 'kick off at + time');
@@ -669,9 +673,12 @@ try {
   await timed.click('#heard');
   await timed.clock.fastForward(25000);
   await timed.click('#original');
-  await timed.click('#navigation a[href="#progress"]');
+  await timed.click('#header-streak');
+  await timed.waitForSelector('#progress-popover:not([hidden])');
   await timed.waitForFunction(() => document.querySelector('#save').textContent === 'Đã lưu');
   await timed.reload();
+  await timed.click('#header-streak');
+  await timed.waitForSelector('#progress-popover:not([hidden])');
   const active = Number(await timed.getAttribute('.time-goal progress', 'value'));
   assert.ok(active >= 20 && active <= 23, `Expected only confirmed math intervals, got ${active}s`);
   assert.match(await timed.innerText('#time-report .time-math b'), /2\d giây/);
@@ -692,7 +699,8 @@ try {
   await timed.click('#listen-original');
   await timed.clock.fastForward(5000);
   await timed.evaluate(() => window.clip.onend());
-  await timed.click('#navigation a[href="#progress"]');
+  await timed.click('#header-streak');
+  await timed.waitForSelector('#progress-popover:not([hidden])');
   assert.match(await timed.innerText('#time-report .time-listening b'), /^[56] giây$/);
   await timed.goto(`${origin}/#admin`);
   await timed.waitForSelector('h1:text("Không có quyền xem")');
@@ -705,12 +713,12 @@ try {
   db.prepare(`UPDATE study_roles SET subject=NULL WHERE role='bum'`).run();
   await dashboard.goto(`http://127.0.0.1:${adminServer.address().port}/`);
   await dashboard.click('#navigation a[href="#admin"]');
-  await dashboard.waitForSelector('h2:text("Chờ Bum đăng nhập")');
+  await dashboard.waitForSelector('h2:text("Chờ người học đăng nhập")');
   assert.equal(await dashboard.locator('.admin-overview').count(), 0);
   assert.equal((await dashboard.request.get(origin + '/api/catalog')).status(), 200);
   await dashboard.click('#admin-refresh');
   await dashboard.waitForSelector('.admin-overview');
-  assert.match(await dashboard.innerText('.admin-head'), /Chỉ xem.*\s+Tiến độ của Bum/);
+  assert.match(await dashboard.innerText('.admin-head'), /Chỉ xem.*\s+Tiến độ người học/);
   assert.match(await dashboard.innerText('.admin-weeks.english details[open] summary'), /Tuần 6/);
   assert.match(await dashboard.innerText('.admin-weeks.math details[open] summary'), /Tuần 3/);
   assert.match(await dashboard.innerText('.admin-quizzes'), /đúng/);

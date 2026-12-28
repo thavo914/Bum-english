@@ -12,6 +12,8 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       DB: bindings.d1({ name: 'studyhub-progress', id: '047914de-e870-462d-8645-25b108b429b5' }),
+      AUDIO: bindings.r2({ name: 'bum-study-audio' }),
+      GEMINI_MODEL: bindings.text('gemini-helium'),
       ACCESS_ISSUER: bindings.text('https://snowy-glitter-ec89.cloudflareaccess.com'),
       // The hostname-specific Study Hub application issues its own Access tokens.
       ACCESS_AUD: bindings.text('ec9d6d6f01cf19f2482ae005e54caa1cb6bb9e45041ce419bd586def10ac9b93')

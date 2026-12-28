@@ -23,9 +23,20 @@ export const resolveWeek = (weeks, chosen) => weeks.includes(chosen) ? chosen : 
 export function teachingWeek(docs, subject, store) {
   return resolveWeek(weekly(docs, subject), store.get(`week:${subject}`));
 }
-export function readingPosition(store, subject, week) {
+export function readingPosition(store, subject, week, docs) {
   // Older accounts have a single bookmark per subject. Keep it as a fallback.
-  if (week) return store.row(`resume:${subject}:${week}`) ?? store.row(`resume:${subject}`);
+  if (week) {
+    const exact = store.row(`resume:${subject}:${week}`);
+    if (!docs || docs.some(d => d.id === exact?.value.docId && d.subject === subject && d.week === week)) {
+      return exact ?? store.row(`resume:${subject}`);
+    }
+    // A visible week renumbering must not throw away the cursor saved under
+    // its original week. Match the stable document ID, never unrelated old work.
+    const prior = (store.entries?.('resume') ?? []).filter(row => docs.some(d =>
+      d.id === row.value.docId && d.subject === subject && d.week === week))
+      .sort((a,b) => b.updated-a.updated)[0];
+    return prior ?? exact ?? store.row(`resume:${subject}`);
+  }
   // From a reference sheet, return to the lesson that was just open.
   return store.entries('resume').filter(r => r.key.split(':')[1] === subject)
     .sort((a, b) => b.updated - a.updated)[0];
@@ -36,7 +47,7 @@ export function schedule(docs, subject, store, day) {
   const list = docs.filter(d => d.subject === subject && d.week === week);
   const tasks = list.filter(d => d.kind !== 'overview');
   const remaining = tasks.filter(d => !isDone(d, store));
-  const position = readingPosition(store, subject, week);
+  const position = readingPosition(store, subject, week, docs);
   const resume = position?.value;
   const active = remaining.find(d => d.id === resume?.docId);
   const due = remaining.find(d => d.weekday === isoDay(day));

@@ -1,11 +1,25 @@
 import { isWordType } from '../../public/js/word-types.js';
+import { validExtended } from './extended-progress.js';
+import { cardId, cardKinds, cefrLevels } from '../../public/js/card-model.js';
+import { cardErrors } from '../../public/js/card-validation.js';
 
 const text = (s, max = 12000) => typeof s === 'string' && s.length <= max;
 const positive = n => Number.isSafeInteger(n) && n >= 0;
 const uid = s => typeof s === 'string' && /^[\da-f-]{36}$/i.test(s);
 const fields = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).every(k => keys.includes(k));
 const validStep = (doc, step) => doc?.steps.some(s => s.id === step);
-export const newCardLimit = 10;
+export const newCardLimit = 8;
+
+function validWord(value) {
+  return fields(value, ['term', 'pos', 'kind', 'level', 'cardId', 'meaningVi', 'example', 'ipa', 'wordFamily', 'plain', 'pattern', 'exampleVi'])
+    && (value.kind === undefined || Object.hasOwn(cardKinds, value.kind))
+    && (value.level === undefined || cefrLevels.includes(value.level))
+    && (value.cardId === undefined || cardId(value.cardId))
+    && (value.pos === undefined || isWordType(value.pos))
+    && text(value.term, 160) && !!value.term.trim() && text(value.meaningVi, 600) && !!value.meaningVi.trim()
+    && text(value.plain ?? '', 300) && text(value.pattern ?? '', 300)
+    && Object.values(value).every(v => text(v, 1200)) && (!value.exampleVi || !!value.example?.trim());
+}
 
 function validActivity(day, batch, spans) {
   if (!uid(batch) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(spans) || !spans.length || spans.length > 256) return false;
@@ -24,15 +38,20 @@ function validActivity(day, batch, spans) {
 
 function validChange({ key, value, mutationId, baseRevision }, docs, daily, vocabulary) {
   if (!text(key, 180) || !uid(mutationId) || !positive(baseRevision)) return false;
+  if (validExtended(key, value)) return true;
   const [type, id, step, index, ...rest] = key.split(':');
   if (rest.length || !id) return false;
   if (type === 'active') return index === undefined && validActivity(id, step, value);
+  // Durable per-account tombstone, including build-time cards. Never deletes review logs.
+  if (type === 'archive') return step === undefined && cardId(id) && (value === null ||
+    (fields(value, ['word', 'source']) && validWord(value.word) && text(value.source, 160) && !!value.source.trim()));
   if (type === 'week') return step === undefined && docs.some(d => d.subject === id && d.week === value && positive(value));
   if (type === 'resume') {
     // Accept legacy resume:<subject> and bind new bookmarks to the document's week.
     return index === undefined && fields(value, ['docId', 'step', 'at']) && text(value.at, 300)
       && docs.some(d => d.subject === id && d.id === value.docId && d.week
-        && (step === undefined || step === String(d.week)) && validStep(d, value.step));
+        && (step === undefined || step === String(d.week) ||
+          (Number.isInteger(d.originalWeek) && step === String(d.originalWeek))) && validStep(d, value.step));
   }
   const doc = docs.find(d => d.id === id);
   const isDaily = source => daily.some(d => d.id === source);
@@ -67,18 +86,14 @@ function validChange({ key, value, mutationId, baseRevision }, docs, daily, voca
       && (answered === total ? next === null : text(next, 160) && !!next.trim());
   }
   if (type === 'word' || type === 'dictation') {
-    const personal = id === 'personal' || id === 'transcript' || (id.startsWith('tr-') && uid(id.slice(3)));
+    const personal = id === 'personal' || id === 'grammar' || id === 'transcript' || (id.startsWith('tr-') && uid(id.slice(3)));
     if (index !== undefined || !uid(step) || (!personal && id !== 'dictation' && doc?.subject !== 'english' && !isDaily(id))) return false;
     if (value === null) return true;
     if (type === 'dictation') {
       return fields(value, ['attempt', 'answer', 'corrected']) && text(value.attempt, 1200)
         && text(value.answer, 1200) && !!value.answer.trim() && typeof value.corrected === 'boolean';
     }
-    return fields(value, ['term', 'pos', 'meaningVi', 'example', 'ipa', 'wordFamily', 'plain', 'pattern', 'exampleVi'])
-      && (value.pos === undefined || isWordType(value.pos))
-      && text(value.term, 160) && !!value.term.trim() && text(value.meaningVi, 600) && !!value.meaningVi.trim()
-      && text(value.plain ?? '', 300) && text(value.pattern ?? '', 300)
-      && Object.values(value).every(v => text(v, 1200)) && (!value.exampleVi || !!value.example?.trim());
+    return validWord(value);
   }
   if (!doc || !step || !validStep(doc, step)) return false;
   if (type === 'star') return /^[123]$/.test(index) && typeof value === 'boolean';
@@ -107,10 +122,13 @@ function validChange({ key, value, mutationId, baseRevision }, docs, daily, voca
 const row = ({ item, content, revision, updated }) => ({ key: item, value: JSON.parse(content), revision, updated });
 const invalid = () => Response.json({ error: 'Dữ liệu không hợp lệ.' }, { status: 400 });
 
-export async function progress(action, data, { owner, query, docs, daily = [], vocabulary = [], onSave }) {
-  if (!data || !owner) return invalid();
+export async function accountScope(owner) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`studyhub:${owner}`));
-  const scope = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+  return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+}
+export async function progress(action, data, { owner, query, docs, daily = [], vocabulary = [], onSave, strictCards = false }) {
+  if (!data || !owner) return invalid();
+  const scope = await accountScope(owner);
   if (action === 'progress') {
     const after = data.after ?? '';
     if (!text(after, 180)) return invalid();
@@ -120,8 +138,23 @@ export async function progress(action, data, { owner, query, docs, daily = [], v
     return Response.json({ scope, rows, next: list.length > 100 ? rows.at(-1).key : null });
   }
   if (data.scope !== scope) return Response.json({ error: 'Tài khoản đã thay đổi.' }, { status: 403 });
+  if (strictCards && typeof data.key === 'string' && data.key.startsWith('word:') && data.value !== null) {
+    const fields = cardErrors(data.value, data.key.split(':')[1]);
+    if (Object.keys(fields).length) return Response.json({ error: 'Thẻ chưa đủ metadata.', key: data.key,
+      term: typeof data.value?.term === 'string' ? data.value.term.slice(0, 160) : '', fields }, { status: 400 });
+  }
   if (!validChange(data, docs, daily, vocabulary)) return invalid();
   const { key, value, mutationId, baseRevision } = data;
+  if (key.startsWith('word:') && value && baseRevision > 0) {
+    const [existing] = await query('SELECT content FROM learning_progress WHERE owner=? AND item=?', owner, key);
+    const old = existing && JSON.parse(existing.content);
+    if (old?.cardId && old.cardId !== value.cardId) return Response.json({ error: 'Không được đổi ID ôn tập.',
+      key, term: value.term, fields: { cardId: 'Giữ nguyên ID của thẻ và lịch sử ôn.' } }, { status: 400 });
+  }
+  if (key.startsWith('review:')) {
+    const [archived] = await query('SELECT content FROM learning_progress WHERE owner=? AND item=?', owner, `archive:${key.slice(7)}`);
+    if (archived && JSON.parse(archived.content)) return Response.json({ key, error: 'archived' }, { status: 409 });
+  }
   const params = [JSON.stringify(value), mutationId, Date.now(), owner, key];
   const review = key.startsWith('review:');
   // Count first ratings in the same insert, even if two devices use the last

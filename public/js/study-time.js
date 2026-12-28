@@ -1,4 +1,5 @@
 import { dayKey } from './common.js';
+import { qualifiesStudyDay } from './streak.js';
 
 const idle = 90_000;
 const dayStart = day => Date.parse(`${day}T00:00:00+07:00`) / 1000;
@@ -8,6 +9,7 @@ const dayStart = day => Date.parse(`${day}T00:00:00+07:00`) / 1000;
 export function studyClock(store) {
   let previous, key, midnight, pending;
   let spans = [];
+  const earned = new Set();
 
   function save() {
     if (!pending) return;
@@ -19,6 +21,9 @@ export function studyClock(store) {
   function pause() {
     previous = null;
     save();
+    // Enqueue the confirmed tail before flushing: visibility/pagehide may freeze
+    // the page before the store's normal debounce has had a chance to run.
+    store.flush?.();
   }
 
   function append(from, to, subject) {
@@ -40,6 +45,18 @@ export function studyClock(store) {
         spans.push([start, end, subject]);
       }
       pending ??= setTimeout(save, 30_000);
+      const day = dayKey(midnight * 1000);
+      if (!earned.has(day)) {
+        const confirmed = store.entries('active').filter(row => row.key !== key && row.key.split(':')[1] === day)
+          .flatMap(row => row.value);
+        if (qualifiesStudyDay(sumStudyTime([...confirmed, ...spans]).total)) {
+          earned.add(day);
+          // Persist the milestone immediately rather than showing a transient
+          // locally-earned streak for up to another thirty seconds.
+          save();
+          store.flush?.();
+        }
+      }
       from = midnight + end;
     }
   }

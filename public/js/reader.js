@@ -203,7 +203,7 @@ export async function reader(ctx, id, params) {
   if (!res.ok) throw Error('Không tải được bài học.');
   const content = await res.json();
   if (signal.aborted) return;
-  const previous = readingPosition(store, doc.subject, doc.week)?.value;
+  const previous = readingPosition(store, doc.subject, doc.week, docs)?.value;
   const preferred = params.get('step') || (previous?.docId === id ? previous.step : null);
   const step = doc.steps.find(s => s.id === preferred) || doc.steps[0];
   const key = stepKey(doc, step.id);
@@ -224,7 +224,7 @@ export async function reader(ctx, id, params) {
   const dictation = ctx.daily.find(d => d.id === content.dictation);
   const backTo = !doc.week && previous && docs.find(d => d.id === previous.docId);
   const crumb = [subjects[doc.subject], weekLabel(doc), labels[doc.kind]].filter(Boolean).join(' · ');
-  document.title = `${doc.title} · Bum Study Hub`;
+  document.title = `${doc.title} · Study Hub`;
   main.innerHTML = `<div class="reader-head">
     <a href="${home}" class="text-link">${icon('arrow-left')}${esc(crumb)}</a>
     <div class="timer">${icon('timer')}<strong id="countdown"></strong>

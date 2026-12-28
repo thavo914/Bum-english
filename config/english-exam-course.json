@@ -1,0 +1,2221 @@
+{
+  "id": "english-exam-2026-12",
+  "starts": "2026-12-28",
+  "ends": "2027-01-22",
+  "numbering": "from-one-v1",
+  "defaultWeek": 1,
+  "weeks": [
+    {
+      "week": 1,
+      "originalWeek": 7,
+      "title": "City Life, Traffic & Connectors"
+    },
+    {
+      "week": 2,
+      "originalWeek": 8,
+      "title": "Environment, Energy & Passive Voice"
+    },
+    {
+      "week": 3,
+      "originalWeek": 9,
+      "title": "Travel, Stories & Reported Speech"
+    },
+    {
+      "week": 4,
+      "originalWeek": 10,
+      "title": "Full Exam Sprint – Tổng ôn đề thật"
+    }
+  ],
+  "days": [
+    {
+      "session": "1.1",
+      "originalSession": "7.1",
+      "date": "2026-12-28",
+      "knowledgeFile": "english/lessons/week-07-city-traffic-connectors/day-01/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-07-city-traffic-connectors/day-01/02-exercises.md",
+      "cards": [
+        {
+          "term": "avoid",
+          "ref": "ct24:3",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:3",
+            "exampleVi": "Để tránh tai nạn giao thông, mọi người nên lái xe cẩn thận.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.1",
+            "date": "2026-12-28",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 3,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "traffic accidents",
+          "ref": "ct24:3",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:3",
+            "exampleVi": "Để tránh tai nạn giao thông, mọi người nên lái xe cẩn thận.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.1",
+            "date": "2026-12-28",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 3,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "regularly",
+          "ref": "ct24:6",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:6",
+            "exampleVi": "Tập thể dục đều đặn rất tốt vì giúp chúng ta có sức khỏe tốt.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.1",
+            "date": "2026-12-28",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 6,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "communication",
+          "ref": "ct24:w1",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:w1",
+            "exampleVi": "Bố mẹ anh ấy chưa liên lạc được với anh ấy.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.1",
+            "date": "2026-12-28",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 1,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Although vs despite",
+          "ref": "ct24:w5",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct24:w5",
+            "exampleVi": "Mặc dù trời rất nóng vào buổi trưa, các công nhân vẫn tiếp tục làm việc.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.1",
+            "date": "2026-12-28",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 5,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "It is + adjective + to V",
+          "ref": "ct24:6",
+          "kind": "structure",
+          "source": {
+            "ref": "ct24:6",
+            "exampleVi": "Tập thể dục đều đặn rất tốt vì giúp chúng ta có sức khỏe tốt.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.1",
+            "date": "2026-12-28",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 6,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct25:6",
+        "ct24:3",
+        "ct24:6",
+        "ct24:1",
+        "ct24:4"
+      ],
+      "written": [
+        "ct24:w1",
+        "ct24:w5",
+        "ct24:w11"
+      ],
+      "p3": [
+        "ct25:14",
+        "ct25:15"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "1.2",
+      "originalSession": "7.2",
+      "date": "2026-12-29",
+      "knowledgeFile": "english/lessons/week-07-city-traffic-connectors/day-02/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-07-city-traffic-connectors/day-02/02-exercises.md",
+      "cards": [
+        {
+          "term": "jogging",
+          "ref": "ct24:5",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:5",
+            "exampleVi": "Người cao tuổi trong thị trấn thích chạy bộ buổi sáng để khỏe mạnh.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.2",
+            "date": "2026-12-29",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "instead of",
+          "ref": "ct24:14",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:14",
+            "exampleVi": "Giờ cậu ấy đi học bằng xe đạp điện thay vì đi bộ.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.2",
+            "date": "2026-12-29",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 14,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "beautifully",
+          "ref": "ct24:w2",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:w2",
+            "exampleVi": "Ban nhạc yêu thích của tôi đã biểu diễn rất hay tại buổi hòa nhạc.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.2",
+            "date": "2026-12-29",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 2,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "differently",
+          "ref": "ct25:w1",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:w1",
+            "exampleVi": "Họ nghĩ khác nhau nên không đồng ý với nhau.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.2",
+            "date": "2026-12-29",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 1,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Preposition + V-ing",
+          "ref": "ct24:14",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct24:14",
+            "exampleVi": "Giờ cậu ấy đi học bằng xe đạp điện thay vì đi bộ.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.2",
+            "date": "2026-12-29",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 14,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Prefer + activity + time + purpose",
+          "ref": "ct24:5",
+          "kind": "structure",
+          "source": {
+            "ref": "ct24:5",
+            "exampleVi": "Người cao tuổi trong thị trấn thích chạy bộ buổi sáng để khỏe mạnh.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.2",
+            "date": "2026-12-29",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct24:5",
+        "ct24:14",
+        "ct25:8",
+        "ct25:10",
+        "ct25:4"
+      ],
+      "written": [
+        "ct24:w2",
+        "ct24:w3",
+        "ct25:w1"
+      ],
+      "p3": [
+        "hcm25:1",
+        "hcm25:2"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "1.3",
+      "originalSession": "7.3",
+      "date": "2026-12-30",
+      "knowledgeFile": "english/lessons/week-07-city-traffic-connectors/day-03/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-07-city-traffic-connectors/day-03/02-exercises.md",
+      "cards": [
+        {
+          "term": "public transportation",
+          "ref": "hn25:10",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn25:10",
+            "exampleVi": "Nếu chi phí giao thông công cộng giảm, nhiều người sẽ sử dụng thường xuyên.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.3",
+            "date": "2026-12-30",
+            "exam": "Hà Nội 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2025-co-dap-an-va-loi-giai-chi-tiet-1749456692.md",
+            "question": 10,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "enough sleep",
+          "ref": "ct25:3",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:3",
+            "exampleVi": "Nếu ngủ đủ, bạn sẽ cảm thấy tốt hơn.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.3",
+            "date": "2026-12-30",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 3,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "confident",
+          "ref": "ct25:w4",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:w4",
+            "exampleVi": "Thanh thiếu niên tự tin về tương lai nhờ khả năng tiếng Anh lưu loát.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.3",
+            "date": "2026-12-30",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 4,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "garbage",
+          "ref": "ct25:w7",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:w7",
+            "exampleVi": "Hãy bỏ rác vào thùng nếu không trường chúng ta sẽ không sạch.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.3",
+            "date": "2026-12-30",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 7,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "First vs second conditional",
+          "ref": "ct24:w8",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct24:w8",
+            "exampleVi": "Nếu Minh biết chơi ghi-ta, cậu ấy có thể tham gia cuộc thi này.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.3",
+            "date": "2026-12-30",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 8,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "If + present, will + verb",
+          "ref": "ct25:3",
+          "kind": "structure",
+          "source": {
+            "ref": "ct25:3",
+            "exampleVi": "Nếu ngủ đủ, bạn sẽ cảm thấy tốt hơn.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.3",
+            "date": "2026-12-30",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 3,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "hn25:10",
+        "ct25:3",
+        "ct24:12",
+        "ct25:11",
+        "hcm25:7"
+      ],
+      "written": [
+        "ct25:w4",
+        "ct25:w7",
+        "ct24:w8"
+      ],
+      "p3": [
+        "hn25:17",
+        "hn25:18"
+      ],
+      "anchor1": null,
+      "anchor3": "hn25:17",
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "1.4",
+      "originalSession": "7.4",
+      "date": "2026-12-31",
+      "knowledgeFile": "english/lessons/week-07-city-traffic-connectors/day-04/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-07-city-traffic-connectors/day-04/02-exercises.md",
+      "cards": [
+        {
+          "term": "migrate",
+          "ref": "ct24:24",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:24",
+            "exampleVi": "Tất cả chúng đều di cư.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.4",
+            "date": "2026-12-31",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 24,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "journey",
+          "ref": "ct24:24",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:24",
+            "exampleVi": "Một thử thách khác là tìm đủ thức ăn và nước trong hành trình.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.4",
+            "date": "2026-12-31",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 24,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "survive",
+          "ref": "ct24:28",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:28",
+            "exampleVi": "Bằng cách đi theo nhóm, động vật di cư có thể sống sót qua những hành trình phi thường.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.4",
+            "date": "2026-12-31",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 28,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "traffic jams",
+          "ref": "ct25:w11",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:w11",
+            "exampleVi": "Thay vì đi xe máy, nhiều người nên đi làm bằng xe buýt để giảm tắc đường.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.4",
+            "date": "2026-12-31",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 11,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Can + base verb",
+          "ref": "ct24:28",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct24:28",
+            "exampleVi": "Bằng cách đi theo nhóm, động vật di cư có thể sống sót qua những hành trình phi thường.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.4",
+            "date": "2026-12-31",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 28,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "By + V-ing, S + can + V",
+          "ref": "ct24:28",
+          "kind": "structure",
+          "source": {
+            "ref": "ct24:28",
+            "exampleVi": "Bằng cách đi theo nhóm, động vật di cư có thể sống sót qua những hành trình phi thường.",
+            "courseId": "english-exam-2026-12",
+            "day": "1.4",
+            "date": "2026-12-31",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 28,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct24:24",
+        "ct24:25",
+        "ct24:26",
+        "ct24:27",
+        "ct24:28"
+      ],
+      "written": [
+        "ct25:w3",
+        "ct24:w9",
+        "ct25:w11"
+      ],
+      "p3": [
+        "ct25:16",
+        "ct25:17",
+        "ct25:18"
+      ],
+      "anchor1": "ct24:24",
+      "anchor3": "ct25:16",
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "1.5",
+      "originalSession": "7.5",
+      "date": "2027-01-01",
+      "knowledgeFile": "english/lessons/week-07-city-traffic-connectors/day-05/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-07-city-traffic-connectors/day-05/02-exercises.md",
+      "cards": [],
+      "p1": [
+        "hcm25:1",
+        "hcm25:3",
+        "ct25:6",
+        "ct24:3",
+        "ct25:3",
+        "ct24:12",
+        "ct25:14",
+        "ct25:11"
+      ],
+      "written": [
+        "ct24:w1",
+        "ct25:w1",
+        "ct24:w5",
+        "ct25:w7"
+      ],
+      "p3": [],
+      "rematch": null
+    },
+    {
+      "session": "2.1",
+      "originalSession": "8.1",
+      "date": "2027-01-04",
+      "knowledgeFile": "english/lessons/week-08-environment-energy-passive/day-01/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-08-environment-energy-passive/day-01/02-exercises.md",
+      "cards": [
+        {
+          "term": "turn off",
+          "ref": "ct26:2",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:2",
+            "exampleVi": "Nhớ tắt đèn và quạt khi chúng ta không dùng.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.1",
+            "date": "2027-01-04",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 2,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "houses",
+          "ref": "hue23:42",
+          "kind": "vocab",
+          "source": {
+            "ref": "hue23:42",
+            "exampleVi": "Trong năm 2025, hơn 1.000 ngôi nhà mới sẽ được xây cho người nghèo ở khu vực này.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.1",
+            "date": "2027-01-04",
+            "exam": "Thừa Thiên Huế 2023",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thua-thien-hue-2023-co-dap-an-va-loi-giai-chi-tiet-1716955522.md",
+            "question": 42,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "damaging",
+          "ref": "hcm25:w34",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w34",
+            "exampleVi": "Biến đổi khí hậu đã gây ra những cơn bão gây thiệt hại trên toàn thế giới.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.1",
+            "date": "2027-01-04",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 34,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "community",
+          "ref": "ct26:11",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:11",
+            "exampleVi": "Hai người bạn đang thảo luận cách giúp cộng đồng địa phương.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.1",
+            "date": "2027-01-04",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 11,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Passive: be + past participle",
+          "ref": "ct24:w6",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct24:w6",
+            "exampleVi": "Một chiếc xe đạp mới đã được Daisy mua Chủ nhật tuần trước.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.1",
+            "date": "2027-01-04",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 6,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Remember to + verb",
+          "ref": "ct26:2",
+          "kind": "structure",
+          "source": {
+            "ref": "ct26:2",
+            "exampleVi": "Nhớ tắt đèn và quạt khi chúng ta không dùng.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.1",
+            "date": "2027-01-04",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 2,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct24:19",
+        "hue23:42",
+        "ct26:2",
+        "ct26:11",
+        "ct26:8"
+      ],
+      "written": [
+        "hcm25:w34",
+        "ct24:w6",
+        "ct26:w7"
+      ],
+      "p3": [
+        "hn26:35",
+        "hn26:36"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "2.2",
+      "originalSession": "8.2",
+      "date": "2027-01-05",
+      "knowledgeFile": "english/lessons/week-08-environment-energy-passive/day-02/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-08-environment-energy-passive/day-02/02-exercises.md",
+      "cards": [
+        {
+          "term": "look for",
+          "ref": "ct25:7",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:7",
+            "exampleVi": "Bạn nên tìm sách để đọc và có thêm ý tưởng về dự án.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.2",
+            "date": "2027-01-05",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 7,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "provide",
+          "ref": "ct25:2",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:2",
+            "exampleVi": "Tổ chức từ thiện này cung cấp bữa ăn miễn phí cho người cao tuổi.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.2",
+            "date": "2027-01-05",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 2,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "natural",
+          "ref": "ct26:w3",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:w3",
+            "exampleVi": "Vịnh Hạ Long là kỳ quan thiên nhiên ở Việt Nam.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.2",
+            "date": "2027-01-05",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 3,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "scientists",
+          "ref": "hcm25:w33",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w33",
+            "exampleVi": "Các học sinh có cuộc gặp bổ ích với những nhà khoa học hàng đầu về bảo tồn.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.2",
+            "date": "2027-01-05",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 33,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Should + base verb",
+          "ref": "ct25:7",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct25:7",
+            "exampleVi": "Bạn nên tìm sách để đọc và có thêm ý tưởng về dự án.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.2",
+            "date": "2027-01-05",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 7,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Provide + thing + for + person",
+          "ref": "ct25:2",
+          "kind": "structure",
+          "source": {
+            "ref": "ct25:2",
+            "exampleVi": "Tổ chức từ thiện này cung cấp bữa ăn miễn phí cho người cao tuổi.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.2",
+            "date": "2027-01-05",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 2,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct25:7",
+        "ct25:2",
+        "hn26:16",
+        "hn26:18",
+        "hcm26:7"
+      ],
+      "written": [
+        "ct26:w2",
+        "ct26:w3",
+        "hcm25:w33"
+      ],
+      "p3": [
+        "hue26:43",
+        "hue26:44"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "2.3",
+      "originalSession": "8.3",
+      "date": "2027-01-06",
+      "knowledgeFile": "english/lessons/week-08-environment-energy-passive/day-03/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-08-environment-energy-passive/day-03/02-exercises.md",
+      "cards": [
+        {
+          "term": "leftover food",
+          "ref": "hn26:15",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn26:15",
+            "exampleVi": "Học sinh trường Sentosa đề nghị dùng thức ăn thừa từ căn tin để làm khí sinh học.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.3",
+            "date": "2027-01-06",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 15,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "communicate",
+          "ref": "ct26:w4",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:w4",
+            "exampleVi": "Chị tôi có thể giao tiếp tốt với du khách nước ngoài.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.3",
+            "date": "2027-01-06",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 4,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "garbage",
+          "ref": "ct26:10",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:10",
+            "exampleVi": "Jack, bạn giúp mình mang rác ra ngoài được không?",
+            "courseId": "english-exam-2026-12",
+            "day": "2.3",
+            "date": "2027-01-06",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 10,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "hard-working",
+          "ref": "ct25:w5",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:w5",
+            "exampleVi": "Ted chăm chỉ nên đạt điểm cao.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.3",
+            "date": "2027-01-06",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 5,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Suggest + V-ing",
+          "ref": "ct25:w8",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct25:w8",
+            "exampleVi": "Lan đề nghị tập thể dục đều đặn để khỏe mạnh.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.3",
+            "date": "2027-01-06",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 8,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Because + reason, result",
+          "ref": "ct25:w5",
+          "kind": "structure",
+          "source": {
+            "ref": "ct25:w5",
+            "exampleVi": "Vì Ted chăm chỉ nên cậu ấy đạt điểm cao.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.3",
+            "date": "2027-01-06",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 5,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "hn26:15",
+        "ct26:6",
+        "hue26:20",
+        "ct26:10",
+        "ct25:4"
+      ],
+      "written": [
+        "ct26:w4",
+        "ct25:w8",
+        "ct25:w5"
+      ],
+      "p3": [
+        "hn26:25",
+        "hn26:26"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "2.4",
+      "originalSession": "8.4",
+      "date": "2027-01-07",
+      "knowledgeFile": "english/lessons/week-08-environment-energy-passive/day-04/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-08-environment-energy-passive/day-04/02-exercises.md",
+      "cards": [
+        {
+          "term": "collaborate",
+          "ref": "hn26:11",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn26:11",
+            "exampleVi": "Họ thường phải cộng tác, chia sẻ thông tin và cùng giải quyết vấn đề.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.4",
+            "date": "2027-01-07",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 11,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "skills",
+          "ref": "hn26:9",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn26:9",
+            "exampleVi": "Để xây dựng tương lai thành công, thiếu niên nên phát triển kỹ năng hữu ích, giữ sự tò mò và sẵn sàng với thay đổi thị trường việc làm.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.4",
+            "date": "2027-01-07",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 9,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "reusable",
+          "ref": "hn26:7",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn26:7",
+            "exampleVi": "Hãy mang bình nước tái sử dụng thay vì mua các chai nhựa.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.4",
+            "date": "2027-01-07",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 7,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "cut down on",
+          "ref": "hn26:8",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn26:8",
+            "exampleVi": "Hãy cố giảm rác nhựa bằng cách dùng lại túi và hộp khi có thể.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.4",
+            "date": "2027-01-07",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 8,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Adverb describes a verb",
+          "ref": "ct26:w5",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct26:w5",
+            "exampleVi": "Mặc dù mưa to, John vẫn đến lớp đúng giờ.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.4",
+            "date": "2027-01-07",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 5,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Try to + verb + by V-ing",
+          "ref": "hn26:8",
+          "kind": "structure",
+          "source": {
+            "ref": "hn26:8",
+            "exampleVi": "Hãy cố giảm rác nhựa bằng cách dùng lại túi và hộp khi có thể.",
+            "courseId": "english-exam-2026-12",
+            "day": "2.4",
+            "date": "2027-01-07",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 8,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "hn26:9",
+        "hn26:10",
+        "hn26:11",
+        "hn26:12",
+        "hn26:13"
+      ],
+      "written": [
+        "hcm26:w31",
+        "ct25:w9",
+        "ct26:w5"
+      ],
+      "p3": [
+        "hn26:5",
+        "hn26:6",
+        "hn26:7",
+        "hn26:8"
+      ],
+      "anchor1": "hn26:9",
+      "anchor3": "hn26:5",
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "2.5",
+      "originalSession": "8.5",
+      "date": "2027-01-08",
+      "knowledgeFile": "english/lessons/week-08-environment-energy-passive/day-05/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-08-environment-energy-passive/day-05/02-exercises.md",
+      "cards": [],
+      "p1": [
+        "hue26:43",
+        "hcm25:4",
+        "ct26:2",
+        "hue23:42",
+        "hn26:16",
+        "ct26:6",
+        "hn26:36",
+        "hn26:18"
+      ],
+      "written": [
+        "ct26:w2",
+        "hcm25:w34",
+        "ct24:w6",
+        "ct25:w8"
+      ],
+      "p3": [],
+      "rematch": null
+    },
+    {
+      "session": "3.1",
+      "originalSession": "9.1",
+      "date": "2027-01-11",
+      "knowledgeFile": "english/lessons/week-09-travel-stories-reported/day-01/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-09-travel-stories-reported/day-01/02-exercises.md",
+      "cards": [
+        {
+          "term": "vacation",
+          "ref": "ct24:w7",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:w7",
+            "exampleVi": "Tôi sẽ đi nghỉ ở Sa Pa.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.1",
+            "date": "2027-01-11",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 7,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "festival",
+          "ref": "ct25:22",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:22",
+            "exampleVi": "Bạn có tham gia Lễ hội đèn lồng khi đến Hội An không?",
+            "courseId": "english-exam-2026-12",
+            "day": "3.1",
+            "date": "2027-01-11",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 22,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "visitors",
+          "ref": "ct24:w4",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:w4",
+            "exampleVi": "Năm ngoái, nhiều du khách quyết định ở homestay và tìm hiểu lối sống của dân làng.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.1",
+            "date": "2027-01-11",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 4,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "truth",
+          "ref": "ct26:w8",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:w8",
+            "exampleVi": "Bạn sẽ nói sự thật với Daisy khi gặp cô ấy chứ?",
+            "courseId": "english-exam-2026-12",
+            "day": "3.1",
+            "date": "2027-01-11",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 8,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Reported speech: pronouns and tense",
+          "ref": "ct24:w7",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct24:w7",
+            "exampleVi": "Cô ấy nói rằng cô ấy sẽ đi nghỉ ở Sa Pa.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.1",
+            "date": "2027-01-11",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 7,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Ask + person + if + clause",
+          "ref": "ct26:w8",
+          "kind": "structure",
+          "source": {
+            "ref": "ct26:w8",
+            "exampleVi": "Maria hỏi Tom liệu anh ấy sẽ nói sự thật với Daisy khi gặp cô ấy không.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.1",
+            "date": "2027-01-11",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 8,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "hue26:21",
+        "hue26:22",
+        "ct25:22",
+        "ct25:10",
+        "hcm25:6"
+      ],
+      "written": [
+        "ct24:w4",
+        "ct24:w7",
+        "ct26:w8"
+      ],
+      "p3": [
+        "ct26:12",
+        "ct26:13"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "3.2",
+      "originalSession": "9.2",
+      "date": "2027-01-12",
+      "knowledgeFile": "english/lessons/week-09-travel-stories-reported/day-02/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-09-travel-stories-reported/day-02/02-exercises.md",
+      "cards": [
+        {
+          "term": "arrived",
+          "ref": "ct26:5",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:5",
+            "exampleVi": "Khi tôi về nhà hôm qua, mẹ tôi đang nấu bữa tối.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.2",
+            "date": "2027-01-12",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "designer",
+          "ref": "ct26:w1",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct26:w1",
+            "exampleVi": "Cậu bé này muốn trở thành nhà thiết kế phần mềm.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.2",
+            "date": "2027-01-12",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 1,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "exhibition",
+          "ref": "hcm26:w32",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:w32",
+            "exampleVi": "Triển lãm trực tuyến đã diễn ra từ ngày 19 tháng 5 năm 2026.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.2",
+            "date": "2027-01-12",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 32,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "explorers",
+          "ref": "hcm26:w34",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:w34",
+            "exampleVi": "Trong thế kỷ 19, nhiều nhà thám hiểm có những khám phá lớn làm thay đổi tri thức thế giới.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.2",
+            "date": "2027-01-12",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 34,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "Past continuous vs past simple",
+          "ref": "ct26:5",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct26:5",
+            "exampleVi": "Khi tôi về nhà hôm qua, mẹ tôi đang nấu bữa tối.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.2",
+            "date": "2027-01-12",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "When + past event, ongoing action",
+          "ref": "ct26:5",
+          "kind": "structure",
+          "source": {
+            "ref": "ct26:5",
+            "exampleVi": "Khi tôi về nhà hôm qua, mẹ tôi đang nấu bữa tối.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.2",
+            "date": "2027-01-12",
+            "exam": "Cần Thơ · tệp 2026, đầu đề ghi 2025–2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2026-co-dap-an-va-loi-giai-chi-tiet-1782877084.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct25:9",
+        "ct26:5",
+        "hue23:39",
+        "hue26:35",
+        "ct26:8"
+      ],
+      "written": [
+        "ct26:w1",
+        "hcm26:w32",
+        "hcm26:w34"
+      ],
+      "p3": [
+        "hn26:1",
+        "hn26:2"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "3.3",
+      "originalSession": "9.3",
+      "date": "2027-01-13",
+      "knowledgeFile": "english/lessons/week-09-travel-stories-reported/day-03/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-09-travel-stories-reported/day-03/02-exercises.md",
+      "cards": [
+        {
+          "term": "experienced",
+          "ref": "ct25:1",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct25:1",
+            "exampleVi": "Giáo viên đang dạy tiếng Anh cho chúng tôi rất có kinh nghiệm.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.3",
+            "date": "2027-01-13",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 1,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "museums",
+          "ref": "hcm25:10",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:10",
+            "exampleVi": "Tôi thích một thị trấn hoặc thành phố có đường phố yên tĩnh và nhiều bảo tàng.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.3",
+            "date": "2027-01-13",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 10,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "attraction",
+          "ref": "hcm25:w29",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w29",
+            "exampleVi": "Công viên giải trí là điểm thu hút trẻ em vào mùa hè.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.3",
+            "date": "2027-01-13",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 29,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "tourist destinations",
+          "ref": "ct24:w12",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:w12",
+            "exampleVi": "Cần Thơ, thành phố trung tâm của vùng Mekong, được biết đến là một trong các điểm du lịch nổi tiếng.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.3",
+            "date": "2027-01-13",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 12,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Who vs which/that",
+          "ref": "ct25:1",
+          "kind": "grammar",
+          "source": {
+            "ref": "ct25:1",
+            "exampleVi": "Giáo viên đang dạy tiếng Anh cho chúng tôi rất có kinh nghiệm.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.3",
+            "date": "2027-01-13",
+            "exam": "Cần Thơ 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2025-co-dap-an-va-loi-giai-chi-tiet-1749288858.md",
+            "question": 1,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Noun + that + description",
+          "ref": "hcm25:10",
+          "kind": "structure",
+          "source": {
+            "ref": "hcm25:10",
+            "exampleVi": "Tôi thích một thị trấn hoặc thành phố có đường phố yên tĩnh và nhiều bảo tàng.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.3",
+            "date": "2027-01-13",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 10,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "ct25:1",
+        "ct25:21",
+        "hcm25:10",
+        "ct24:2",
+        "hcm26:7"
+      ],
+      "written": [
+        "hcm25:w29",
+        "ct24:w12",
+        "ct25:w10"
+      ],
+      "p3": [
+        "hcm25:15",
+        "hcm25:16"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "3.4",
+      "originalSession": "9.4",
+      "date": "2027-01-14",
+      "knowledgeFile": "english/lessons/week-09-travel-stories-reported/day-04/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-09-travel-stories-reported/day-04/02-exercises.md",
+      "cards": [
+        {
+          "term": "hike",
+          "ref": "hcm26:27",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:27",
+            "exampleVi": "Cliff Trail – Chuyến đi bộ đường dài để đời.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.4",
+            "date": "2027-01-14",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 27,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "summit",
+          "ref": "hcm26:27",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:27",
+            "exampleVi": "Chúng tôi xuất phát lúc 10 giờ sáng, lên đỉnh khoảng 3 giờ chiều và dừng lại ngắm Vermont thật lâu.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.4",
+            "date": "2027-01-14",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 27,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "guide",
+          "ref": "hcm26:27",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:27",
+            "exampleVi": "Tôi đang đi bộ đường dài với một hướng dẫn viên địa phương.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.4",
+            "date": "2027-01-14",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 27,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "global",
+          "ref": "hcm26:w29",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:w29",
+            "exampleVi": "Thế giới đang trở thành một ngôi làng toàn cầu nhờ công nghệ truyền thông.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.4",
+            "date": "2027-01-14",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 29,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "Make + person + base verb",
+          "ref": "hcm26:17",
+          "kind": "grammar",
+          "source": {
+            "ref": "hcm26:17",
+            "exampleVi": "Deepfake là hình ảnh, video hoặc bản ghi âm bị chỉnh sửa khiến một người trông như nói hay làm điều họ chưa từng nói hay làm.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.4",
+            "date": "2027-01-14",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 17,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "Thanks to + noun, result",
+          "ref": "hcm26:w29",
+          "kind": "structure",
+          "source": {
+            "ref": "hcm26:w29",
+            "exampleVi": "Thế giới đang trở thành một ngôi làng toàn cầu nhờ công nghệ truyền thông.",
+            "courseId": "english-exam-2026-12",
+            "day": "3.4",
+            "date": "2027-01-14",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 29,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        }
+      ],
+      "p1": [
+        "hcm26:23",
+        "hcm26:24",
+        "hcm26:25",
+        "hcm26:27",
+        "hcm26:28"
+      ],
+      "written": [
+        "hcm26:w29",
+        "ct26:w9",
+        "ct26:w10"
+      ],
+      "p3": [
+        "hcm26:17",
+        "hcm26:18",
+        "hcm26:19"
+      ],
+      "anchor1": "hcm26:27",
+      "anchor3": "hcm26:17",
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "3.5",
+      "originalSession": "9.5",
+      "date": "2027-01-15",
+      "knowledgeFile": "english/lessons/week-09-travel-stories-reported/day-05/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-09-travel-stories-reported/day-05/02-exercises.md",
+      "cards": [],
+      "p1": [
+        "hcm26:1",
+        "hn26:1",
+        "hue26:21",
+        "ct25:9",
+        "ct25:1",
+        "ct25:21",
+        "hcm25:15",
+        "hue26:35"
+      ],
+      "written": [
+        "ct26:w1",
+        "hcm26:w32",
+        "ct24:w7",
+        "ct26:w8"
+      ],
+      "p3": [],
+      "rematch": null
+    },
+    {
+      "session": "4.1",
+      "originalSession": "10.1",
+      "date": "2027-01-18",
+      "knowledgeFile": "english/lessons/week-10-full-exam-sprint/day-01/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-10-full-exam-sprint/day-01/02-exercises.md",
+      "cards": [
+        {
+          "term": "interesting",
+          "ref": "hn26:18",
+          "kind": "vocab",
+          "source": {
+            "ref": "hn26:18",
+            "exampleVi": "Cuối tuần trước, bố mua cho tôi cuốn sách thú vị về không gian ở hiệu sách gần nhà.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.1",
+            "date": "2027-01-18",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 18,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "confidently",
+          "ref": "hue26:17",
+          "kind": "vocab",
+          "source": {
+            "ref": "hue26:17",
+            "exampleVi": "Càng luyện nói tiếng Anh, bạn càng có thể nói tự tin với người nước ngoài.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.1",
+            "date": "2027-01-18",
+            "exam": "Huế 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thua-thien-hue-2026-co-dap-an-va-loi-giai-c-1779959945.md",
+            "question": 17,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "pleasant",
+          "ref": "hcm25:w30",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w30",
+            "exampleVi": "Họ vui khi chuyển đến ngôi nhà mới có môi trường xung quanh dễ chịu.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.1",
+            "date": "2027-01-18",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 30,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "metro",
+          "ref": "hcm25:w38",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w38",
+            "exampleVi": "Nếu không bắt kịp chuyến tàu điện đầu tiên, anh ấy sẽ trễ hội nghị.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.1",
+            "date": "2027-01-18",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 38,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "A/an depends on sound",
+          "ref": "hn26:18",
+          "kind": "grammar",
+          "source": {
+            "ref": "hn26:18",
+            "exampleVi": "Cuối tuần trước, bố mua cho tôi cuốn sách thú vị về không gian ở hiệu sách gần nhà.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.1",
+            "date": "2027-01-18",
+            "exam": "Hà Nội 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.md",
+            "question": 18,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "The more ..., the more ...",
+          "ref": "hue26:17",
+          "kind": "structure",
+          "source": {
+            "ref": "hue26:17",
+            "exampleVi": "Càng luyện nói tiếng Anh, bạn càng có thể nói tự tin với người nước ngoài.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.1",
+            "date": "2027-01-18",
+            "exam": "Huế 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thua-thien-hue-2026-co-dap-an-va-loi-giai-c-1779959945.md",
+            "question": 17,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "hn26:18",
+        "hn26:22",
+        "hue26:17",
+        "hue23:5",
+        "hcm25:7"
+      ],
+      "written": [
+        "hcm25:w30",
+        "ct26:w6",
+        "hcm25:w38"
+      ],
+      "p3": [
+        "hue26:10",
+        "hue26:11"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-06"
+    },
+    {
+      "session": "4.2",
+      "originalSession": "10.2",
+      "date": "2027-01-19",
+      "knowledgeFile": "english/lessons/week-10-full-exam-sprint/day-02/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-10-full-exam-sprint/day-02/02-exercises.md",
+      "cards": [
+        {
+          "term": "honest",
+          "ref": "hcm26:9",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:9",
+            "exampleVi": "Cậu ấy trung thực. Cậu ấy luôn nói thật.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.2",
+            "date": "2027-01-19",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 9,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "subtitles",
+          "ref": "hcm26:11",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:11",
+            "exampleVi": "Bạn nên xem phim tiếng Anh không phụ đề để cải thiện kỹ năng nghe.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.2",
+            "date": "2027-01-19",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 11,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "convenient",
+          "ref": "hcm26:12",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:12",
+            "exampleVi": "Robot dọn dẹp thật tiện lợi cho cuộc sống gia đình.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.2",
+            "date": "2027-01-19",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 12,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "preparing",
+          "ref": "hcm25:w31",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w31",
+            "exampleVi": "Để có đêm hội thành công, chúng tôi dành nhiều tuần chuẩn bị các tiết mục âm nhạc.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.2",
+            "date": "2027-01-19",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 31,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Spend time + V-ing",
+          "ref": "hcm25:w31",
+          "kind": "grammar",
+          "source": {
+            "ref": "hcm25:w31",
+            "exampleVi": "Để có đêm hội thành công, chúng tôi dành nhiều tuần chuẩn bị các tiết mục âm nhạc.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.2",
+            "date": "2027-01-19",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 31,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Should + action + to + purpose",
+          "ref": "hcm26:11",
+          "kind": "structure",
+          "source": {
+            "ref": "hcm26:11",
+            "exampleVi": "Bạn nên xem phim tiếng Anh không phụ đề để cải thiện kỹ năng nghe.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.2",
+            "date": "2027-01-19",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 11,
+            "section": "mcq",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        }
+      ],
+      "p1": [
+        "hcm26:9",
+        "hcm26:11",
+        "hcm26:12",
+        "hcm26:14",
+        "ct25:4"
+      ],
+      "written": [
+        "hcm25:w31",
+        "hcm25:w32",
+        "hcm26:w30"
+      ],
+      "p3": [
+        "hue23:26",
+        "hue23:27"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-08"
+    },
+    {
+      "session": "4.3",
+      "originalSession": "10.3",
+      "date": "2027-01-20",
+      "knowledgeFile": "english/lessons/week-10-full-exam-sprint/day-03/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-10-full-exam-sprint/day-03/02-exercises.md",
+      "cards": [
+        {
+          "term": "look up",
+          "ref": "hcm25:5",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:5",
+            "exampleVi": "Bạn nên tra chúng trong từ điển để biết nghĩa.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.3",
+            "date": "2027-01-20",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "look forward to",
+          "ref": "ct24:16",
+          "kind": "vocab",
+          "source": {
+            "ref": "ct24:16",
+            "exampleVi": "Học sinh đang mong được nhận thưởng cho thành tích tốt nhất trong năm học.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.3",
+            "date": "2027-01-20",
+            "exam": "Cần Thơ · tệp 2024, đầu đề ghi 2023–2024",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-can-tho-2024-co-dap-an-va-loi-giai-chi-tiet-1716802436.md",
+            "question": 16,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "provide information",
+          "ref": "hcm25:w35",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:w35",
+            "exampleVi": "Tình nguyện viên sẵn sàng cung cấp thông tin về cách đến bảo tàng.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.3",
+            "date": "2027-01-20",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 35,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "illegally",
+          "ref": "hcm26:w33",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:w33",
+            "exampleVi": "Một số nền tảng phát nhạc đã đăng các bài hát trái phép, không được cho phép.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.3",
+            "date": "2027-01-20",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 33,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "Separable phrasal verb + object pronoun",
+          "ref": "hcm25:5",
+          "kind": "grammar",
+          "source": {
+            "ref": "hcm25:5",
+            "exampleVi": "Bạn nên tra chúng trong từ điển để biết nghĩa.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.3",
+            "date": "2027-01-20",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 5,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "Provide an opportunity for somebody to V",
+          "ref": "hcm25:w36",
+          "kind": "structure",
+          "source": {
+            "ref": "hcm25:w36",
+            "exampleVi": "Chương trình hè tạo cơ hội cho người học cải thiện kỹ năng tiếng Anh.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.3",
+            "date": "2027-01-20",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 36,
+            "section": "written",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        }
+      ],
+      "p1": [
+        "hcm25:5",
+        "ct24:16",
+        "ct24:17",
+        "hn25:6",
+        "ct24:4"
+      ],
+      "written": [
+        "hcm26:w33",
+        "hcm25:w35",
+        "hcm25:w36"
+      ],
+      "p3": [
+        "hn25:29",
+        "hn25:30"
+      ],
+      "anchor1": null,
+      "anchor3": null,
+      "rematch": "ERR-07 / ERR-06"
+    },
+    {
+      "session": "4.4",
+      "originalSession": "10.4",
+      "date": "2027-01-21",
+      "knowledgeFile": "english/lessons/week-10-full-exam-sprint/day-04/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-10-full-exam-sprint/day-04/02-exercises.md",
+      "cards": [
+        {
+          "term": "team sports",
+          "ref": "hcm25:27",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:27",
+            "exampleVi": "Thể thao đồng đội dạy các bạn rằng thành công của đội phụ thuộc vào cách các cầu thủ phối hợp.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.4",
+            "date": "2027-01-21",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 27,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "relationships",
+          "ref": "hcm25:26",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm25:26",
+            "exampleVi": "Xây dựng các mối quan hệ là một lợi ích của việc chơi thể thao.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.4",
+            "date": "2027-01-21",
+            "exam": "TP.HCM 2025",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2025-co-dap-an-va-loi-giai-chi-tiet-1753840826.md",
+            "question": 26,
+            "section": "mcq",
+            "answerStatus": "Source key checked; written models editorial"
+          }
+        },
+        {
+          "term": "break the habit",
+          "ref": "hcm26:w35",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:w35",
+            "exampleVi": "Tôi đang cố bỏ thói quen thức quá khuya.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.4",
+            "date": "2027-01-21",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 35,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "eating habits",
+          "ref": "hcm26:w36",
+          "kind": "vocab",
+          "source": {
+            "ref": "hcm26:w36",
+            "exampleVi": "Thói quen ăn uống của bạn đóng vai trò quan trọng trong kiểm soát cân nặng.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.4",
+            "date": "2027-01-21",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 36,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "Mind + V-ing",
+          "ref": "hcm26:w38",
+          "kind": "grammar",
+          "source": {
+            "ref": "hcm26:w38",
+            "exampleVi": "Lucie không ngại giúp bạn làm bài tập sau giờ học.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.4",
+            "date": "2027-01-21",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 38,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        },
+        {
+          "term": "Play an important role in + noun",
+          "ref": "hcm26:w36",
+          "kind": "structure",
+          "source": {
+            "ref": "hcm26:w36",
+            "exampleVi": "Thói quen ăn uống của bạn đóng vai trò quan trọng trong kiểm soát cân nặng.",
+            "courseId": "english-exam-2026-12",
+            "day": "4.4",
+            "date": "2027-01-21",
+            "exam": "TP.HCM 2026",
+            "path": "english/exams/md/de-thi-vao-10-mon-anh-thanh-pho-ho-chi-minh-2026-co-dap-an-va-loi-1780654994.md",
+            "question": 36,
+            "section": "written",
+            "answerStatus": "Study Hub reference answer; PDF has questions only"
+          }
+        }
+      ],
+      "p1": [
+        "hcm25:23",
+        "hcm25:24",
+        "hcm25:25",
+        "hcm25:26",
+        "hcm25:27"
+      ],
+      "written": [
+        "hcm26:w35",
+        "hcm26:w36",
+        "hcm26:w38"
+      ],
+      "p3": [
+        "hn25:37",
+        "hn25:38",
+        "hn25:39",
+        "hn25:40"
+      ],
+      "anchor1": "hcm25:27",
+      "anchor3": "hn25:37",
+      "rematch": "ERR-07"
+    },
+    {
+      "session": "4.5",
+      "originalSession": "10.5",
+      "date": "2027-01-22",
+      "knowledgeFile": "english/lessons/week-10-full-exam-sprint/day-05/01-knowledge.md",
+      "exerciseFile": "english/lessons/week-10-full-exam-sprint/day-05/02-exercises.md",
+      "cards": [],
+      "p1": [
+        "hue23:26",
+        "hcm26:3",
+        "hn26:18",
+        "hcm26:9",
+        "ct24:16",
+        "ct24:17",
+        "hue26:11",
+        "hcm26:14"
+      ],
+      "written": [
+        "hcm25:w31",
+        "hcm26:w33",
+        "hcm25:w38",
+        "hcm26:w38"
+      ],
+      "p3": [],
+      "rematch": null
+    }
+  ]
+}

@@ -6,7 +6,8 @@ export const wordTypes = {
   'prep phrase': 'cụm giới từ', expression: 'cách diễn đạt',
   'n/v': 'danh từ / động từ', 'adj/v': 'tính từ / động từ', 'adj/adv': 'tính từ / trạng từ',
   prep: 'giới từ', conj: 'liên từ',
-  pron: 'đại từ', det: 'từ hạn định', interj: 'thán từ'
+  pron: 'đại từ', det: 'từ hạn định', interj: 'thán từ',
+  grammar: 'quy tắc ngữ pháp', 'sentence pattern': 'khung câu'
 };
 
 export const isWordType = pos => typeof pos === 'string' && Object.hasOwn(wordTypes, pos);

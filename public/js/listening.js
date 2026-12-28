@@ -1,7 +1,9 @@
 import { $, all, esc, icon, notify, docLink, readingPosition, teachingWeek, weekly } from './common.js';
-import { audioButton, saveWord, wordInfo } from './words.js';
+import { audioButton, saveWord, wordBank, wordInfo } from './words.js';
+import { studyCards } from './card-bank.js';
 import { compareDictation, recordAttempt, tokens } from './dictation.js';
 import { openTranscript } from './transcript.js';
+import { listenPlan } from './listen-plan.js';
 
 const route = '#english/listening';
 const wordDictation = `${route}?source=words`;
@@ -313,13 +315,13 @@ export async function listening(ctx, params, header, last) {
   const source = params.get('source'), retry = params.get('retry');
   const review = retry || source === 'errors';
   const wordsMode = source === 'words' || source === 'saved' || params.has('lesson') || params.has('week') || params.has('mode');
-  const active = review ? 'retry' : source === 'custom' ? 'custom' : wordsMode ? 'words' : 'daily';
+  const active = review ? 'retry' : source === 'schedule' ? 'schedule' : source === 'custom' ? 'custom' : wordsMode ? 'words' : 'daily';
   const links = [
     ['daily', route, 'headphones', 'DailyDictation'],
     ['words', last?.unfinished ? last.href : wordDictation, 'book-open', 'Nghe từ/câu'],
-    ['custom', custom, 'pen-line', 'Tự nhập']
+    ['custom', custom, 'pen-line', 'Tự nhập'], ['schedule', `${route}?source=schedule`, 'calendar-days', 'Lịch nghe']
   ];
-  main.innerHTML = `${header}<div class="listen-layout"${active === 'daily' ? '' : ' data-study="listening"'}><div class="stack">
+  main.innerHTML = `${header}<div class="listen-layout"${['daily', 'schedule'].includes(active) ? '' : ' data-study="listening"'}><div class="stack">
     <nav class="listen-sources" aria-label="Nguồn luyện nghe">${links.map(([id, href, symbol, label]) =>
       `<a href="${href}"${active === id ? ' aria-current="page"' : ''}>${icon(symbol)}${label}</a>`).join('')}</nav>
     <div id="speech-error" role="status"></div><div id="studio" class="stack"></div>
@@ -327,6 +329,7 @@ export async function listening(ctx, params, header, last) {
       <div id="book"></div></aside></div>`;
   notebook(ctx, $('#book'));
   const root = $('#studio');
+  if (active === 'schedule') return listenPlan(ctx, root);
   if (active === 'daily') {
     return dailyPlayer(ctx, root, params.get('daily') ?? store.get('daily:current'));
   }
@@ -339,23 +342,22 @@ export async function listening(ctx, params, header, last) {
   }
   const decks = docs.filter(d => d.subject === 'english' && d.wordCount);
   const week = Number(params.get('week')) || teachingWeek(docs, 'english', store);
-  const position = readingPosition(store, 'english', week);
+  const position = readingPosition(store, 'english', week, docs);
   const resume = docs.find(d => d.id === position?.value.docId);
   const doc = decks.find(d => d.id === params.get('lesson'))
     ?? decks.find(d => d.week === week && d.sessionId === resume?.sessionId)
     ?? decks.find(d => d.week === week) ?? decks[0];
   const saved = source === 'saved' || !doc;
-  const own = store.entries('word').sort(newest);
+  const bank = await wordBank(signal);
+  if (signal.aborted) return;
+  const activeCards = studyCards(store, bank).active;
+  const own = activeCards.map(card => card.aliases.find(copy => copy.key)).filter(Boolean).sort(newest);
   let words;
   if (saved) {
-    words = own.map(row => ({ word: row.value, key: row.key, source: sourceOf(row) }));
+    words = own.map(card => ({ word: card.word, key: card.key, source: card.source }));
   } else {
-    root.innerHTML = '<p>Đang mở bộ từ…</p>';
-    const response = await fetch(`/api/document?id=${doc.id}`, { signal });
-    if (!response.ok) throw Error('Không tải được bộ từ vựng.');
-    const content = await response.json();
-    if (signal.aborted) return;
-    words = content.words.map(word => ({ word, doc, source: doc.id }));
+    words = activeCards.map(card => card.aliases.find(copy => copy.source === doc.id)).filter(Boolean)
+      .map(card => ({ word: card.word, doc, source: doc.id }));
   }
   const examples = words.filter(item => tokens(item.word.example ?? '').length);
   const sentence = params.get('mode') === 'sentence' && examples.length;

@@ -1,0 +1,750 @@
+{
+  "docs": [
+    {
+      "id": "english-e4a92826c250c2d8cb09",
+      "sessionId": "s-80c99ef1fa634d1690ef",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-01/01-knowledge.md",
+      "week": 7
+    },
+    {
+      "id": "english-a26bca9e2e1e8978d409",
+      "sessionId": "s-80c99ef1fa634d1690ef",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-01/02-exercises.md",
+      "week": 7
+    },
+    {
+      "id": "english-55db7cf9d1b40f7b0cf1",
+      "sessionId": "s-5b0e0007b6d74ae7f9bb",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-02/01-knowledge.md",
+      "week": 7
+    },
+    {
+      "id": "english-f88388ea749a560a7e55",
+      "sessionId": "s-5b0e0007b6d74ae7f9bb",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-02/02-exercises.md",
+      "week": 7
+    },
+    {
+      "id": "english-b0022f1cac45c46f5b9d",
+      "sessionId": "s-c984b01e17b8300df3b7",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-03/01-knowledge.md",
+      "week": 7
+    },
+    {
+      "id": "english-7be0afdcf1c725f5cb8f",
+      "sessionId": "s-c984b01e17b8300df3b7",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-03/02-exercises.md",
+      "week": 7
+    },
+    {
+      "id": "english-3213a1f9a7e7175ab773",
+      "sessionId": "s-b80d196d2d919c0ffd10",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-04/01-knowledge.md",
+      "week": 7
+    },
+    {
+      "id": "english-f67eea9d5fb806c4f3ce",
+      "sessionId": "s-b80d196d2d919c0ffd10",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-04/02-exercises.md",
+      "week": 7
+    },
+    {
+      "id": "english-0d1ff1600aacd3b77021",
+      "sessionId": "s-e8801930cbe983e78e7c",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-05/01-knowledge.md",
+      "week": 7
+    },
+    {
+      "id": "english-f3cc61a0d79a75f4b97e",
+      "sessionId": "s-e8801930cbe983e78e7c",
+      "path": "english/lessons/week-07-city-traffic-connectors/day-05/02-exercises.md",
+      "week": 7
+    },
+    {
+      "id": "english-1f278b33d00644980580",
+      "sessionId": "english-1f278b33d00644980580",
+      "path": "english/lessons/week-07-city-traffic-connectors/week-overview.md",
+      "week": 7
+    },
+    {
+      "id": "english-1726182733b38c82d908",
+      "sessionId": "s-9880ca221807f3cf7a9e",
+      "path": "english/lessons/week-08-environment-energy-passive/day-01/01-knowledge.md",
+      "week": 8
+    },
+    {
+      "id": "english-c53b1d7632e622f3721e",
+      "sessionId": "s-9880ca221807f3cf7a9e",
+      "path": "english/lessons/week-08-environment-energy-passive/day-01/02-exercises.md",
+      "week": 8
+    },
+    {
+      "id": "english-4ff8bdb94b4863ffb6db",
+      "sessionId": "s-34c9eff707d487a107b0",
+      "path": "english/lessons/week-08-environment-energy-passive/day-02/01-knowledge.md",
+      "week": 8
+    },
+    {
+      "id": "english-f7fffe0ae22c1460fcb6",
+      "sessionId": "s-34c9eff707d487a107b0",
+      "path": "english/lessons/week-08-environment-energy-passive/day-02/02-exercises.md",
+      "week": 8
+    },
+    {
+      "id": "english-c266c979e49bd38151c5",
+      "sessionId": "s-35ba8c4467b436d66b27",
+      "path": "english/lessons/week-08-environment-energy-passive/day-03/01-knowledge.md",
+      "week": 8
+    },
+    {
+      "id": "english-8d4a5f0746ad35ea254c",
+      "sessionId": "s-35ba8c4467b436d66b27",
+      "path": "english/lessons/week-08-environment-energy-passive/day-03/02-exercises.md",
+      "week": 8
+    },
+    {
+      "id": "english-cc45d99e27c25c7c93e1",
+      "sessionId": "s-a984d5e39e5bf3948bb3",
+      "path": "english/lessons/week-08-environment-energy-passive/day-04/01-knowledge.md",
+      "week": 8
+    },
+    {
+      "id": "english-99620acfcd1d6cab2103",
+      "sessionId": "s-a984d5e39e5bf3948bb3",
+      "path": "english/lessons/week-08-environment-energy-passive/day-04/02-exercises.md",
+      "week": 8
+    },
+    {
+      "id": "english-909bd392a351c1712d7d",
+      "sessionId": "s-e8e7577b3caa94c72b3f",
+      "path": "english/lessons/week-08-environment-energy-passive/day-05/01-knowledge.md",
+      "week": 8
+    },
+    {
+      "id": "english-79c7af83b806e86db93a",
+      "sessionId": "s-e8e7577b3caa94c72b3f",
+      "path": "english/lessons/week-08-environment-energy-passive/day-05/02-exercises.md",
+      "week": 8
+    },
+    {
+      "id": "english-e8f7a711ca971158b3a2",
+      "sessionId": "english-e8f7a711ca971158b3a2",
+      "path": "english/lessons/week-08-environment-energy-passive/week-overview.md",
+      "week": 8
+    },
+    {
+      "id": "english-384acf584cce93537f11",
+      "sessionId": "s-e6599e2a074926d48947",
+      "path": "english/lessons/week-09-travel-stories-reported/day-01/01-knowledge.md",
+      "week": 9
+    },
+    {
+      "id": "english-4ed4ab55d8922095a38f",
+      "sessionId": "s-e6599e2a074926d48947",
+      "path": "english/lessons/week-09-travel-stories-reported/day-01/02-exercises.md",
+      "week": 9
+    },
+    {
+      "id": "english-b0a5788d6a1c0c1c3ff5",
+      "sessionId": "s-a3e01d5ca6994f4957d1",
+      "path": "english/lessons/week-09-travel-stories-reported/day-02/01-knowledge.md",
+      "week": 9
+    },
+    {
+      "id": "english-c80c6cc0476d6a554f41",
+      "sessionId": "s-a3e01d5ca6994f4957d1",
+      "path": "english/lessons/week-09-travel-stories-reported/day-02/02-exercises.md",
+      "week": 9
+    },
+    {
+      "id": "english-fd9790898987ba7a7590",
+      "sessionId": "s-ec4b2d5c31163f991e02",
+      "path": "english/lessons/week-09-travel-stories-reported/day-03/01-knowledge.md",
+      "week": 9
+    },
+    {
+      "id": "english-3ee2c0254c506cdea7dc",
+      "sessionId": "s-ec4b2d5c31163f991e02",
+      "path": "english/lessons/week-09-travel-stories-reported/day-03/02-exercises.md",
+      "week": 9
+    },
+    {
+      "id": "english-7f0410b3257b14ff6a3f",
+      "sessionId": "s-8ac745c6a42bf5bef947",
+      "path": "english/lessons/week-09-travel-stories-reported/day-04/01-knowledge.md",
+      "week": 9
+    },
+    {
+      "id": "english-a524ef13b4787a0589bf",
+      "sessionId": "s-8ac745c6a42bf5bef947",
+      "path": "english/lessons/week-09-travel-stories-reported/day-04/02-exercises.md",
+      "week": 9
+    },
+    {
+      "id": "english-b2f93a8e8efc1e0e3e91",
+      "sessionId": "s-54b1d80217a3a4d2d732",
+      "path": "english/lessons/week-09-travel-stories-reported/day-05/01-knowledge.md",
+      "week": 9
+    },
+    {
+      "id": "english-075a5c10930e4ea3ac2e",
+      "sessionId": "s-54b1d80217a3a4d2d732",
+      "path": "english/lessons/week-09-travel-stories-reported/day-05/02-exercises.md",
+      "week": 9
+    },
+    {
+      "id": "english-3cd3943cdf6474626c64",
+      "sessionId": "english-3cd3943cdf6474626c64",
+      "path": "english/lessons/week-09-travel-stories-reported/week-overview.md",
+      "week": 9
+    },
+    {
+      "id": "english-38a10358a486ac800d68",
+      "sessionId": "s-0ba25a6d28e58c2d7d49",
+      "path": "english/lessons/week-10-full-exam-sprint/day-01/01-knowledge.md",
+      "week": 10
+    },
+    {
+      "id": "english-f9bc44f75f56346d8412",
+      "sessionId": "s-0ba25a6d28e58c2d7d49",
+      "path": "english/lessons/week-10-full-exam-sprint/day-01/02-exercises.md",
+      "week": 10
+    },
+    {
+      "id": "english-ef3455d8f06f1ef2fa58",
+      "sessionId": "s-90f974506328d23c0c23",
+      "path": "english/lessons/week-10-full-exam-sprint/day-02/01-knowledge.md",
+      "week": 10
+    },
+    {
+      "id": "english-d1223cbdab1c8b8c518b",
+      "sessionId": "s-90f974506328d23c0c23",
+      "path": "english/lessons/week-10-full-exam-sprint/day-02/02-exercises.md",
+      "week": 10
+    },
+    {
+      "id": "english-fee7536ed53d9656ecf0",
+      "sessionId": "s-bf8f58d6ceccec19db3b",
+      "path": "english/lessons/week-10-full-exam-sprint/day-03/01-knowledge.md",
+      "week": 10
+    },
+    {
+      "id": "english-35e7237e00d6642273d9",
+      "sessionId": "s-bf8f58d6ceccec19db3b",
+      "path": "english/lessons/week-10-full-exam-sprint/day-03/02-exercises.md",
+      "week": 10
+    },
+    {
+      "id": "english-83be2856e1d82071965d",
+      "sessionId": "s-1bcc84c6efe52c622428",
+      "path": "english/lessons/week-10-full-exam-sprint/day-04/01-knowledge.md",
+      "week": 10
+    },
+    {
+      "id": "english-689ea8df13b67ab7cc40",
+      "sessionId": "s-1bcc84c6efe52c622428",
+      "path": "english/lessons/week-10-full-exam-sprint/day-04/02-exercises.md",
+      "week": 10
+    },
+    {
+      "id": "english-1e908e37696d9603a32d",
+      "sessionId": "s-ade035a7eafcfd26dc16",
+      "path": "english/lessons/week-10-full-exam-sprint/day-05/01-knowledge.md",
+      "week": 10
+    },
+    {
+      "id": "english-098ba40165565d2858bc",
+      "sessionId": "s-ade035a7eafcfd26dc16",
+      "path": "english/lessons/week-10-full-exam-sprint/day-05/02-exercises.md",
+      "week": 10
+    },
+    {
+      "id": "english-9f69235bc60a818b86fc",
+      "sessionId": "english-9f69235bc60a818b86fc",
+      "path": "english/lessons/week-10-full-exam-sprint/week-overview.md",
+      "week": 10
+    }
+  ],
+  "cards": [
+    {
+      "id": "277cbf68b38111f7e10d",
+      "docId": "english-e4a92826c250c2d8cb09",
+      "term": "avoid"
+    },
+    {
+      "id": "3ac07312be2115198157",
+      "docId": "english-e4a92826c250c2d8cb09",
+      "term": "traffic accidents"
+    },
+    {
+      "id": "ccd279c1126c7df28b32",
+      "docId": "english-e4a92826c250c2d8cb09",
+      "term": "regularly"
+    },
+    {
+      "id": "cccfa91951f446304fa4",
+      "docId": "english-e4a92826c250c2d8cb09",
+      "term": "communication"
+    },
+    {
+      "id": "04f71483ae18594aa0b1",
+      "docId": "english-e4a92826c250c2d8cb09",
+      "term": "Although vs despite"
+    },
+    {
+      "id": "07a185d3f196cdeb2953",
+      "docId": "english-e4a92826c250c2d8cb09",
+      "term": "It is + adjective + to V"
+    },
+    {
+      "id": "5eb05e6faff8fe31e23b",
+      "docId": "english-55db7cf9d1b40f7b0cf1",
+      "term": "jogging"
+    },
+    {
+      "id": "6143b51e211a849f86c0",
+      "docId": "english-55db7cf9d1b40f7b0cf1",
+      "term": "instead of"
+    },
+    {
+      "id": "b0623b50fac641375a0d",
+      "docId": "english-55db7cf9d1b40f7b0cf1",
+      "term": "beautifully"
+    },
+    {
+      "id": "dbaccdac34832cd1a512",
+      "docId": "english-55db7cf9d1b40f7b0cf1",
+      "term": "differently"
+    },
+    {
+      "id": "9b46cc6c51cc80448899",
+      "docId": "english-55db7cf9d1b40f7b0cf1",
+      "term": "Preposition + V-ing"
+    },
+    {
+      "id": "7b2a161be345c811eca7",
+      "docId": "english-55db7cf9d1b40f7b0cf1",
+      "term": "Prefer + activity + time + purpose"
+    },
+    {
+      "id": "6b6ff16e89cfbcbab790",
+      "docId": "english-b0022f1cac45c46f5b9d",
+      "term": "public transportation"
+    },
+    {
+      "id": "ad001f61530ec6a3ddd1",
+      "docId": "english-b0022f1cac45c46f5b9d",
+      "term": "enough sleep"
+    },
+    {
+      "id": "40a559f2232206d9da67",
+      "docId": "english-b0022f1cac45c46f5b9d",
+      "term": "confident"
+    },
+    {
+      "id": "c77150773875f5cea01a",
+      "docId": "english-b0022f1cac45c46f5b9d",
+      "term": "garbage"
+    },
+    {
+      "id": "a549b78b2cb0e3e3187b",
+      "docId": "english-b0022f1cac45c46f5b9d",
+      "term": "First vs second conditional"
+    },
+    {
+      "id": "243cbfd3567ef5d21465",
+      "docId": "english-b0022f1cac45c46f5b9d",
+      "term": "If + present, will + verb"
+    },
+    {
+      "id": "94afe889fed7cad917b5",
+      "docId": "english-3213a1f9a7e7175ab773",
+      "term": "migrate"
+    },
+    {
+      "id": "ba0678f6570cacddd231",
+      "docId": "english-3213a1f9a7e7175ab773",
+      "term": "journey"
+    },
+    {
+      "id": "cdce8b98e8a0c097c6da",
+      "docId": "english-3213a1f9a7e7175ab773",
+      "term": "survive"
+    },
+    {
+      "id": "c09f48744c8a833b5588",
+      "docId": "english-3213a1f9a7e7175ab773",
+      "term": "traffic jams"
+    },
+    {
+      "id": "115efe45f288f6278921",
+      "docId": "english-3213a1f9a7e7175ab773",
+      "term": "Can + base verb"
+    },
+    {
+      "id": "afc6340bccc84352e66a",
+      "docId": "english-3213a1f9a7e7175ab773",
+      "term": "By + V-ing, S + can + V"
+    },
+    {
+      "id": "e39bc9b34a1fde7ee33a",
+      "docId": "english-1726182733b38c82d908",
+      "term": "turn off"
+    },
+    {
+      "id": "13bbec3e2278d99b31eb",
+      "docId": "english-1726182733b38c82d908",
+      "term": "houses"
+    },
+    {
+      "id": "c0da1e59a93ab189105b",
+      "docId": "english-1726182733b38c82d908",
+      "term": "damaging"
+    },
+    {
+      "id": "ae0bcd84cbda3ae56a36",
+      "docId": "english-1726182733b38c82d908",
+      "term": "community"
+    },
+    {
+      "id": "15a72cbee7761475faab",
+      "docId": "english-1726182733b38c82d908",
+      "term": "Passive: be + past participle"
+    },
+    {
+      "id": "4c6c088ec4f74cc569a6",
+      "docId": "english-1726182733b38c82d908",
+      "term": "Remember to + verb"
+    },
+    {
+      "id": "a0a989689312a1887816",
+      "docId": "english-4ff8bdb94b4863ffb6db",
+      "term": "look for"
+    },
+    {
+      "id": "af352d764637324b03c6",
+      "docId": "english-4ff8bdb94b4863ffb6db",
+      "term": "provide"
+    },
+    {
+      "id": "8f0933f247eabebc7e4d",
+      "docId": "english-4ff8bdb94b4863ffb6db",
+      "term": "natural"
+    },
+    {
+      "id": "06f9f73254839d31135e",
+      "docId": "english-4ff8bdb94b4863ffb6db",
+      "term": "scientists"
+    },
+    {
+      "id": "771a37a925acb486da6f",
+      "docId": "english-4ff8bdb94b4863ffb6db",
+      "term": "Should + base verb"
+    },
+    {
+      "id": "712fa91c3aaed44cdef0",
+      "docId": "english-4ff8bdb94b4863ffb6db",
+      "term": "Provide + thing + for + person"
+    },
+    {
+      "id": "d32cb97bcf2c2f2abd23",
+      "docId": "english-c266c979e49bd38151c5",
+      "term": "leftover food"
+    },
+    {
+      "id": "914895ebdcb0c8d7e2df",
+      "docId": "english-c266c979e49bd38151c5",
+      "term": "communicate"
+    },
+    {
+      "id": "a6f3f07200d36236dc3c",
+      "docId": "english-c266c979e49bd38151c5",
+      "term": "garbage"
+    },
+    {
+      "id": "65167d4494347be91c09",
+      "docId": "english-c266c979e49bd38151c5",
+      "term": "hard-working"
+    },
+    {
+      "id": "ee307c79a55436e5f46f",
+      "docId": "english-c266c979e49bd38151c5",
+      "term": "Suggest + V-ing"
+    },
+    {
+      "id": "cc81a1eb371d2de181c4",
+      "docId": "english-c266c979e49bd38151c5",
+      "term": "Because + reason, result"
+    },
+    {
+      "id": "9ec53e8f81cfb643f63c",
+      "docId": "english-cc45d99e27c25c7c93e1",
+      "term": "collaborate"
+    },
+    {
+      "id": "9e2595c6c8318eb9627c",
+      "docId": "english-cc45d99e27c25c7c93e1",
+      "term": "skills"
+    },
+    {
+      "id": "99e71bd8d2d7cc4a3b09",
+      "docId": "english-cc45d99e27c25c7c93e1",
+      "term": "reusable"
+    },
+    {
+      "id": "94b7af50e144e84a0618",
+      "docId": "english-cc45d99e27c25c7c93e1",
+      "term": "cut down on"
+    },
+    {
+      "id": "34af40323a355739f775",
+      "docId": "english-cc45d99e27c25c7c93e1",
+      "term": "Adverb describes a verb"
+    },
+    {
+      "id": "645380a47c3c873e64a3",
+      "docId": "english-cc45d99e27c25c7c93e1",
+      "term": "Try to + verb + by V-ing"
+    },
+    {
+      "id": "652fd7ba94637019d5f1",
+      "docId": "english-384acf584cce93537f11",
+      "term": "vacation"
+    },
+    {
+      "id": "20e953c6dfa23955ec43",
+      "docId": "english-384acf584cce93537f11",
+      "term": "festival"
+    },
+    {
+      "id": "14cc95ebf42063da9357",
+      "docId": "english-384acf584cce93537f11",
+      "term": "visitors"
+    },
+    {
+      "id": "4a4b8dd514c6fcb30eaa",
+      "docId": "english-384acf584cce93537f11",
+      "term": "truth"
+    },
+    {
+      "id": "855810e54571bd4d6033",
+      "docId": "english-384acf584cce93537f11",
+      "term": "Reported speech: pronouns and tense"
+    },
+    {
+      "id": "c544f45c7821ea7d5413",
+      "docId": "english-384acf584cce93537f11",
+      "term": "Ask + person + if + clause"
+    },
+    {
+      "id": "0d21b13af3454853e29f",
+      "docId": "english-b0a5788d6a1c0c1c3ff5",
+      "term": "arrived"
+    },
+    {
+      "id": "5241a48371cce2f6309e",
+      "docId": "english-b0a5788d6a1c0c1c3ff5",
+      "term": "designer"
+    },
+    {
+      "id": "b954700d5c19e22040ec",
+      "docId": "english-b0a5788d6a1c0c1c3ff5",
+      "term": "exhibition"
+    },
+    {
+      "id": "291bb66f634bcfa6fc3b",
+      "docId": "english-b0a5788d6a1c0c1c3ff5",
+      "term": "explorers"
+    },
+    {
+      "id": "a3520239a184c7f64f55",
+      "docId": "english-b0a5788d6a1c0c1c3ff5",
+      "term": "Past continuous vs past simple"
+    },
+    {
+      "id": "8242dc13bcb5ca7eae48",
+      "docId": "english-b0a5788d6a1c0c1c3ff5",
+      "term": "When + past event, ongoing action"
+    },
+    {
+      "id": "11f036d6e458aa6f6ad2",
+      "docId": "english-fd9790898987ba7a7590",
+      "term": "experienced"
+    },
+    {
+      "id": "24f0ee2f965ed1507dc2",
+      "docId": "english-fd9790898987ba7a7590",
+      "term": "museums"
+    },
+    {
+      "id": "6a5379d11b385cce44d6",
+      "docId": "english-fd9790898987ba7a7590",
+      "term": "attraction"
+    },
+    {
+      "id": "7d16f22ef97c407195a6",
+      "docId": "english-fd9790898987ba7a7590",
+      "term": "tourist destinations"
+    },
+    {
+      "id": "e285f793a3567d820ab0",
+      "docId": "english-fd9790898987ba7a7590",
+      "term": "Who vs which/that"
+    },
+    {
+      "id": "d33a518ae3d9c3f7cbd7",
+      "docId": "english-fd9790898987ba7a7590",
+      "term": "Noun + that + description"
+    },
+    {
+      "id": "5248f7b1e3ac3aa20916",
+      "docId": "english-7f0410b3257b14ff6a3f",
+      "term": "hike"
+    },
+    {
+      "id": "4c8b9658a85fd37f5291",
+      "docId": "english-7f0410b3257b14ff6a3f",
+      "term": "summit"
+    },
+    {
+      "id": "e7887bcf1166f628b855",
+      "docId": "english-7f0410b3257b14ff6a3f",
+      "term": "guide"
+    },
+    {
+      "id": "f472bb2df67e834a85f6",
+      "docId": "english-7f0410b3257b14ff6a3f",
+      "term": "global"
+    },
+    {
+      "id": "3405a782756164a739e1",
+      "docId": "english-7f0410b3257b14ff6a3f",
+      "term": "Make + person + base verb"
+    },
+    {
+      "id": "83423f46bb2d5234e5ac",
+      "docId": "english-7f0410b3257b14ff6a3f",
+      "term": "Thanks to + noun, result"
+    },
+    {
+      "id": "492e5d952770d77439c5",
+      "docId": "english-38a10358a486ac800d68",
+      "term": "interesting"
+    },
+    {
+      "id": "3f0dd76d051564abbb89",
+      "docId": "english-38a10358a486ac800d68",
+      "term": "confidently"
+    },
+    {
+      "id": "32bdd9f55c5d38284af3",
+      "docId": "english-38a10358a486ac800d68",
+      "term": "pleasant"
+    },
+    {
+      "id": "1e84caa166224aac8de4",
+      "docId": "english-38a10358a486ac800d68",
+      "term": "metro"
+    },
+    {
+      "id": "edbda54a9c25abb8e5be",
+      "docId": "english-38a10358a486ac800d68",
+      "term": "A/an depends on sound"
+    },
+    {
+      "id": "fe35c3e969e216efcdd4",
+      "docId": "english-38a10358a486ac800d68",
+      "term": "The more ..., the more ..."
+    },
+    {
+      "id": "5fc6e7cb57eae05a4874",
+      "docId": "english-ef3455d8f06f1ef2fa58",
+      "term": "honest"
+    },
+    {
+      "id": "9d44d073ba55982c80b9",
+      "docId": "english-ef3455d8f06f1ef2fa58",
+      "term": "subtitles"
+    },
+    {
+      "id": "d22a587f5e66f27c5fd1",
+      "docId": "english-ef3455d8f06f1ef2fa58",
+      "term": "convenient"
+    },
+    {
+      "id": "bfd1364e06bd14b5220f",
+      "docId": "english-ef3455d8f06f1ef2fa58",
+      "term": "preparing"
+    },
+    {
+      "id": "acecf1ba8bed1d54b4c6",
+      "docId": "english-ef3455d8f06f1ef2fa58",
+      "term": "Spend time + V-ing"
+    },
+    {
+      "id": "706e1f4964b259b5ec35",
+      "docId": "english-ef3455d8f06f1ef2fa58",
+      "term": "Should + action + to + purpose"
+    },
+    {
+      "id": "948bb19d13e1ef9d6c69",
+      "docId": "english-fee7536ed53d9656ecf0",
+      "term": "look up"
+    },
+    {
+      "id": "a35796506177e7755a1f",
+      "docId": "english-fee7536ed53d9656ecf0",
+      "term": "look forward to"
+    },
+    {
+      "id": "d351d8843637f3a4afb0",
+      "docId": "english-fee7536ed53d9656ecf0",
+      "term": "provide information"
+    },
+    {
+      "id": "11de8ca76c79ce2cb8e1",
+      "docId": "english-fee7536ed53d9656ecf0",
+      "term": "illegally"
+    },
+    {
+      "id": "b308a07e46567140f285",
+      "docId": "english-fee7536ed53d9656ecf0",
+      "term": "Separable phrasal verb + object pronoun"
+    },
+    {
+      "id": "cff787da5b2ea2215813",
+      "docId": "english-fee7536ed53d9656ecf0",
+      "term": "Provide an opportunity for somebody to V"
+    },
+    {
+      "id": "f0d9d906600b025b623c",
+      "docId": "english-83be2856e1d82071965d",
+      "term": "team sports"
+    },
+    {
+      "id": "70188e5e4bd63fc967aa",
+      "docId": "english-83be2856e1d82071965d",
+      "term": "relationships"
+    },
+    {
+      "id": "dcecc08f357e1a6fab89",
+      "docId": "english-83be2856e1d82071965d",
+      "term": "break the habit"
+    },
+    {
+      "id": "6aa1dbe8c0366eaac71c",
+      "docId": "english-83be2856e1d82071965d",
+      "term": "eating habits"
+    },
+    {
+      "id": "44806a3674e02208cf18",
+      "docId": "english-83be2856e1d82071965d",
+      "term": "Mind + V-ing"
+    },
+    {
+      "id": "f3ac8ea0cce972d04b47",
+      "docId": "english-83be2856e1d82071965d",
+      "term": "Play an important role in + noun"
+    }
+  ]
+}

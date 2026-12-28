@@ -6,6 +6,8 @@ import { sections } from './sections.js';
 import curriculum from '../../config/curriculum.json' with { type: 'json' };
 import missions from '../../config/leo.json' with { type: 'json' };
 import dictations from '../../config/dailydictation.json' with { type: 'json' };
+import examCourse from '../../config/english-exam-course.json' with { type: 'json' };
+import retiredEnglish from '../../config/retired-english-cards.json' with { type: 'json' };
 
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 20);
 const collator = new Intl.Collator('vi', { numeric: true });
@@ -60,7 +62,8 @@ function examName(file) {
 
 function metadata(file, kind, parsed, opts) {
   const [subject, folder, sub, dayDir] = file.split('/');
-  const week = Number(sub.match(/^week-(\d+)/)?.[1]) || undefined;
+  const week = opts.week ?? (Number(sub.match(/^week-(\d+)/)?.[1]) || undefined);
+  if (week !== undefined && (!Number.isInteger(week) || week < 1)) throw Error(`${file}: tuần không hợp lệ`);
   const day = Number(dayDir?.match(/^day-(\d+)$/)?.[1]) || undefined;
   const weekday = kind === 'homework' ? Number(file.match(/\/thu-([2-7])\.md$/)?.[1]) - 1 || undefined : undefined;
   const basePath = opts.originalPath ?? file;
@@ -71,7 +74,11 @@ function metadata(file, kind, parsed, opts) {
   const title = opts.title || (kind === 'exam' && examName(file)) || parsed.title
     .replace(/^(?:Kế Hoạch )?(?:Day|Week|Tuần) \d+(?: – Phần \d+)?:\s*/i, '')
     .replace(/^Homework .+?\((.+)\)$/, '$1').replace(/^Bài \d+ & Bài \d+: /, '');
-  return { id, sessionId, subject, path: file, kind, title: plain(title), week, day, weekday: opts.weekday ?? weekday,
+  return { id, sessionId, subject, path: file, kind, title: plain(title), week, day,
+    ...(opts.originalWeek && { originalWeek: opts.originalWeek }),
+    ...(opts.assessmentWeek && { assessmentWeek: opts.assessmentWeek }),
+    ...(opts.date && { date: opts.date }),
+    weekday: opts.weekday ?? (opts.date && day ? new Date(`${opts.date}T00:00:00Z`).getUTCDay() || 7 : weekday),
     topic: folder === 'topics' ? sub : undefined, steps: [{ id: 'main', label: 'Toàn bài' }] };
 }
 
@@ -165,13 +172,15 @@ export function catalog({ root = '.', check = false, output } = {}) {
     if (content.words?.length) {
       doc.wordCount = content.words.length;
       if (doc.day) words += doc.wordCount;
-      for (const word of content.words) {
+      for (const [index, word] of content.words.entries()) {
         // Reordering a Markdown table must not reset a card's review history.
         const term = word.term.trim().toLowerCase();
         const id = hash(`${doc.id}:${term}`);
         if (vocabulary.some(card => card.id === id)) throw Error(`${doc.path}: trùng thẻ ${word.term}`);
         const key = `${doc.week}${doc.day ? `.${doc.day}` : ''}:${term}`;
-        vocabulary.push({ id, docId: doc.id, word, practice: examples.get(key) });
+        const provenance = opts.cardMetadata?.[index];
+        vocabulary.push({ id, docId: doc.id, word, practice: examples.get(key),
+          ...(provenance && { provenance }) });
         examples.delete(key);
       }
     }
@@ -188,6 +197,8 @@ export function catalog({ root = '.', check = false, output } = {}) {
   }
   for (const key of examples.keys()) warnings.add(`english/flashcards/smart-review.md: chưa tìm thấy thẻ ${key}`);
   const aliases = Object.fromEntries(Object.keys(redirects).map(key => [key, files.get(key).id]));
-  const manifest = { version: version.update(JSON.stringify([curriculum, missions, daily])).digest('hex').slice(0, 16), docs, media, aliases, daily, vocabulary, quizKeys };
+  const course = docs.some(d => d.path.includes('week-07-city-traffic-connectors')) ? examCourse : undefined;
+  const manifest = { version: version.update(JSON.stringify([curriculum, missions, daily, course, retiredEnglish])).digest('hex').slice(0, 16), docs, media, aliases, daily, vocabulary, quizKeys,
+    ...(course && { course, retiredVocabulary: retiredEnglish.vocabulary, retiredDocs: retiredEnglish.docs }) };
   return { manifest, warnings: [...warnings], excluded, words };
 }

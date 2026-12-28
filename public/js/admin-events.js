@@ -14,6 +14,8 @@ function eventRow(event, docs, daily) {
   const group = eventGroups[action.split('.')[0]];
   let detail = '';
   if (total != null) detail = `${amount}/${total} đúng`;
+  if (action === 'practice.done') detail = `${amount}/${total} chặng`;
+  if (action === 'practice.pronunciation') detail = amount === null ? 'Chưa đủ dữ liệu điểm' : `${amount}/100 · tham khảo`;
   if (action === 'lesson.week') detail = `Tuần ${amount}`;
   if (action === 'lesson.star' || action === 'lesson.unstar') detail = `Tiêu chí ${amount}`;
   if (action === 'words.rate') detail = ['', 'Again', 'Hard', 'Good', 'Easy'][amount];

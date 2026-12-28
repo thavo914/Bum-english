@@ -8,15 +8,15 @@ const iconNames = `house book-open calculator history chart-no-axes-column cloud
   notebook-pen bookmark pen-line files download arrow-left external-link refresh-cw
   languages circle-alert library clock-3 file-text lightbulb target graduation-cap
   plus minus pencil ruler sigma layers eye trash-2 message-circle circle-help
-  list-checks wallet-cards file-down sparkles audio-lines headphones volume-2 turtle maximize minimize shield-check`.split(/\s+/);
+  list-checks wallet-cards file-down sparkles audio-lines headphones volume-2 turtle maximize minimize shield-check user-round`.split(/\s+/);
 
-export function buildAssets(dir = '.generated/assets') {
+export function buildAssets(dir = '.generated/assets', { catalogFactory = catalog } = {}) {
   fs.rmSync(dir, { recursive: true, force: true });
   const write = (file, data) => {
     fs.mkdirSync(path.dirname(`${dir}/${file}`), { recursive: true });
     fs.writeFileSync(`${dir}/${file}`, data);
   };
-  const { manifest, warnings } = catalog({ output: (file, data) => write(`_library/${file}`, data) });
+  const { manifest, warnings } = catalogFactory({ output: (file, data) => write(`_library/${file}`, data) });
   const assets = [];
   function asset(file, data) {
     write(file, data);

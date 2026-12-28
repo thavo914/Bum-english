@@ -62,7 +62,7 @@ export function mountQuiz(body, quiz, store, key, paper) {
         `<button class="${status(i)}" data-index="${i}" aria-label="Xem câu ${q.number}">${q.number}</button>`).join('');
       summary.innerHTML = `<strong>Trắc nghiệm · ${correct}/${total} câu đúng (${Math.round(correct * 100 / total)}%)</strong>
         <p>${answered - correct} câu sai · ${total - answered} câu bỏ trống</p>
-        ${review ? `<span>Chọn câu để xem lại:</span><div>${review}</div>` : '<p>Đúng hết rồi, Bum!</p>'}
+        ${review ? `<span>Chọn câu để xem lại:</span><div>${review}</div>` : '<p>Đúng hết rồi!</p>'}
         ${paper ? '<button class="text-link show-key">Đối chiếu đáp án cuối bài</button>' : ''}`;
       if (paper) $('.show-key', summary).onclick = () => {
         const answers = bottom.querySelectorAll('details');

@@ -13,5 +13,5 @@ const exercises = english.filter(d => d.kind === 'exercises');
 const interactive = exercises.filter(d => d.quizzes);
 const questions = interactive.flatMap(d => Object.values(d.quizzes)).reduce((n, shape) => n + shape.length, 0);
 console.log(`Bài tập Anh: ${interactive.length}/${exercises.length} buổi có trắc nghiệm tự chấm, ${questions} câu.`);
-console.log(`Smart Review: ${vocabulary.filter(c => c.word.pos && c.practice).length}/${vocabulary.length} thẻ có từ loại, câu mẫu song ngữ và cấu trúc.`);
+console.log(`Smart Review: ${vocabulary.filter(c => c.word.pos && (c.practice || (c.word.exampleVi && c.word.plain && c.word.pattern))).length}/${vocabulary.length} thẻ có từ loại, câu mẫu song ngữ và cấu trúc.`);
 console.log(`Toán: ${count(math, 'week')} tuần, ${math.filter(d => d.kind === 'homework').length} buổi về nhà, ${count(math, 'topic')} chuyên đề.`);

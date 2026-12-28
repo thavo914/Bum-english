@@ -1,4 +1,5 @@
 import { $, all, addDays, isoDay, icon } from './common.js';
+import { studyStreak, streakMinimum } from './streak.js';
 
 const goal = 60 * 60;
 const subjects = { english: 'Tiếng Anh', listening: 'Luyện nghe', math: 'Toán' };
@@ -15,16 +16,26 @@ export function duration(seconds = 0) {
 
 export function timeGoal(days, today) {
   const seconds = total(days, today);
-  let week = 0, streak = 0;
+  let week = 0;
   for (let i = 0; i < isoDay(today); i++) week += total(days, addDays(today, -i));
-  const last = seconds >= 60 ? today : addDays(today, -1);
-  while (total(days, addDays(last, -streak)) >= 60) streak++;
-  return `<a href="#progress" class="time-goal">
+  const { count } = studyStreak(days, today);
+  return `<div class="time-goal">
     <div class="heading"><strong>Hôm nay</strong><span>${duration(seconds)} / 60 phút</span></div>
     <progress aria-label="Mục tiêu học 60 phút" value="${Math.min(seconds, goal)}" max="${goal}"></progress>
     <div class="heading"><small>Tuần này: ${duration(week)}</small>
-      <small class="streak">${icon('flame')}${streak} ngày liên tiếp</small></div>
-  </a>`;
+      <small class="streak">${icon('flame')}${count} ngày liên tiếp</small></div>
+  </div>`;
+}
+
+export function streakBanner(days, today) {
+  const { count, seconds, earned, remaining } = studyStreak(days, today);
+  const minutes = Math.floor(Math.min(seconds, streakMinimum) / 60);
+  return `<section class="streak-banner${earned ? ' earned' : ''}">
+    <span class="streak-title">${icon('flame')}<strong>${count} ngày liên tiếp</strong></span>
+    <span class="streak-today">${earned ? `${icon('circle-check')}Đã đủ 10 phút hôm nay` : `Hôm nay: ${minutes}/10 phút để giữ chuỗi`}</span>
+    <progress aria-label="Giữ chuỗi: 10 phút mỗi ngày" value="${Math.min(seconds, streakMinimum)}" max="${streakMinimum}"></progress>
+    <small>${earned ? 'Tiếp tục học theo nhịp của em nhé!' : `Còn ${duration(remaining)} tương tác · Cộng dồn trong ngày`}</small>
+  </section>`;
 }
 
 function bySubject(values) {
@@ -47,7 +58,8 @@ export function timeReport(root, days, today, { showMathGaps = false } = {}) {
     <div class="time-history"></div>
     <details class="time-info"><summary>Cách tính thời gian</summary>
       <p>Chỉ tính khoảng giữa hai thao tác học cách nhau tối đa 90 giây, khi em đang ở trên trang. Chuyển tab hoặc bỏ máy lâu hơn sẽ ngắt lượt. Mở web hay bật đồng hồ 25 phút không tự cộng giờ.</p>
-      <p>Mục tiêu là 60 phút mỗi ngày. Học từ 1 phút được tính vào chuỗi ngày liên tiếp, theo giờ Việt Nam. DailyDictation có thống kê riêng.</p>
+      <p>Đủ 10 phút tương tác trong ngày được cộng một ngày vào chuỗi. Có thể cộng dồn nhiều lượt Tiếng Anh, Toán và luyện nghe trong Study Hub. Ngày mới bắt đầu lúc 00:00 theo giờ Việt Nam; hôm nay chưa đủ thì chuỗi tính đến hôm qua vẫn được giữ tới hết ngày.</p>
+      <p>Mục tiêu 60 phút mỗi ngày là mục tiêu riêng, không phải điều kiện giữ chuỗi. DailyDictation và thời gian ước tính làm trên giấy có thống kê riêng, không cộng vào chuỗi.</p>
     </details>`;
   const buttons = all('[data-days]', root);
   function draw(count) {

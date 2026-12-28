@@ -1,12 +1,17 @@
 import { newCardLimit, progress } from './progress.js';
 import { adminProgress, studyRole } from './admin.js';
 import { recordEvent } from './study-events.js';
+import { audio } from './audio.js';
+import { speech, speechReady } from './speech.js';
+import { analysisAllowed, analysis, analysisReady, completeCardMetadata, geminiModels } from './analysis.js';
+import { learningMaterials, vocabularyFor } from './learning-materials.js';
 
 export const security = {
   'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://dailydictation.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  'Permissions-Policy': 'microphone=(self), camera=(), geolocation=()',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; frame-src https://dailydictation.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 };
 
 function legacy(pathname) {
@@ -19,9 +24,25 @@ function legacy(pathname) {
 }
 
 // The same path gate is used for the filesystem and the Worker asset binding.
-export async function route({ url, method, json, owner, email, query, manifest, asset }) {
+export async function route({ url, method, json, owner, email, query, manifest, asset, request, audioStore, speechEnv, sendSpeech, analysisEnv, sendGemini, requestSignal }) {
   const { docs, version, media, assets, aliases, daily, vocabulary } = manifest;
   const { pathname, searchParams } = url;
+  if (['/api/analysis/card', '/api/analysis/transcript', '/api/analysis/save'].includes(pathname)) {
+    if (method !== 'POST') return new Response(null, { status: 405 });
+    return analysis(pathname.split('/').at(-1), await json().catch(() => null),
+      { owner, email, query, manifest, env: analysisEnv, send: sendGemini, signal: request?.signal ?? requestSignal });
+  }
+  if (pathname === '/api/audio' || pathname.startsWith('/api/audio/')) {
+    return audio(request, owner, audioStore);
+  }
+  if (pathname === '/api/speech/status' && method === 'GET') {
+    return Response.json({ configured: speechReady(speechEnv), audioStorage: !!audioStore });
+  }
+  if (['/api/speech/tts', '/api/speech/pronunciation'].includes(pathname)) {
+    if (!owner) return new Response(null, { status: 403 });
+    if (method !== 'POST') return new Response(null, { status: 405 });
+    return speech(request, speechEnv, sendSpeech);
+  }
   if (pathname === '/api/admin/progress' || pathname === '/api/admin/events') {
     if (method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
     if (!owner || !email) return new Response(null, { status: 403 });
@@ -36,14 +57,21 @@ export async function route({ url, method, json, owner, email, query, manifest, 
       try { await recordEvent(query, owner, email, manifest, saved); }
       catch { console.error(JSON.stringify({ message: 'Study milestone could not be saved' })); }
     };
-    return progress(pathname.split('/').at(-1), data, { owner, query, docs, daily, vocabulary, onSave });
+    return progress(pathname.split('/').at(-1), data, { owner, query,
+      docs: [...docs, ...(manifest.retiredDocs ?? [])], daily,
+      vocabulary: [...vocabulary, ...(manifest.retiredVocabulary ?? [])], onSave,
+      strictCards: analysisAllowed(owner, email) && completeCardMetadata(analysisEnv) });
   }
   if (method !== 'GET' && method !== 'HEAD') return new Response(null, { status: 405 });
   if (pathname === '/api/catalog') {
     const role = await studyRole(query, owner, email);
-    return Response.json({ version, docs, daily, newCardLimit, role });
+    const eligible = analysisAllowed(owner, email);
+    return Response.json({ version, docs, daily, newCardLimit, role, analysis: {
+      eligible, configured: eligible && !!analysisReady(analysisEnv), strictCards: eligible && completeCardMetadata(analysisEnv),
+      ...geminiModels(analysisEnv) } });
   }
-  if (pathname === '/api/vocabulary') return Response.json(vocabulary);
+  if (pathname === '/api/learning-materials') return Response.json(await learningMaterials(query, manifest));
+  if (pathname === '/api/vocabulary') return Response.json(await vocabularyFor(query, owner, manifest));
   const id = searchParams.get('id');
   if (pathname === '/api/document' && docs.some(doc => doc.id === id)) return asset(`/_library/docs/${id}.json`);
   if (pathname === '/api/media') {
