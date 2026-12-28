@@ -1,4 +1,4 @@
-import { cardErrors, containsQuote } from '../../public/js/card-validation.js';
+import { cardErrors, containsQuote, plainQuote } from '../../public/js/card-validation.js';
 import { cardKinds, cefrLevels } from '../../public/js/card-model.js';
 import { wordTypes } from '../../public/js/word-types.js';
 import { transcriptParts } from '../../public/js/language.js';
@@ -59,6 +59,57 @@ Compare writtenAnswer against questionsText and referenceKey, and explain any mc
 Give a fair score string (e.g. "7/10" or "4/5"), short Vietnamese summary, per-item verdict ("correct" | "partial" | "wrong"), correction (empty string if already fully correct), concise Vietnamese reasonVi, optional errorTag (like "ERR-10" or "TRAP-01", or ""), and one actionable nextTip.
 Never invent questions not present in the input; keep explanations brief, concrete, and age-appropriate.`;
 
+function parseModelJson(rawText) {
+  const cleaned = String(rawText ?? '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  return JSON.parse(cleaned);
+}
+
+function alignLesson(lesson, lines) {
+  if (!lesson || typeof lesson !== 'object' || !Array.isArray(lesson.lines) || lesson.lines.length !== lines.length) return lesson;
+  const alignedLines = lesson.lines.map((line, i) => {
+    if (!line || typeof line !== 'object') return line;
+    const expected = lines[i].original;
+    const label = lines[i].label || '';
+    const expectedPlain = plainQuote(expected);
+    const labeledPlain = label ? plainQuote(`${label}${expected}`) : '';
+
+    let original = line.original;
+    if (typeof original === 'string') {
+      const origPlain = plainQuote(original);
+      if (origPlain === expectedPlain || (labeledPlain && origPlain === labeledPlain)) {
+        original = expected;
+      }
+    }
+
+    let chunked = line.chunked;
+    if (typeof chunked === 'string') {
+      const strippedLabel = label && chunked.trimStart().startsWith(label.trim())
+        ? chunked.trimStart().slice(label.trim().length).replace(/^\s*\/?\s*/, '')
+        : chunked;
+      const normalizedSlash = strippedLabel.replace(/\s*\/\s*/g, ' / ').replace(/\s+/g, ' ').trim();
+      if (plainQuote(normalizedSlash) === expectedPlain) {
+        chunked = normalizedSlash;
+      }
+    }
+    return { ...line, original, chunked };
+  });
+  const alignedTerms = Array.isArray(lesson.terms) ? lesson.terms.map(term => {
+    if (!term || typeof term !== 'object' || !Number.isInteger(term.line) || term.line < 0 || term.line >= lines.length) return term;
+    const expected = lines[term.line].original;
+    if (typeof term.quote !== 'string' || expected.includes(term.quote)) return term;
+    const target = plainQuote(term.quote);
+    if (!target) return term;
+    const normOrig = expected.replace(/[‘’]/g, "'");
+    const idx = normOrig.indexOf(target.replace(/[‘’]/g, "'"));
+    if (idx < 0) return term;
+    const exact = expected.slice(idx, idx + target.length);
+    const word = term.word && typeof term.word === 'object' && plainQuote(term.word.term) === target
+      ? { ...term.word, term: exact } : term.word;
+    return { ...term, quote: exact, word };
+  }) : lesson.terms;
+  return { ...lesson, lines: alignedLines, terms: alignedTerms };
+}
+
 async function generate(env, model, payload, schema, send, signal, options = {}) {
   const apiKey = options.apiKey || env.GEMINI_API_KEY;
   const systemText = options.systemInstruction || instructions;
@@ -71,8 +122,19 @@ async function generate(env, model, payload, schema, send, signal, options = {})
       generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens } })
   });
   if (!response.ok) {
-    await response.body?.cancel();
-    const error = Error('upstream'); error.status = response.status; throw error;
+    let upstreamReason = '';
+    try {
+      const errText = await response.text();
+      const errJson = JSON.parse(errText.slice(0, 8192));
+      const statusStr = typeof errJson?.error?.status === 'string' ? errJson.error.status : '';
+      const detailReason = Array.isArray(errJson?.error?.details)
+        ? errJson.error.details.find(d => typeof d?.reason === 'string')?.reason || '' : '';
+      upstreamReason = detailReason || statusStr;
+    } catch { /* ignore body parse failures */ }
+    const error = Error('upstream');
+    error.status = response.status;
+    error.code = upstreamReason || `HTTP_${response.status}`;
+    throw error;
   }
   // Bound both envelope and JSON, including streamed/chunked upstream responses.
   const reader = response.body.getReader(), decoder = new TextDecoder();
@@ -82,15 +144,29 @@ async function generate(env, model, payload, schema, send, signal, options = {})
       const { value, done } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 160000) throw Error('oversized');
+      if (size > 400000) { const err = Error('oversized'); err.code = 'OVERSIZED'; throw err; }
       raw += decoder.decode(value, { stream: true });
     }
   } finally { await reader.cancel(); }
   const result = JSON.parse(raw + decoder.decode());
-  if (result.candidates?.[0]?.finishReason !== 'STOP') throw Error('incomplete');
+  const finishReason = result.candidates?.[0]?.finishReason;
+  if (finishReason !== 'STOP') {
+    const err = Error('incomplete');
+    err.code = finishReason ? `FINISH_${finishReason}` : 'NO_CANDIDATE';
+    throw err;
+  }
   const content = result.candidates[0].content?.parts;
-  if (!Array.isArray(content) || content.some(p => typeof p.text !== 'string')) throw Error('incomplete');
-  return JSON.parse(content.map(p => p.text).join(''));
+  if (!Array.isArray(content)) { const err = Error('incomplete'); err.code = 'EMPTY_PARTS'; throw err; }
+  // Ignore reasoning/thought parts (e.g. `{ thought: true, text }` or `{ thoughtSignature }`) from thinking models.
+  const outputText = content.filter(p => typeof p?.text === 'string' && !p.thought).map(p => p.text).join('');
+  if (!outputText.trim()) { const err = Error('incomplete'); err.code = 'EMPTY_TEXT'; throw err; }
+  try {
+    return parseModelJson(outputText);
+  } catch {
+    const err = Error('incomplete');
+    err.code = 'INVALID_JSON';
+    throw err;
+  }
 }
 const row = r => ({ key: r.item, value: JSON.parse(r.content), revision: r.revision, updated: r.updated });
 async function parent(query, owner, id, expected) {
@@ -122,9 +198,9 @@ export async function analysis(action, body, { owner, email, query, manifest, en
         { title, subject, questionsText, referenceKey, writtenAnswer: writtenAnswer.trim(), mcqWrong },
         gradeSchema, send, signal,
         { apiKey: env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY, systemInstruction: gradeInstructions, maxOutputTokens: 2500 });
-      if (!validGradeResult(result)) throw Error('incomplete');
+      if (!validGradeResult(result)) { const err = Error('incomplete'); err.code = 'INVALID_METADATA'; throw err; }
       return Response.json({ result, model: chosenModel });
-    } catch (error) { return modelFailure(error); }
+    } catch (error) { return modelFailure(error, chosenModel); }
   }
   const { defaultModel, models } = geminiModels(env);
   const model = body.model ?? defaultModel;
@@ -141,9 +217,11 @@ export async function analysis(action, body, { owner, email, query, manifest, en
     try {
       const word = await generate(env, model, { term, kind, context }, wordSchema, send, signal);
       if (word?.term !== term || word.kind !== kind || Object.keys(word).some(k => !Object.hasOwn(wordSchema.properties, k)) ||
-        Object.keys(cardErrors(word, source)).length || typeof word.pattern !== 'string') throw Error('incomplete');
+        Object.keys(cardErrors(word, source)).length || typeof word.pattern !== 'string') {
+        const err = Error('incomplete'); err.code = 'INVALID_METADATA'; throw err;
+      }
       return Response.json({ word, model });
-    } catch (error) { return modelFailure(error); }
+    } catch (error) { return modelFailure(error, model); }
   }
   const { id, index, parentRevision, baseRevision, mutationId } = body;
   if (!uid(id) || !integer(index) || !integer(parentRevision) || !integer(baseRevision)) return fail(400, 'Thông số phần không hợp lệ.');
@@ -158,11 +236,12 @@ export async function analysis(action, body, { owner, email, query, manifest, en
     const [existing] = await query('SELECT revision FROM learning_progress WHERE owner=? AND item=?', owner, key);
     if ((existing?.revision ?? 0) !== baseRevision) return fail(409, 'Phần này đã thay đổi trên thiết bị khác.');
     try {
-      const lesson = await generate(env, model, { lines, before: parts[index - 1]?.map(l => l.original).join(' ').slice(-250) ?? '',
+      const rawLesson = await generate(env, model, { lines, before: parts[index - 1]?.map(l => l.original).join(' ').slice(-250) ?? '',
         after: parts[index + 1]?.map(l => l.original).join(' ').slice(0, 250) ?? '' }, lessonSchema, send, signal);
-      if (!validLesson(lesson, lines)) throw Error('incomplete');
+      const lesson = alignLesson(rawLesson, lines);
+      if (!validLesson(lesson, lines)) { const err = Error('incomplete'); err.code = 'INVALID_METADATA'; throw err; }
       return Response.json({ lesson, model });
-    } catch (error) { return modelFailure(error); }
+    } catch (error) { return modelFailure(error, model); }
   }
   if (action !== 'save' || !uid(mutationId) || !validLesson(body.lesson, lines) ||
     new TextEncoder().encode(JSON.stringify(body.lesson)).length > 45000) return fail(400, 'Phân tích chưa đủ metadata hợp lệ.');
@@ -180,8 +259,25 @@ export async function analysis(action, body, { owner, email, query, manifest, en
   baseRevision, owner, key, baseRevision, baseRevision, baseRevision);
   return saved ? Response.json(row(saved)) : fail(409, 'Transcript hoặc bản phân tích đã thay đổi. Không ghi đè.');
 }
-function modelFailure(error) {
-  return error.status === 429 ? fail(429, 'Gemini hết hạn mức/quota. Thử lại sau.') :
-    [401, 403].includes(error.status) ? fail(503, 'Gemini chưa được cấp quyền. Liên hệ người vận hành.') :
-      fail(502, 'Gemini lỗi hoặc trả thiếu metadata/JSON hợp lệ. Chưa lưu hay điền kết quả.');
+const safeErrorHints = {
+  FAILED_PRECONDITION: 'vùng chưa được hỗ trợ hoặc project chưa kích hoạt',
+  NOT_FOUND: 'model không khả dụng cho API key hiện tại',
+  HTTP_404: 'model không khả dụng cho API key hiện tại',
+  INVALID_ARGUMENT: 'tham số/schema không được model chấp nhận',
+  HTTP_400: 'yêu cầu hoặc vùng không hợp lệ',
+  FINISH_MAX_TOKENS: 'kết quả bị cắt ngắn (quá dài)',
+  FINISH_SAFETY: 'bị bộ lọc an toàn chặn',
+  INVALID_JSON: 'model không trả JSON hợp lệ',
+  INVALID_METADATA: 'model trả thiếu hoặc sai định dạng trường bắt buộc',
+  OVERSIZED: 'phản hồi vượt giới hạn kích thước'
+};
+function modelFailure(error, model = '') {
+  const code = typeof error?.code === 'string' && /^[A-Z0-9_]{1,40}$/.test(error.code) ? error.code : '';
+  const status = Number.isInteger(error?.status) ? error.status : null;
+  console.error(JSON.stringify({ event: 'gemini_analysis_failure', model, status, code: code || error?.name || 'UNKNOWN' }));
+  if (status === 429) return fail(429, 'Gemini hết hạn mức/quota. Thử lại sau.');
+  if (status === 401 || status === 403) return fail(503, 'Gemini chưa được cấp quyền. Liên hệ người vận hành.');
+  const hint = safeErrorHints[code] || (status ? `HTTP ${status}` : '');
+  const detail = hint ? ` (${hint})` : '';
+  return fail(502, `Gemini lỗi hoặc trả thiếu metadata/JSON hợp lệ${detail}. Chưa lưu hay điền kết quả.`);
 }

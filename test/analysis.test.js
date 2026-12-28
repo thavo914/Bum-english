@@ -246,3 +246,38 @@ test('partial failure keeps previous versions; atomic parent CAS catches changes
   assert.equal((await call('save', { ...base, index: 1, baseRevision: 1, lesson: lessonFor(parts[1]) }, undefined, 'grown', racy)).status, 409);
   assert.deepEqual(query('SELECT * FROM learning_progress WHERE item=?', analysisKey(base.id, 1))[0], before[1]);
 });
+
+test('thinking-model thought parts, thoughtSignature and smart apostrophes parse cleanly without breaking metadata checks', async t => {
+  const { call, transcript } = setup(t);
+  const text = "Mia: I don't skip breakfast after school.";
+  const base = await transcript(text);
+  const lines = transcriptParts(text)[0];
+  const lessonWithCurly = {
+    lines: [{ original: 'Mia: I don’t skip breakfast after school.', simple: "Mia: I always eat breakfast before school.", chunked: "Mia: I don't skip breakfast / after school." }],
+    terms: [{ line: 0, quote: 'after school', word }],
+    question: 'Does Mia skip breakfast?'
+  };
+  const thinkingEnvelope = Response.json({
+    candidates: [{
+      finishReason: 'STOP',
+      content: {
+        parts: [
+          { thought: true, text: 'Let me think carefully about the transcript...' },
+          { thoughtSignature: 'opaque-sig-token' },
+          { text: '```json\n' + JSON.stringify(lessonWithCurly) + '\n```' }
+        ]
+      }
+    }]
+  });
+  const ok = await call('transcript', { ...base, consent: true }, async () => thinkingEnvelope);
+  assert.equal(ok.status, 200);
+  const parsed = await ok.json();
+  assert.equal(parsed.lesson.lines[0].original, lines[0].original);
+
+  const notFound = await call('transcript', { ...base, consent: true }, async () =>
+    Response.json({ error: { code: 404, status: 'NOT_FOUND', message: 'secret-key-must-never-leak' } }, { status: 404 }));
+  assert.equal(notFound.status, 502);
+  const notFoundBody = await notFound.text();
+  assert.match(notFoundBody, /model không khả dụng/);
+  assert.ok(!notFoundBody.includes('secret-key-must-never-leak'));
+});

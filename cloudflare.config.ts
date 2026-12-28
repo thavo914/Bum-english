@@ -7,6 +7,8 @@ export default defineConfig({
     compatibilityDate: '2026-12-23',
     workersDev: true,
     previewUrls: false,
+    // Pin Worker to Singapore so Vietnam requests never hit unsupported Gemini regions (e.g. Hong Kong).
+    placement: { mode: 'targeted', region: 'gcp:asia-southeast1' },
     triggers: [triggers.scheduled({ schedule: '* * * * *' })],
     assets: { runWorkerFirst: true, htmlHandling: 'none' },
     env: {
