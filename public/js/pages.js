@@ -127,6 +127,41 @@ function lastListening({ docs, store }) {
   };
 }
 
+function onboardingGuide(openByDefault) {
+  const steps = [
+    ['1', 'book-open', 'Chọn tuần & mở bài hôm nay',
+      'Bấm <strong>Chọn tuần</strong> để chọn đúng tuần Tiếng Anh và Toán đang học, rồi mở bài ở mục <strong>Bài học hôm nay</strong>. Cuối mỗi phần, bấm <strong>Đánh dấu xong</strong> để nhận ⭐.'],
+    ['2', 'wallet-cards', 'Tra & lưu từ vựng khi đọc',
+      'Khi đọc Tiếng Anh, bấm vào từ in đậm hoặc <strong>bôi đen cụm bất kỳ</strong> để lưu vào <a href="#english/vocabulary">Từ vựng</a>. Hệ thống tự nhắc ôn theo lịch FSRS.'],
+    ['3', 'headphones', 'Nghe, phát âm & Transcript',
+      'Vào <a href="#english/listening">Luyện nghe</a> (DailyDictation + sổ lỗi), <a href="#english/pronunciation">Phát âm</a> (nghe mẫu & ghi âm) hoặc <a href="#english/transcript">Transcript &amp; Audio</a> để tách câu dễ hiểu và nghe lặp A–B.'],
+    ['4', 'flame', 'Giữ chuỗi 🔥 & đồng bộ',
+      'Học tương tác đủ <strong>10 phút/ngày</strong> sẽ thắp sáng chuỗi <strong>🔥</strong>. Bấm <strong>🍅 Pomodoro</strong> ở thanh trên để giữ nhịp 25 phút; khi thấy biểu tượng <strong>Đã lưu</strong> là tiến độ đã đồng bộ.']
+  ];
+  return `<details id="today-guide" class="panel guide-card"${openByDefault ? ' open' : ''}>
+    <summary class="guide-head">
+      <span class="guide-title">${icon('circle-help')}<span><strong>Hướng dẫn dùng nhanh Study Hub</strong><small>4 bước làm quen để tự học mỗi ngày</small></span></span>
+      <span class="guide-chevron" aria-hidden="true">${icon('chevron-down')}</span>
+    </summary>
+    <div class="guide-body">
+      <div class="guide-steps">${steps.map(([num, symbol, title, desc]) => `
+        <div class="guide-step">
+          <div class="guide-step-head"><span class="guide-num">${num}</span>${icon(symbol)}<strong>${title}</strong></div>
+          <p>${desc}</p>
+        </div>`).join('')}</div>
+      <div class="guide-tips">
+        <span>${icon('lightbulb')}<strong>Mẹo nhanh:</strong></span>
+        <span>Nhấn <kbd>Ctrl + K</kbd> để tìm bài Anh/Toán</span>
+        <span>Tự làm xong rồi mới mở đáp án ẩn</span>
+        <span>Xem <a href="#review/mistakes">Sổ lỗi sai</a> trước khi làm bài mới</span>
+      </div>
+      <div class="guide-foot">
+        <button type="button" id="today-guide-hide" class="secondary small">${icon('check')}Đã hiểu, thu gọn</button>
+      </div>
+    </div>
+  </details>`;
+}
+
 export function home(ctx) {
   const { main, docs, store, today } = ctx;
   const tasks = subjectsList.map(s => schedule(docs, s, store, today)).filter(Boolean);
@@ -141,12 +176,17 @@ export function home(ctx) {
     ['#english/vocabulary', 'wallet-cards', 'Ôn từ vựng', ''],
     ['#math/resources?filter=formula', 'sigma', 'Công thức Toán', '']
   ];
+  let guideOpen = true;
+  try { guideOpen = localStorage.getItem('studyhub:guide-seen') !== '1'; } catch { /* ignore */ }
   main.innerHTML = `<section class="hero">
     <div class="hero-copy">
       <div class="date">${icon('calendar-days')}${esc(displayDate(today))}</div>
       <h1>Chào bạn! <span>👋</span></h1>
       <p>${esc(intro)}</p>
-      <a class="primary" href="${next?.href || '#review'}">${icon('play')}${next?.active ? 'Học tiếp' : next ? 'Bắt đầu học' : 'Ôn lại'}</a>
+      <div class="hero-actions">
+        <a class="primary" href="${next?.href || '#review'}">${icon('play')}${next?.active ? 'Học tiếp' : next ? 'Bắt đầu học' : 'Ôn lại'}</a>
+        <button type="button" id="today-guide-open" class="secondary">${icon('circle-help')}Hướng dẫn dùng</button>
+      </div>
     </div></section>
     <div class="dashboard"><section>
       <div class="heading lesson-heading"><h2>Bài học hôm nay</h2>
@@ -159,12 +199,28 @@ export function home(ctx) {
         ['audio', 'headphones', 'Audio của mình', 'Nghe lặp A–B · Playlist riêng']
       ].map(([tab, symbol, title, description]) => `<a class="panel" href="#english/${tab}">${icon(symbol)}<strong>${title}</strong><small>${description}</small></a>`).join('')}</div>
       ${due.slice(0, 2).map(row => `<a class="retry" href="#review/mistakes">${icon('refresh-cw')}Thử lại: ${esc(row.value.reason)}${icon('chevron-right')}</a>`).join('')}
+      ${onboardingGuide(guideOpen)}
     </section><aside class="stack">${activity(ctx)}
       <section class="panel quick"><h2>Truy cập nhanh</h2>
         ${shortcuts.map(([href, name, label, badge]) => `<a href="${href}"><span class="tile">${icon(name)}</span>${label}
           ${badge ? `<small>${badge}</small>` : ''}${icon('chevron-right')}</a>`).join('')}
       </section></aside></div>`;
   $('#weeks').onclick = () => chooseWeeks(ctx);
+  const guide = $('#today-guide');
+  const rememberGuide = closed => {
+    try { localStorage.setItem('studyhub:guide-seen', closed ? '1' : '0'); } catch { /* ignore */ }
+  };
+  guide?.addEventListener('toggle', () => rememberGuide(!guide.open));
+  $('#today-guide-hide')?.addEventListener('click', () => {
+    if (guide) guide.open = false;
+    rememberGuide(true);
+  });
+  $('#today-guide-open')?.addEventListener('click', () => {
+    if (!guide) return;
+    guide.open = true;
+    rememberGuide(false);
+    guide.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 }
 
 export function library(ctx, subject, tab = 'lessons', params) {

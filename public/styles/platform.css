@@ -88,6 +88,41 @@ audio[hidden] { display: none; }
 }
 .gemini-tools p { font-size: .87rem; color: var(--muted); margin-bottom: 0; }
 .gemini-model { display: grid; gap: 6px; margin-block: 12px; }
+
+/* Quick-Start Onboarding Guide on #today */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 23px; }
+.hero-actions .primary { margin-top: 0; }
+.hero-actions .secondary { padding: 12px 18px; border-radius: 14px; font-size: 15px; background: rgba(255, 255, 255, .85); border-color: #a4ded2; color: #0b5d53; }
+.hero-actions .secondary:hover { background: #fff; border-color: #087e72; }
+.guide-card { margin-top: 18px; padding: 0; overflow: hidden; }
+.guide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; cursor: pointer; list-style: none; }
+.guide-head::-webkit-details-marker { display: none; }
+.guide-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.guide-title > .icon { width: 22px; height: 22px; color: #078575; flex: none; }
+.guide-title strong { display: block; font-size: 1rem; color: var(--ink); }
+.guide-title small { display: block; font-size: .83rem; color: var(--muted); margin-top: 2px; }
+.guide-chevron { display: inline-flex; color: var(--muted); transition: transform .2s; flex: none; }
+.guide-card[open] .guide-chevron { transform: rotate(180deg); }
+.guide-body { padding: 0 20px 20px; border-top: 1px solid var(--line); }
+.guide-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.guide-step { background: #f5faf9; border: 1px solid #d9ece7; border-radius: 14px; padding: 14px 15px; }
+.guide-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.guide-step-head .icon { width: 16px; height: 16px; color: #078575; flex: none; }
+.guide-step-head strong { font-size: .92rem; line-height: 1.35; }
+.guide-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #087e72; color: #fff; font-size: .76rem; font-weight: 800; flex: none; }
+.guide-step p { margin: 0; font-size: .86rem; line-height: 1.55; color: #365066; overflow-wrap: anywhere; }
+.guide-step a, .guide-tips a { color: #077468; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.guide-tips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; padding: 11px 14px; border-radius: 12px; background: #fff9eb; border: 1px solid #f4dfae; font-size: .83rem; color: #6c4b14; }
+.guide-tips > span { display: inline-flex; align-items: center; gap: 5px; }
+.guide-tips .icon { width: 15px; height: 15px; color: #c78114; flex: none; }
+.guide-tips kbd { padding: 1px 6px; border-radius: 5px; border: 1px solid #e0cb98; background: #fff; font-size: .78rem; font-family: ui-monospace, Consolas, monospace; color: #47320d; }
+.guide-foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 640px) {
+  .guide-head { padding: 15px 16px; }
+  .guide-body { padding: 0 16px 16px; }
+  .guide-steps { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions .primary, .hero-actions .secondary { width: auto; font-size: 14px; padding: 11px 15px; }
+}
 .gemini-model select { width: 100%; min-width: 0; max-width: 100%; }
 .top #profile { width: 41px; height: 41px; background: #edf5f3; color: #376c63; }
 .top #profile .icon { width: 22px; height: 22px; }
