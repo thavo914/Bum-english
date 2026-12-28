@@ -193,10 +193,10 @@ try {
   await page.click('#navigation a[href="#english"]');
   await page.click('.tabs a[href="#english/transcript"]');
   await page.click('#lesson-sample');
-  page.once('dialog', dialog => dialog.accept());
   await page.click('#transcript-gemini');
   await page.waitForFunction(() => location.hash.includes('?id='));
   await page.waitForSelector(`#transcript-attachment option[value="${first}"]`, { state: 'attached' });
+  await page.click('#lesson-composer-close');
   await page.fill('#transcript-title', 'My private transcript');
   await page.selectOption('#transcript-category', 'exam');
   await page.fill('#transcript-code', 'Story 1');
@@ -445,7 +445,6 @@ try {
   await toeicPage.waitForSelector('#lesson-input');
   await toeicPage.fill('#lesson-input', toeicText);
   assert.match(await toeicPage.innerText('#lesson-count'), /· 1 phần$/);
-   toeicPage.once('dialog', dialog => dialog.accept());
    await toeicPage.click('#transcript-gemini');
   await toeicPage.waitForSelector('.lesson-part');
   assert.equal(await toeicPage.innerText('.lesson-part h2'), 'Phần 1/1');

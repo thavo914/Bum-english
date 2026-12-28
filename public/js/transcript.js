@@ -67,23 +67,33 @@ function renderAnalysis(ctx, record, id, parts, capture, refreshHistory) {
       </div>
       <small>${cached ? `Gemini · bản ${cached.version} · đã lưu · ${esc(cached.model)}` : 'Lời thoại gốc · chưa có phân tích Gemini cho phần này'}</small>
       <p>${cached ? 'Chọn cụm tô màu để xem nghĩa, hoặc bôi đen cụm khác để lưu thành thẻ.' :
-        'Bấm “Phân tích transcript” để dùng Gemini. Phần này chỉ hiển thị lời thoại đã lưu, không tự tạo giải thích hoặc đáp án.'}</p>
+        'Bản gốc đã được giữ nguyên. Bấm “Phân tích transcript” để tạo bản Plain English và từ vựng bằng Gemini.'}</p>
       <div class="transcript-compare">
-        <section class="transcript-column"><h3>Bản gốc</h3>${lines.map(line => `<div class="lesson-line line-original" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${highlight(line)}</span>${audioButton(line.original, 'Nghe câu')}</div>`).join('')}</section>
-        ${cached ? `<section class="transcript-column plain-column"><h3>Plain English · Dễ hiểu</h3>${lines.map(line => `<div class="lesson-line line-simple" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${esc(line.simple)}</span>${audioButton(line.simple, 'Nghe bản đơn giản')}</div>`).join('')}</section>` : ''}
+        <section class="transcript-column original-column" aria-labelledby="original-heading"><h3 id="original-heading">Bản gốc</h3>
+          ${lines.map(line => `<div class="lesson-line line-original" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${highlight(line)}</span>${audioButton(line.original, 'Nghe câu')}</div>`).join('')}
+          ${cached ? `<div class="column-vocabulary"><h4>Từ vựng & cách diễn đạt · ${glossary.length}</h4>
+            <p class="fine-print">Bấm cụm tô màu để xem nghĩa. Nhãn CEFR là ước lượng theo ngữ cảnh.</p>
+            ${glossary.map(({ quote, word: w, number, original }, i) => `<details class="lesson-term" data-entry="${number}">
+              <summary><b lang="en">${esc(quote)}</b> · ${esc(w.meaningVi)}</summary>
+              ${wordInfo(w)}
+              ${w.plain ? `<p>Nói đơn giản: <b lang="en">${esc(w.plain)}</b></p>` : ''}
+              <p lang="en">${esc(w.example || original)}${audioButton(w.example || original, 'Nghe ví dụ')}</p>
+              <button class="secondary small" data-keep="${i}">${icon('bookmark')}Lưu vào kho thẻ</button>
+            </details>`).join('') || '<p>Gemini không chọn cụm từ cho phần này. Bạn có thể bôi đen một cụm để lưu thẻ.</p>'}</div>` : ''}
+        </section>
+        <section class="transcript-column plain-column" aria-labelledby="plain-heading"><h3 id="plain-heading">Plain English · A2–B1</h3>
+          ${cached ? `${lines.map(line => `<div class="lesson-line line-simple" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${esc(line.simple)}</span>${audioButton(line.simple, 'Nghe bản đơn giản')}</div>`).join('')}
+            <button class="text-link" id="copy-plain">${icon('files')}Sao chép bản đơn giản</button>
+            ${glossary.length ? `<div class="column-vocabulary"><h4>Hiểu từ/cụm bằng tiếng Anh đơn giản</h4>
+              <dl class="plain-word-list">${glossary.map(({ quote, word }) => `<div><dt lang="en">${esc(quote)}</dt><dd lang="en">${esc(word.plain)}</dd></div>`).join('')}</dl></div>` : ''}` :
+            `<div class="plain-empty"><p>Chưa có bản viết lại từ Gemini cho phần này.</p>
+              <p>Mục tiêu: dùng từ quen thuộc và câu ngắn A2–B1, giữ nguyên người nói, thông tin và điều kiện của bản gốc.</p>
+              <button class="primary small" data-analyze-part ${!ctx.store.analysis?.eligible || !ctx.store.analysis.configured ? 'disabled' : ''}>${icon('sparkles')}Phân tích transcript</button>
+              ${ctx.store.analysis?.configured ? '' : '<p>Gemini chưa cấu hình trên máy chủ. Không tự tạo bản viết lại.</p>'}</div>`}
+        </section>
       </div>
-      ${cached ? `<button class="text-link" id="copy-plain">${icon('files')}Sao chép bản đơn giản</button>
-      <div class="line-tip"><strong>Câu hỏi từ Gemini</strong>
+      ${cached ? `<div class="line-tip"><strong>Câu hỏi từ Gemini</strong>
         <b lang="en">${esc(cached.lesson.question)}</b>${audioButton(cached.lesson.question, 'Nghe câu hỏi')}</div>
-      <h3>Từ vựng & cách diễn đạt · ${glossary.length}</h3>
-      <p class="fine-print">Bấm cụm tô màu để xem nghĩa. Nhãn CEFR là ước lượng theo ngữ cảnh, không phải mọi từ đều khó.</p>
-      ${glossary.map(({ quote, word: w, number, original }, i) => `<details class="lesson-term" data-entry="${number}">
-        <summary><b lang="en">${esc(quote)}</b> · ${esc(w.meaningVi)}</summary>
-        ${wordInfo(w)}
-        ${w.plain ? `<p>Nói đơn giản: <b lang="en">${esc(w.plain)}</b></p>` : ''}
-        <p lang="en">${esc(w.example || original)}${audioButton(w.example || original, 'Nghe ví dụ')}</p>
-        <button class="secondary small" data-keep="${i}">${icon('bookmark')}Lưu vào kho thẻ</button>
-      </details>`).join('') || '<p>Gemini không chọn cụm từ cho phần này. Bạn có thể bôi đen một cụm để lưu thẻ.</p>'}
       <details class="shadowing"><summary>🧱 Chunked Transcript · Luyện nói theo cụm</summary>
         <p>Nghỉ nhẹ ở dấu /, sau đó nghe lại và nói theo.</p>
         ${lines.map(line => `<p lang="en">${esc(line.label)}<span data-line>${esc(line.chunked)}</span>${audioButton(line.original, 'Nghe lại câu')}</p>`).join('')}
@@ -99,6 +109,8 @@ function renderAnalysis(ctx, record, id, parts, capture, refreshHistory) {
     };
     $('#part-back').onclick = () => move(-1);
     $('#part-next').onclick = () => move(1);
+    const analyze = $('[data-analyze-part]', root);
+    if (analyze) { analyze.disabled = $('#transcript-gemini').disabled; analyze.onclick = () => $('#transcript-gemini').click(); }
     all('[data-term]', root).forEach(btn => btn.onclick = () => {
       if (!getSelection().isCollapsed) return;
       const card = $(`[data-entry="${btn.dataset.term}"]`, root);
@@ -150,8 +162,9 @@ export async function transcript(ctx, params, header) {
         <div id="lesson-saved"></div>
       </section>
       <section class="panel block transcript-composer" id="lesson-composer">
-        <div class="heading"><h2>✍️ Thêm / Phân tích bài</h2><button class="text-link" id="lesson-composer-close" aria-expanded="true">Thu gọn</button></div>
-        <div id="lesson-composer-body">
+        <div class="heading"><h2>${record ? '✍️ Hội thoại gốc · Chỉnh sửa bài' : '✍️ Thêm / Phân tích bài'}</h2>
+          <button class="text-link" id="lesson-composer-close" aria-controls="lesson-composer-body" aria-expanded="${!record}">${record ? 'Mở chỉnh sửa' : 'Thu gọn'}</button></div>
+        <div id="lesson-composer-body"${record ? ' hidden' : ''}>
         <div id="transcript-settings">
           <label class="field">Tiêu đề<input id="transcript-title" maxlength="160" placeholder="Ví dụ: Short Talk 64 · City Council"></label>
           <label class="field">Nhóm<select id="transcript-category"><option value="exam">TOEIC / Bài học</option><option value="other">Nguồn khác · YouTube / Podcast</option></select></label>
@@ -165,13 +178,6 @@ export async function transcript(ctx, params, header) {
         <div class="actions"><button class="text-link" id="lesson-sample">Dùng ví dụ</button>
           <button class="text-link" id="input-save" disabled>${icon('bookmark')}Lưu cụm đã chọn</button>
           <button class="text-link" id="lesson-clear">Xóa nội dung</button></div>
-        <div class="gemini-tools">
-          ${geminiModelSelect(store, 'transcript-model')}
-          <button class="primary" id="transcript-gemini" type="button" disabled>${icon('sparkles')}Phân tích transcript</button>
-          <p id="transcript-gemini-status" role="status">${!store.analysis?.eligible ? 'Đăng nhập để dùng Gemini.' :
-            !store.analysis.configured ? 'Gemini chưa cấu hình trên máy chủ. Lời thoại và kết quả Gemini đã lưu vẫn đọc được.' :
-              'Dùng Gemini · Chỉ gửi sau khi bạn xác nhận; có thể tính phí API. Lời thoại được lưu tự động trước khi phân tích.'}</p>
-        </div>
         <div class="transcript-attachments">
           <label class="field">Audio đã lưu<select id="transcript-attachment"><option value="">Không có audio</option></select></label>
           <label class="field">Đính kèm MP3 / audio · tối đa 15 MB, giữ 90 ngày<input type="file" id="transcript-upload" accept="audio/mpeg,audio/mp4,audio/wav,audio/webm,audio/ogg,audio/x-m4a"></label>
@@ -180,7 +186,15 @@ export async function transcript(ctx, params, header) {
           <a class="text-link" href="#english/audio">Mở kho audio riêng</a>
         </div>
       </section>
-      </div></section>
+      </div>
+        <div class="gemini-tools">
+          ${geminiModelSelect(store, 'transcript-model')}
+          <button class="primary" id="transcript-gemini" type="button" disabled>${icon('sparkles')}Phân tích transcript</button>
+          <p id="transcript-gemini-status" role="status">${!store.analysis?.eligible ? 'Đăng nhập để dùng Gemini.' :
+            !store.analysis.configured ? 'Gemini chưa cấu hình trên máy chủ. Lời thoại và kết quả Gemini đã lưu vẫn đọc được.' :
+              'Bấm Phân tích để gửi văn bản sang Gemini; có thể tính phí API. Lời thoại được lưu tự động trước khi phân tích.'}</p>
+        </div>
+      </section>
       <div id="transcript-analysis-job" aria-live="polite"></div>
       <div id="lesson-results"></div>
       <button class="primary" id="phrase-save" type="button" aria-haspopup="dialog" aria-controls="modal" hidden>${icon('bookmark')}Lưu từ/cụm từ</button>
@@ -287,6 +301,7 @@ export async function transcript(ctx, params, header) {
     run.disabled = !store.analysis?.eligible || !store.analysis.configured || !text || tooLong || busy ||
       /^https?:\/\/\S+$/i.test(text) || !/[a-z]/i.test(text) || !transcriptParts(text).length;
     run.textContent = busy ? 'Gemini đang phân tích…' : 'Phân tích transcript';
+    for (const button of all('[data-analyze-part]')) button.disabled = run.disabled;
     input.disabled = busy;
     $('#transcript-model').disabled = busy;
     $('#lesson-sample').disabled = !!text || busy;
@@ -306,7 +321,6 @@ export async function transcript(ctx, params, header) {
     const existing = store.entries('transcript').find(row => row.value.text === text && (!origin || row.value.source === origin));
     const target = existing?.key.split(':')[1] ?? crypto.randomUUID(), key = `transcript:${target}`;
     const started = await historyTools.run(target, {
-      consentDetails: pendingFile ? ' Tệp audio đã chọn cũng sẽ được lưu trong kho riêng (90 ngày); chỉ văn bản được gửi sang Gemini.' : '',
       prepare: async () => {
       if (!existing) store.set(key, { text, source: origin, part: 0 });
       await uploadPending();
@@ -329,13 +343,14 @@ export async function transcript(ctx, params, header) {
   if (id) historyTools.restore(id);
   update();
   const refreshHistory = library.render;
-  $('#lesson-composer-close').onclick = e => {
-    const body = $('#lesson-composer-body'); body.hidden = !body.hidden;
-    e.currentTarget.textContent = body.hidden ? 'Mở rộng' : 'Thu gọn';
-    e.currentTarget.setAttribute('aria-expanded', String(!body.hidden));
-  };
+  function expandComposer(expanded) {
+    $('#lesson-composer-body').hidden = !expanded;
+    $('#lesson-composer-close').textContent = expanded ? 'Thu gọn' : 'Mở chỉnh sửa';
+    $('#lesson-composer-close').setAttribute('aria-expanded', String(expanded));
+  }
+  $('#lesson-composer-close').onclick = () => expandComposer($('#lesson-composer-body').hidden);
   $('#lesson-new').onclick = e => {
-    if (!id) { e.preventDefault(); $('#lesson-composer-body').hidden = false; $('#lesson-composer-close').setAttribute('aria-expanded', 'true'); input.focus(); }
+    if (!id) { e.preventDefault(); expandComposer(true); input.focus(); }
   };
   const bank = await wordBank(signal);
   if (signal.aborted) return;

@@ -2,7 +2,7 @@
 
 **Study Hub** hỗ trợ học tiếng Anh nền tảng, luyện nghe, từ vựng, transcript và Toán. Giao diện và quyền Gemini không gắn với hồ sơ Bum. Giữ nguyên bộ học liệu, đề thi, dữ liệu học và lịch sử FSRS.
 
-Gemini là công cụ tùy chọn, chỉ gửi nội dung khi người dùng chủ động xác nhận. Việc vận hành tuân thủ [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms); bỏ nhãn tuổi không thay đổi chính sách Access đang áp dụng.
+Gemini là công cụ tùy chọn, chỉ gửi nội dung khi người dùng chủ động bấm Phân tích, không hỏi lại bằng hộp xác nhận. Việc vận hành tuân thủ [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms); bỏ nhãn tuổi không thay đổi chính sách Access đang áp dụng.
 
 ---
 
@@ -98,12 +98,15 @@ nephew-study/
 
 ### Transcript & Audio
 
-Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.000 ký tự tiếng Anh hoặc bấm **Dùng ví dụ**, chọn model rồi bấm **Phân tích transcript**. Đây là một thao tác dùng **Gemini**: sau khi bạn xác nhận, ứng dụng tự lưu lời thoại, chờ đồng bộ thành công rồi mới gọi model. Không còn bước/nút phân tích cục bộ hay fallback giải thích tự tạo. Hủy xác nhận không lưu bài mới hoặc gọi API; lỗi lưu không gọi model và giữ bản nhập để thử lại. Mở lịch sử chỉ đọc lời thoại/kết quả Gemini đã lưu, không tự gọi model. Văn bản, vị trí, thẻ và lịch sử ôn đồng bộ theo tài khoản và có trong **🔥 → Xuất JSON**.
+**Xem thử không cần Gemini key:** chạy `npm run dev:demo`, mở [demo local](http://127.0.0.1:3001/#english/transcript?id=00000000-0000-4000-8000-000000000d01), rồi bấm **Phân tích transcript**. Banner **DEMO LOCAL** chỉ rõ kết quả soạn sẵn, không phải phản hồi Gemini. Chỉ hỗ trợ bài mẫu “Đổi lịch trận đấu” và nút **Dùng ví dụ**; không giả lập phân tích văn bản khác. Server demo chỉ nghe ở `127.0.0.1:3001`, dùng DB/audio riêng dưới `.generated/local-demo/`, không đọc `.env`, không gửi request provider, không thay dữ liệu local chính hoặc production. `npm run dev` vẫn giữ nguyên: thiếu key thì nút phân tích bị tắt, không fallback sang demo.
+
+Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.000 ký tự tiếng Anh hoặc bấm **Dùng ví dụ**, chọn model rồi bấm **Phân tích transcript**. Đây là một thao tác dùng **Gemini**: bấm là chạy, không có hộp xác nhận; ứng dụng tự lưu lời thoại, chờ đồng bộ thành công rồi mới gọi model. Không còn bước/nút phân tích cục bộ hay fallback giải thích tự tạo. Lỗi lưu không gọi model và giữ bản nhập để thử lại. Mở lịch sử hoặc chỉ sửa nội dung không tự gọi model. Văn bản, vị trí, thẻ và lịch sử ôn đồng bộ theo tài khoản và có trong **🔥 → Xuất JSON**.
 
 - **Kho bài nghe**: tìm không dấu theo tiêu đề/mã bài/lời thoại, lọc nhóm hoặc bài có audio, sắp theo lần cập nhật. C1/C2/N1/N2 trong danh sách là bốn dấu **Chép lần 1/2, Nghe lại lần 1/2**, không phải trình độ CEFR.
 - **Playlist**: chọn nhiều audio hoặc tối đa bốn bài học chưa đủ N1/N2. Lựa chọn đồng bộ theo tài khoản; lọc thư viện không làm đổi hàng đợi đang phát. Audio lỗi được bỏ qua khi bật phát nối tiếp. Trình phát ghim trong trang transcript; chuyển sang trang khác sẽ dừng và giải phóng audio.
 - **Thêm bài**: nhập tên/nhóm/mã, chọn audio đã lưu hoặc đính kèm tệp riêng. Audio tối đa 15 MB, giữ 90 ngày, không gửi sang Gemini. Tải lỗi giữ bản nhập và dùng lại ID tệp khi thử lại; có thể lưu/gắn audio riêng cho bài đã có.
-- **Đọc và luyện nói**: hai cột **Bản gốc / Plain English**, tô màu cụm từ theo metadata thật, lưu thẻ từ vùng chọn, **Chunked Transcript** và nháp **Storytelling** theo bốn gợi ý. Bài cũ chưa có kết quả Gemini chỉ hiện nguyên văn, không tự tạo bản giải thích.
+- **Đọc và luyện nói**: phần phân tích luôn chia hai cột: **Bản gốc + từ/cụm cần học** bên trái, **Plain English · A2–B1 + giải nghĩa bằng tiếng Anh đơn giản** bên phải. Gemini được yêu cầu viết lại toàn bộ lời thoại bằng từ quen thuộc/câu ngắn hơn, không tóm tắt hoặc đổi thông tin, điều kiện, người nói. Tô màu theo metadata thật; giữ lưu thẻ từ vùng chọn, **Chunked Transcript** và nháp **Storytelling**. Chưa có kết quả thì cột phải báo trống và cho bấm Phân tích, không tự tạo nội dung.
+- Khi mở bài đã lưu, khung **Hội thoại gốc · Chỉnh sửa bài** mặc định thu gọn; model/nút Phân tích vẫn hiển thị. Bài mới mở sẵn khung nhập. Kết quả Gemini cũ vẫn đọc nguyên trạng, không tự gọi lại model; muốn áp dụng prompt A2–B1 mới cho bài cũ thì chủ động phân tích lại.
 
 Mỗi phần cho phép tối đa **30 câu hoặc 3.000 ký tự nội dung** (trước đây 6 câu/1.200 ký tự), giúp hội thoại ngắn như bài TOEIC mẫu giữ trong một phần. Bài dài hơn vẫn được chia và giữ đủ nội dung. Transcript cũ tự hiển thị theo giới hạn mới; nếu vị trí đã lưu vượt số phần mới thì hiển thị phần cuối hợp lệ, không sửa/xóa văn bản hoặc lịch sử đã lưu.
 
@@ -113,7 +116,7 @@ Bôi đen từ/cụm trong phần phân tích sẽ hiện pop-up **Lưu từ/c�
 
 Xem [phạm vi, cấu hình, validation, D1/CAS và kiểm thử](study-web/GEMINI_ANALYSIS.md). Mọi người dùng đã đăng nhập đều thấy nút, không cần danh sách cấp quyền theo hồ sơ. Thiếu API key thì nút bị vô hiệu hóa và báo rõ **Gemini chưa cấu hình**. Không xóa bảng người dùng hay dữ liệu cũ.
 
-- Có **Phân tích từ vựng bằng Gemini** trong form thêm/sửa thẻ, nút **Phân tích transcript** ở trang transcript và **Phân tích lại · Gemini** trong lịch sử. Chỉ gọi sau bấm/xác nhận nội dung và phí; thiếu key thì nút bị vô hiệu hóa, không dùng phân tích cục bộ thay thế. Không tự tạo thẻ hàng loạt, không chat/TTS/STT.
+- Có **Phân tích từ vựng bằng Gemini** trong form thêm/sửa thẻ, nút **Phân tích transcript** ở trang transcript và **Phân tích lại · Gemini** trong lịch sử. Chỉ gọi khi bấm nút, không có popup hỏi lại; thông tin gửi nội dung/phí nằm ngay cạnh nút. Thiếu key thì nút bị vô hiệu hóa, không dùng phân tích cục bộ thay thế. Không tự tạo thẻ hàng loạt, không chat/TTS/STT.
 - **Model mặc định: `gemini-helium`**. Đổi tại ô **Model Gemini** ở trang Transcript hoặc form thẻ: Helium, 3.5 Flash-Lite, Neon, Carbon. Lựa chọn đồng bộ riêng theo tài khoản; chọn **Mặc định** để quay về cấu hình server. Đổi lựa chọn không gọi API hay sửa kết quả/lịch ôn cũ. Một lượt nhiều phần giữ nguyên model lúc bắt đầu, kể cả khi tiếp tục sau lỗi.
 - `GEMINI_MODEL` là biến Text phía server (có thể đổi mặc định); `GEMINI_API_KEY` là Secret, không gửi về trình duyệt. Server chỉ chấp nhận model trong danh sách hỗ trợ hoặc model mặc định hợp lệ do người vận hành cấu hình; không nhận URL/provider tùy ý và không tự fallback khi lỗi/quota.
 - Kết quả Gemini luôn phải đủ cụm, nhóm, nghĩa Việt, Plain English, CEFR, loại chi tiết, ví dụ và nguồn; grammar/structure cần pattern. Form nhập tay giữ tương thích mặc định. Muốn bắt buộc metadata đầy đủ khi lưu/sửa thủ công, đặt `REQUIRE_COMPLETE_CARD_METADATA=true` phía server, độc lập với quyền dùng Gemini.

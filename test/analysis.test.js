@@ -185,6 +185,25 @@ test('new transcript analysis requires intact quotes and complete metadata, whil
   assert.equal(db.prepare("SELECT count(*) AS n FROM learning_progress WHERE item GLOB 'analysis:*'").get().n, 0);
 });
 
+test('Transcript prompt targets a complete A2-B1 rewrite with easier words while preserving source and logic', async t => {
+  const { call, transcript } = setup(t);
+  const text = 'Mia: We may postpone the match unless the rain stops.', base = await transcript(text);
+  const lines = transcriptParts(text)[0], lesson = { ...lessonFor(lines), lines: lines.map(({ original }) => ({
+    original, simple: 'If the rain does not stop, we may play the match later.', chunked: original
+  })) };
+  const result = await call('transcript', { ...base, consent: true }, async (url, init) => {
+    const request = JSON.parse(init.body), prompt = request.systemInstruction.parts[0].text;
+    assert.match(prompt, /natural spoken A2-B1 English/);
+    assert.match(prompt, /replace difficult words and idioms with familiar everyday words/);
+    assert.match(prompt, /Never summarize, translate, answer, add or omit facts/);
+    assert.match(prompt, /Keep every condition connected to its result/);
+    assert.deepEqual(JSON.parse(request.contents[0].parts[0].text).lines, lines);
+    return response(lesson);
+  });
+  assert.equal(result.status, 200);
+  assert.deepEqual((await result.json()).lesson, lesson);
+});
+
 test('part replacement is idempotent, scoped, version-checked and never revives edited/deleted transcripts', async t => {
   const { call, transcript, run, query } = setup(t), base = await transcript();
   const lesson = lessonFor(transcriptParts(sentence)[0]), payload = { ...base, lesson };

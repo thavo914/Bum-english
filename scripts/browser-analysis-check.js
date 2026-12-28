@@ -47,13 +47,10 @@ try {
   page.setDefaultTimeout(12000);
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', r => { if (!r.url().startsWith(origin) && !r.url().startsWith('blob:')) external.push(r.url()); });
-  let consent = true;
+  const analysisDialogs = [];
   page.on('dialog', d => {
-    if (/Có thể tính phí API/.test(d.message())) {
-      assert.match(d.message(),/^Gửi /);
-      assert.doesNotMatch(d.message(),/tuổi|trưởng thành/);
-    }
-    return consent ? d.accept() : d.dismiss();
+    analysisDialogs.push(d.message());
+    return d.dismiss();
   });
   const read = async (tab = page, base = origin) => (await tab.request.post(base + '/api/study/progress', { data: {} })).json();
   const write = async (key, value) => {
@@ -169,10 +166,6 @@ try {
   assert.equal(await page.inputValue('#transcript-model'), 'gemini-4-neon');
   assert.equal(transcriptCalls, 0);
   assert.match(await page.innerText('.lesson-part'), /Old saved question/);
-  consent = false;
-  await page.click('#transcript-gemini');
-  assert.equal(transcriptCalls, 0);
-  consent = true;
   let saveAttempts = 0;
   await page.route('**/api/analysis/save', async route => {
     saveAttempts++;
@@ -269,13 +262,11 @@ try {
   assert.equal((await read()).rows.find(r => r.key === badKey).value.level, 'A1');
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);
-  // New/edited transcripts use one explicit Gemini action: cancel has no
-  // side effects, a failed parent write calls no model, and errors never
-  // fabricate a local explanation.
+  // New/edited transcripts run from one click without a confirmation dialog.
+  // A failed parent write calls no model; reads/edits never send content.
   const primary = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   primary.setDefaultTimeout(12000);
-  let acceptPrimary = false;
-  primary.on('dialog', dialog => acceptPrimary ? dialog.accept() : dialog.dismiss());
+  primary.on('dialog', dialog => { analysisDialogs.push(dialog.message()); return dialog.dismiss(); });
   primary.on('pageerror', error => errors.push(error.message));
   const primaryRead = () => read(primary, learnerOrigin);
   await primary.goto(`${learnerOrigin}/#english/transcript`);
@@ -288,11 +279,9 @@ try {
   assert.equal(await primary.isDisabled('#transcript-gemini'), true);
   await primary.fill('#lesson-input', draft);
   assert.equal(await primary.isEnabled('#transcript-gemini'), true);
-  await primary.click('#transcript-gemini');
   assert.equal(transcriptCalls, beforePrimary);
   assert.equal((await primaryRead()).rows.filter(row => row.key.startsWith('transcript:')).length, 0);
   assert.equal(await primary.inputValue('#lesson-input'), draft);
-  acceptPrimary = true;
   await primary.route('**/api/study/sync', route => route.request().postDataJSON().key.startsWith('transcript:')
     ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Parent unavailable (mock)' }) })
     : route.continue());
@@ -313,6 +302,7 @@ try {
   await primary.waitForSelector('.lesson-part');
   assert.equal(transcriptCalls, beforePrimary + 1); // History reads never re-analyze.
   const edited = `${draft}\nWe will call a friend.`;
+  await primary.click('#lesson-composer-close');
   await primary.fill('#lesson-input', edited);
   await primary.click('#transcript-gemini');
   await primary.waitForFunction(old => location.hash !== old && document.querySelector('.lesson-part')?.textContent.includes('Gemini · bản'),
@@ -328,6 +318,7 @@ try {
     await primary.screenshot({ path: `.generated/transcript-gemini-only-${width}.png` });
   }
   await primary.close();
+  assert.deepEqual(analysisDialogs, [], 'Gemini actions must not open confirmation dialogs');
   assert.deepEqual(errors, []);
   console.log('PASS signed-in Gemini (mock): access for learner/admin, metadata policy/errors/focus, visible transcript action, stale results, no background calls, part CAS/retry without repeat model calls, legacy outbox recovery, cross-device cache/backup and 320/375px.');
 } finally {

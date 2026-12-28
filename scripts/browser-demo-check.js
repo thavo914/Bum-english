@@ -1,0 +1,55 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { createDemoApp } from './demo-server.js';
+import { demoTranscriptId } from './fixtures/transcript-demo.js';
+
+fs.mkdirSync('.generated', { recursive: true });
+const directory = fs.mkdtempSync('.generated/demo-browser-');
+const demo = createDemoApp({ directory });
+const server = demo.app.listen(0, '127.0.0.1');
+const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
+try {
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const page = await browser.newPage({ viewport: { width: 1366, height: 1000 } });
+  page.setDefaultTimeout(12000);
+  const external = [], errors = [], dialogs = [];
+  page.on('request', request => { if (!request.url().startsWith(origin)) external.push(request.url()); });
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('dialog', dialog => { dialogs.push(dialog.message()); return dialog.dismiss(); });
+  await page.goto(`${origin}/#english/transcript?id=${demoTranscriptId}`);
+  await page.waitForSelector('#transcript-gemini:enabled');
+  assert.match(await page.innerText('#local-demo-banner'), /Không phải Gemini thật/);
+  assert.equal(await page.isHidden('#lesson-composer-body'), true);
+  assert.equal(await page.locator('.line-simple').count(), 0);
+  await page.click('#transcript-gemini');
+  await page.waitForSelector('.plain-column .line-simple');
+  assert.equal(await page.locator('.transcript-compare > section').count(), 2);
+  assert.match((await page.locator('.line-simple').allTextContents()).join(' '), /plan it again for Friday/);
+  assert.equal(await page.locator('.original-column .lesson-term').count(), 2);
+  assert.match(await page.innerText('.lesson-part > small'), /gemini-local-demo/);
+  await page.screenshot({ path: '.generated/local-demo-preview.png', fullPage: true });
+  await page.click('#lesson-new');
+  await page.waitForSelector('#lesson-sample:enabled');
+  await page.click('#lesson-sample');
+  await page.click('#transcript-gemini');
+  await page.waitForSelector('.line-simple');
+  assert.match((await page.locator('.line-simple').allTextContents()).join(' '), /almost no power left/);
+  assert.equal(await page.locator('.line-simple').count(), 4);
+  await page.setViewportSize({ width: 375, height: 900 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.click('#lesson-new');
+  await page.waitForSelector('#lesson-input');
+  await page.fill('#lesson-input', 'This is a different passage that the demo cannot analyze.');
+  await page.click('#transcript-gemini');
+  await page.waitForFunction(() => document.querySelector('#transcript-analysis-job').textContent.includes('Demo chỉ hỗ trợ'));
+  assert.equal(await page.locator('.line-simple').count(), 0);
+  assert.deepEqual(external, []);
+  assert.deepEqual(dialogs, []);
+  assert.deepEqual(errors, []);
+  console.log('PASS isolated local demo: explicit banner/model, one-click prepared examples, real provider blocked, unsupported text rejected, desktop/375px.');
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve)); demo.db.close();
+  fs.rmSync(directory, { recursive: true, force: true });
+}

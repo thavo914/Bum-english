@@ -75,7 +75,7 @@ export function saveWord(store, doc, word, { key, onSave, example, context } = {
       <label>Ngữ cảnh cho Gemini (không tự gửi)<textarea id="word-context" maxlength="1200" lang="en" placeholder="Dán một câu có chứa từ/cụm cần phân tích">${esc(context ?? word.example)}</textarea></label>
       ${geminiModelSelect(store, 'word-model')}
       <button type="button" class="secondary" id="word-analyze"${store.analysis.configured ? '' : ' disabled'}>Phân tích từ vựng bằng Gemini</button>
-      <p id="word-analysis-status" role="status">${store.analysis.configured ? 'Chỉ gửi khi bấm và xác nhận; có thể tính phí API.' : 'Gemini chưa cấu hình. Bạn vẫn có thể tự điền đủ các trường.'}</p>` : ''}
+      <p id="word-analysis-status" role="status">${store.analysis.configured ? 'Bấm Phân tích để gửi cụm từ và ngữ cảnh sang Gemini; có thể tính phí API.' : 'Gemini chưa cấu hình. Bạn vẫn có thể tự điền đủ các trường.'}</p>` : ''}
     <button class="primary">${icon('bookmark')}${key ? 'Lưu thay đổi' : 'Lưu từ'}</button></form>`);
   const form = $('form', dialog), errorBox = $('#word-errors', dialog);
   function report(fields, message = '') {
@@ -108,7 +108,7 @@ export function saveWord(store, doc, word, { key, onSave, example, context } = {
     dialog.addEventListener('close', () => request?.abort(), { once: true });
     analyze.onclick = async () => {
       const model = selectedGeminiModel(store);
-      if (request || !confirm(`Gửi cụm từ và ngữ cảnh này cho Gemini (${model})? Có thể tính phí API; chỉ tiếp tục nếu bạn đồng ý gửi nội dung.`)) return;
+      if (request) return;
       const stamp = generation, term = form.elements.term.value.trim(), kind = form.elements.kind.value;
       request = new AbortController(); analyze.disabled = true;
       status.textContent = 'Gemini đang phân tích…';

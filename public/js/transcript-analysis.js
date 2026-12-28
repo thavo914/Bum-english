@@ -28,11 +28,11 @@ export function transcriptAnalysis(ctx, changed, saved) {
     changed();
   };
   signal.addEventListener('abort', () => active?.abort(), { once: true });
-  async function run(id, { prepare, consentDetails = '' } = {}) {
+  async function run(id, { prepare } = {}) {
     if (active || signal.aborted || !store.analysis?.eligible || !store.analysis.configured) return;
     let job = get(id);
     const model = job && !job.done ? job.model : selectedGeminiModel(store);
-    if ((!job || job.done || consentDetails) && !confirm(`Gửi từng phần transcript này cho Gemini (${model})? Có thể tính phí API. Chỉ tiếp tục nếu bạn đồng ý gửi nội dung. Bản cũ chỉ thay khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn và metadata không đổi.${consentDetails}`)) return;
+    // Only explicit analysis/retry buttons enter here; reading history never sends content.
     active = new AbortController();
     changed();
     try {

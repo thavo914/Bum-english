@@ -2,6 +2,7 @@ import { $, all, esc, fold, icon, modal, notify, subjects, labels, dayKey, addDa
   stepKey, readingPosition, isDone } from './common.js';
 import { saveWord, audioButton } from './words.js';
 import { mountQuiz } from './quiz.js';
+import { mountGradePanel } from './grade-panel.js';
 
 let mathReady;
 function loadMath() {
@@ -256,6 +257,7 @@ export async function reader(ctx, id, params) {
         ${part.hints ? `<div class="hints"><button id="hint" class="secondary small">${icon('lightbulb')}Gợi ý 1</button></div>` : ''}
         <label class="field">Nháp của mình${doc.steps.length > 1 ? ` · ${step.label}` : doc.written ? ` · ${doc.written} câu tự luận` : ''}
           <textarea id="draft" maxlength="12000" placeholder="Viết cách làm hoặc đáp án ở đây, hoặc làm trên giấy…">${esc(store.get('draft:' + key))}</textarea></label>
+        ${doc.kind !== 'overview' ? '<section id="grade-panel"></section>' : ''}
         ${part.answer ? `<div class="markdown answers">${part.answer}</div>` : ''}
         <label class="field">Ghi chú<textarea id="notes" maxlength="12000" placeholder="Điều cần nhớ cho lần sau…">${esc(store.get('notes:' + key))}</textarea></label>
         ${canScore ? '<section id="rubric"></section>' : ''}
@@ -318,6 +320,7 @@ export async function reader(ctx, id, params) {
   completion();
   $('#done').onclick = () => { store.set('done:' + key, !store.get('done:' + key)); completion(); };
   if (canScore) rubric(doc, content, key, store);
+  if (doc.kind !== 'overview') mountGradePanel({ paper, doc, step, key, content, full, store, signal });
   timer(store, 'timer:' + key, signal, content.minutes);
   typeset(paper, signal);
   const resumeAt = previous?.docId === doc.id && previous.step === step.id ? previous.at : '';

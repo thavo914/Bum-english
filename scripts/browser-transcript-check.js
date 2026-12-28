@@ -9,7 +9,8 @@ let calls = 0;
 const text = 'Nora: The team postponed the match because of the rain.\nLeo: We can reschedule it for Friday.\nNora: Great, I will let everyone know.';
 const lessonFor = lines => {
   const line = lines.findIndex(item => item.original.includes('reschedule'));
-  return { lines: lines.map(({ original }) => ({ original, simple: original.replace('reschedule', 'arrange again'), chunked: original })),
+  return { lines: lines.map(({ original }) => ({ original, simple: original.replace('postponed', 'moved')
+    .replace('reschedule it', 'plan it again').replace('reschedule our game', 'plan our game again'), chunked: original })),
     terms: line < 0 ? [] : [{ line, quote: 'reschedule', word: { term: 'reschedule', kind: 'vocab', pos: 'v',
       meaningVi: 'đổi lịch', plain: 'Arrange a new time.', level: 'B2', example: 'We can reschedule the match for Friday.', pattern: 'reschedule + event' } }],
     question: 'When can they play the match?' };
@@ -37,8 +38,7 @@ try {
   const errors = [], requests = [], dialogs = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => requests.push({ url: request.url(), method: request.method() }));
-  let consent = true;
-  page.on('dialog', dialog => { dialogs.push(dialog.message()); return consent ? dialog.accept() : dialog.dismiss(); });
+  page.on('dialog', dialog => { dialogs.push(dialog.message()); return dialog.dismiss(); });
   await page.addInitScript(() => {
     HTMLMediaElement.prototype.play = function () { this.dispatchEvent(new Event('play')); return Promise.resolve(); };
     speechSynthesis.speak = () => {}; speechSynthesis.cancel = () => {};
@@ -69,12 +69,28 @@ try {
   const linkBox = await libraryRow.locator('a').boundingBox();
   assert.ok(Math.abs(playBox.y + playBox.height / 2 - linkBox.y - linkBox.height / 2) < 3, 'desktop library stays in a compact row');
   assert.equal(calls, 0);
+  assert.equal(await page.isHidden('#lesson-composer-body'), true);
+  assert.equal(await page.getAttribute('#lesson-composer-close', 'aria-expanded'), 'false');
+  assert.equal(await page.isVisible('#transcript-gemini'), true);
+  assert.equal(await page.locator('.transcript-compare > section').count(), 2);
+  assert.match(await page.innerText('.plain-column'), /Plain English · A2–B1/);
+  assert.match(await page.innerText('.plain-empty'), /Chưa có bản viết lại/);
   assert.equal(await page.locator('.line-simple,.lesson-term,.shadowing').count(), 0); // No heuristic analysis.
-  await page.click('#transcript-gemini');
+  await page.click('#lesson-composer-close');
+  assert.equal(await page.isVisible('#lesson-input'), true);
+  assert.equal(await page.inputValue('#lesson-input'), text);
+  await page.click('#lesson-composer-close');
+  assert.equal(calls, 0); // Expanding/collapsing never calls Gemini.
+  await page.click('[data-analyze-part]');
   await page.waitForSelector('.lesson-term');
   assert.equal(calls, 1);
   assert.equal(await page.locator('.transcript-compare > section').count(), 2);
   assert.equal(await page.locator('.phrase.term-B2').count(), 1);
+  assert.equal(await page.locator('.original-column .lesson-term').count(), 1);
+  assert.equal(await page.locator('.plain-column .lesson-term').count(), 0);
+  assert.match((await page.locator('.plain-column .line-simple').allTextContents()).join(' '), /plan it again/);
+  assert.match(await page.innerText('.plain-word-list'), /reschedule[\s\S]*Arrange a new time/);
+  assert.equal(await page.isHidden('#lesson-composer-body'), true);
   const original = await page.locator('.transcript-column').first().boundingBox(), plain = await page.locator('.plain-column').boundingBox();
   assert.ok(plain.x > original.x);
   await page.selectOption('#lesson-sort', 'oldest');
@@ -118,6 +134,8 @@ try {
   await page.reload();
   await page.waitForSelector('[data-library-play]:enabled');
   assert.equal(calls, 1);
+  assert.equal(await page.isHidden('#lesson-composer-body'), true);
+  assert.equal(await page.locator('.plain-column .line-simple').count(), 3); // Existing caches remain readable.
   assert.match(await page.innerText('#lesson-playlist-info'), /^0 bài học/);
   const other = await browser.newPage();
   await other.goto(`${adminOrigin}/#english/transcript`);
@@ -151,18 +169,15 @@ try {
   await page.setViewportSize({ width: 1366, height: 1000 });
   await page.click('#lesson-new');
   await page.waitForSelector('#transcript-upload');
+  assert.equal(await page.isVisible('#lesson-composer-body'), true);
   await page.fill('#transcript-title', 'New attached transcript');
   await page.selectOption('#transcript-category', 'other');
   await page.fill('#transcript-code', 'Podcast 2');
   await page.fill('#lesson-input', 'We can reschedule our game for Friday.');
   await page.setInputFiles('#transcript-upload', { name: 'my-audio.wav', mimeType: 'audio/wav', buffer: silence });
   const uploadsBefore = requests.filter(request => request.method === 'PUT').length;
-  consent = false;
-  await page.click('#transcript-gemini');
   assert.equal(calls, 1);
   assert.equal(requests.filter(request => request.method === 'PUT').length, uploadsBefore);
-  assert.match(dialogs.at(-1), /chỉ văn bản được gửi sang Gemini/);
-  consent = true;
   let failUpload = true;
   const uploadURLs = [];
   await page.route('**/api/audio/*', async route => {
@@ -188,8 +203,9 @@ try {
   assert.equal(snapshot.rows.filter(row => row.key.startsWith('review:')).length, 0);
   assert.ok(snapshot.rows.some(row => row.key === `transcript-meta:${ids[0]}` && row.value.retell === 'Original private draft'));
   assert.deepEqual(errors, []);
+  assert.deepEqual(dialogs, [], 'analysis with an attachment must run directly without a popup');
   assert.ok(requests.every(request => request.url.startsWith(origin) || request.url.startsWith('blob:')));
-  console.log('PASS Transcript & Audio desk: comparison, colored CEFR terms, library filters/sort, private queues/checklists, sticky audio/blind mode, consent/upload retry, legacy data and desktop/375/320px.');
+  console.log('PASS Transcript & Audio desk: comparison, colored CEFR terms, library filters/sort, private queues/checklists, sticky audio/blind mode, direct analysis/upload retry, legacy data and desktop/375/320px.');
 } finally {
   await browser.close();
   await Promise.all([new Promise(resolve => server.close(resolve)), new Promise(resolve => adminServer.close(resolve))]);

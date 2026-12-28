@@ -70,6 +70,39 @@
 #rubric :checked + .icon { fill: #ffcc39; color: #dd900c; }
 #leo { background: #f2f7ff; border-color: #deeafa; }
 #leo h3 { margin-top: 10px; }
+.grade-box { margin-top: 16px; padding: 16px 18px; border: 1px solid #cce7e3; background: #f6fcfb; border-radius: 14px; }
+.grade-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.grade-head h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; font-size: 1rem; color: #16374f; }
+.grade-head p { margin: 0; font-size: .86rem; color: var(--muted); }
+.grade-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.grade-result { margin-top: 14px; padding-top: 14px; border-top: 1px solid #d7ece8; }
+.grade-result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.grade-score { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #056b5d; background: #dff5f0; padding: 4px 10px; border-radius: 999px; font-size: .9rem; }
+.grade-mode { font-size: .8rem; color: var(--muted); background: #edf3f8; padding: 4px 10px; border-radius: 999px; }
+.grade-clear { margin-left: auto; font-size: .82rem; color: #8c4a3c; }
+.grade-stale { margin: 0 0 10px; padding: 8px 11px; border-radius: 9px; background: #fff5e3; color: #8a5100; font-size: .85rem; }
+.grade-summary { margin: 0 0 12px; font-size: .94rem; color: #22384e; line-height: 1.6; }
+.grade-items { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+.grade-item { padding: 11px 13px; border-radius: 11px; border: 1px solid var(--line); background: #fff; }
+.grade-item.correct { border-left: 4px solid #1aa37a; }
+.grade-item.partial { border-left: 4px solid #e69519; }
+.grade-item.wrong { border-left: 4px solid #d64545; }
+.grade-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+.grade-verdict { font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #eef4f8; color: #2b445e; }
+.grade-item.correct .grade-verdict { background: #dff5ee; color: #0d6f52; }
+.grade-item.partial .grade-verdict { background: #fff1d6; color: #8c5600; }
+.grade-item.wrong .grade-verdict { background: #fde6e6; color: #a12727; }
+.grade-tag { font-size: .76rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f2ecff; color: #5432a8; }
+.grade-line, .grade-reason { margin: 4px 0 0; font-size: .88rem; line-height: 1.55; color: #2b4056; }
+.grade-line span { color: var(--muted); font-weight: 600; }
+.grade-tip { display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 9px 11px; border-radius: 10px; background: #fff9ec; font-size: .88rem; color: #5c4314; }
+.grade-modal-meta { margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+.grade-modal-step { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.grade-modal-step h3 { margin: 0 0 8px; font-size: .96rem; }
+.grade-modal-step textarea { width: 100%; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem; border: 1px solid var(--line); border-radius: 10px; }
+.grade-preview { margin-top: 10px; font-size: .84rem; }
+.grade-preview pre { max-height: 180px; overflow: auto; background: #f4f7fa; padding: 10px; border-radius: 8px; font-size: .78rem; }
+.grade-error { color: #b52626; font-size: .85rem; margin: 6px 0 0; font-weight: 600; }
 .foot-controls { margin-top: 23px; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 800px) {
   .outline { position: static; padding: 9px; max-height: none; }

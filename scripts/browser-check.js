@@ -458,7 +458,6 @@ try {
   await noOverflow();
   await page.click('.tabs a:text("Transcript")');
   await page.click('#lesson-sample');
-  page.once('dialog', dialog => dialog.accept());
   await page.click('#transcript-gemini');
   await page.waitForSelector('.lesson-part');
   assert.match(await page.innerText('.lesson-part'), /I cannot finish the match/);
@@ -473,7 +472,6 @@ try {
   await page.click('dialog .primary');
   await page.click('.transcript a:text("Bài mới")');
   await page.fill('#lesson-input', 'A: One more game?\nB: It is getting late.\n'.repeat(16) + 'A: Charge it now! <script>bad()</script>');
-  page.once('dialog', dialog => dialog.accept());
   await page.click('#transcript-gemini');
   await page.click('#part-next:enabled');
   assert.match(await page.innerText('.lesson-part'), /Phần 2\/2/);

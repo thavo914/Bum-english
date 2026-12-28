@@ -27,7 +27,7 @@ function legacy(pathname) {
 export async function route({ url, method, json, owner, email, query, manifest, asset, request, audioStore, speechEnv, sendSpeech, analysisEnv, sendGemini, requestSignal }) {
   const { docs, version, media, assets, aliases, daily, vocabulary } = manifest;
   const { pathname, searchParams } = url;
-  if (['/api/analysis/card', '/api/analysis/transcript', '/api/analysis/save'].includes(pathname)) {
+  if (['/api/analysis/card', '/api/analysis/transcript', '/api/analysis/save', '/api/analysis/grade'].includes(pathname)) {
     if (method !== 'POST') return new Response(null, { status: 405 });
     return analysis(pathname.split('/').at(-1), await json().catch(() => null),
       { owner, email, query, manifest, env: analysisEnv, send: sendGemini, signal: request?.signal ?? requestSignal });

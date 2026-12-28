@@ -2,6 +2,7 @@ import { isWordType } from '../../public/js/word-types.js';
 import { validExtended } from './extended-progress.js';
 import { cardId, cardKinds, cefrLevels } from '../../public/js/card-model.js';
 import { cardErrors } from '../../public/js/card-validation.js';
+import { validStoredGrade } from '../../public/js/grade-model.js';
 
 const text = (s, max = 12000) => typeof s === 'string' && s.length <= max;
 const positive = n => Number.isSafeInteger(n) && n >= 0;
@@ -111,6 +112,7 @@ function validChange({ key, value, mutationId, baseRevision }, docs, daily, voca
   }
   if (type === 'done') return typeof value === 'boolean';
   if (['draft', 'notes'].includes(type)) return text(value);
+  if (type === 'grade') return value === null || validStoredGrade(value);
   if (type === 'timer') return fields(value, ['until', 'remaining']) && (value.until === null || positive(value.until))
     && positive(value.remaining) && value.remaining <= 7200;
   if (type === 'mistake') return value === null || (fields(value, ['reason', 'fix', 'code', 'due', 'done'])
