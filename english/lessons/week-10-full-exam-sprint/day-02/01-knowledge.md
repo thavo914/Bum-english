@@ -132,6 +132,6 @@ Câu nguồn: **You should watch English movies without subtitles to improve you
 
 **Learner:** Let me try. I will say my own sentence.
 
-Leo ở đây là vai luyện đọc/nói và các câu hỏi có sẵn; không cần AI để học bài. Phân tích Gemini là công cụ tùy chọn trong ứng dụng dành cho người từ 18 tuổi, chỉ gửi nội dung khi người dùng chủ động xác nhận.
+Leo ở đây là vai luyện đọc/nói và các câu hỏi có sẵn; không cần AI để học bài. Phân tích Gemini là công cụ tùy chọn, chỉ gửi nội dung khi người dùng chủ động xác nhận.
 
 [Chuyển sang Output](02-exercises.md)

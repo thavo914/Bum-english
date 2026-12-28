@@ -1,6 +1,6 @@
-# 🇬🇧 Study Hub English · 18+ (CEFR A1–A2)
+# 🇬🇧 Study Hub English (CEFR A1–A2)
 
-Ứng dụng hiện dành cho **người dùng từ 18 tuổi**. Bộ học liệu gốc được giữ lại để học tiếng Anh nền tảng qua game, công nghệ, bóng đá và sinh hoạt thường ngày; tên nhân vật trong câu nguồn không còn là hồ sơ đăng nhập.
+Bộ học liệu giúp học tiếng Anh nền tảng qua game, công nghệ, bóng đá và sinh hoạt thường ngày; tên nhân vật trong câu nguồn không phải là hồ sơ đăng nhập.
 
 ---
 
@@ -59,4 +59,4 @@ english/
 ---
 
 ## 🎙️ AI Voice Mission with Buddy "Leo"
-Mỗi buổi có ba câu hỏi luyện nói với Leo đã biên soạn sẵn. Người học tự đọc to hoặc gõ câu trả lời; không cần AI tạo sinh. Phân tích Gemini là công cụ tùy chọn cho người dùng đã đăng nhập trong ứng dụng 18+, chỉ gọi sau khi bấm và xác nhận.
+Mỗi buổi có ba câu hỏi luyện nói với Leo đã biên soạn sẵn. Người học tự đọc to hoặc gõ câu trả lời; không cần AI tạo sinh. Phân tích Gemini là công cụ tùy chọn cho người dùng đã đăng nhập, chỉ gọi sau khi bấm và xác nhận.

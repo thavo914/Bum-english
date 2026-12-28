@@ -33,7 +33,7 @@ Nếu chỉ có bản clone repo đích, dựa vào các hợp đồng dữ li�
 - Học liệu do người hướng dẫn soạn trong Git. Bài làm, tiến độ, lỗi cá nhân và lịch ôn ở cơ sở dữ liệu riêng. Sửa bài học không được làm mất các lần ôn.
 - Ưu tiên chuyển từ Miscellaneous: thư viện Markdown, phiên luyện có trạng thái, FSRS, lưu nhanh cụm từ, sổ nghe sai, lịch sử transcript, đồng bộ từng mục và xuất JSON. **Viết riêng** lịch hai môn, công thức Toán, bài tập về nhà, lỗi `ERR`/`TRAP`, ngân hàng đề và thẻ 3 sao.
 - Mặc định phát triển local bằng **Node ESM + Express + SQLite**, giao diện HTML/CSS/JS theo module. Khi cần học trên nhiều máy, đề xuất **Worker + Static Assets + D1 + Access riêng** cho Bum. Không cần vận hành song song Supabase và D1. Không giả định đã có tài khoản dịch vụ hoặc ngân sách.
-  - **Ràng buộc với Gemini:** [Gemini API Additional Terms — Age Requirements](https://ai.google.dev/gemini-api/terms#age-requirements) (hiệu lực 23/03/2026) không cho dùng trong website hướng tới/có khả năng được người dưới 18 tuổi truy cập. Theo xác nhận mới nhất, ứng dụng chuyển sang **chỉ người 18+**, không còn hồ sơ Bum làm đối tượng sử dụng. Chức năng phân tích text chủ động được mô tả tại [ADULT_ANALYSIS.md](ADULT_ANALYSIS.md); chưa bật dịch vụ thật hoặc phát hành production. Phải giới hạn đối tượng/Access cho người trưởng thành trước khi bật; không chuyển Chat/Live voice hoặc tự động gửi nội dung.
+  - **Gemini tùy chọn:** tuân thủ [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms). Chức năng phân tích text chủ động được mô tả tại [GEMINI_ANALYSIS.md](GEMINI_ANALYSIS.md). Giao diện không gắn nhãn tuổi; giữ nguyên chính sách Access và điều kiện sử dụng của nhà cung cấp. Không chuyển Chat/Live voice hoặc tự động gửi nội dung.
 
 ## 2. Kết quả review repo đích
 

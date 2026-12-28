@@ -16,19 +16,32 @@ export async function audioItems(signal) {
   return items;
 }
 
-export function audioPlayer(ctx, root, items, { selected, onBlind } = {}) {
+export async function uploadAudio(file, title, signal, id = crypto.randomUUID()) {
+  if (!file?.size || file.size > 15 * 1024 * 1024) throw Error('Audio cần lớn hơn 0 và tối đa 15 MB.');
+  const types = { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', webm: 'audio/webm', ogg: 'audio/ogg' };
+  const response = await fetch(`/api/audio/${id}`, { method: 'PUT', signal, headers: {
+    'Content-Type': types[file.name.split('.').at(-1).toLowerCase()] || file.type,
+    'X-Audio-Title': encodeURIComponent(title.trim().slice(0, 160)) }, body: file });
+  const result = await response.json();
+  if (!response.ok) throw Error(result.error || 'Chưa lưu được audio.');
+  return result.id;
+}
+
+const playerCleanup = new WeakMap();
+export function audioPlayer(ctx, root, items, { selected, onBlind, onTrack, autoplay = false, continuous = false } = {}) {
+  playerCleanup.get(root)?.();
   const previous = $('audio', root);
   if (previous) { previous.pause(); previous.removeAttribute('src'); previous.load(); }
   if (!items.length) { root.innerHTML = '<p>Chưa có audio đính kèm.</p>'; return; }
   root.dataset.study = 'listening';
   root.innerHTML = `<div class="private-player">
     <label class="field">Audio đang nghe<select data-track>${items.map(item =>
-      `<option value="${item.id}">${esc(item.title)}</option>`).join('')}</select></label>
+      `<option value="${item.transcriptId || item.id}">${esc(item.title)}</option>`).join('')}</select></label>
     <audio controls preload="metadata"></audio>
     <div class="player-controls">
       <button class="secondary small" data-back type="button">−5 giây</button>
       <button class="secondary small" data-forward type="button">+5 giây</button>
-      <label>Tốc độ<select data-speed>${[.75, 1, 1.25, 1.5].map(n => `<option value="${n}"${n === 1 ? ' selected' : ''}>${n}×</option>`).join('')}</select></label>
+      <label>Tốc độ<select data-speed>${[.5, .75, 1, 1.25, 1.5].map(n => `<option value="${n}"${n === 1 ? ' selected' : ''}>${n}×</option>`).join('')}</select></label>
       <label>Âm lượng<input data-volume type="range" min="0" max="1" step=".1" value="1"></label>
       <label>Lặp<select data-repeat><option value="1">1 lượt</option><option value="2">2 lượt</option><option value="3">3 lượt</option><option value="0">Liên tục</option></select></label>
     </div><div class="actions">
@@ -38,14 +51,17 @@ export function audioPlayer(ctx, root, items, { selected, onBlind } = {}) {
     </div><p data-player-status role="status">Audio riêng tư, không lấy nội dung từ nguồn bên ngoài.</p>
   </div>`;
   const player = $('audio', root), select = $('[data-track]', root), status = $('[data-player-status]', root);
-  let a = null, b = null, count = 1, playlist = false, blind = false;
-  select.value = items.some(i => i.id === selected) ? selected : items[0].id;
+  let a = null, b = null, count = 1, playlist = continuous, blind = false;
+  const key = item => item.transcriptId || item.id;
+  select.value = items.some(i => key(i) === selected) ? selected : key(items[0]);
   function load(play = false) {
     a = b = null; count = 1;
     $('[data-ab]', root).textContent = 'Đặt mốc A';
     $('[data-ab]', root).setAttribute('aria-pressed', 'false');
-    player.src = `/api/audio/${select.value}`;
+    const item = items.find(item => key(item) === select.value);
+    player.src = `/api/audio/${item.id}`;
     player.playbackRate = Number($('[data-speed]', root).value);
+    onTrack?.(item);
     if (play) player.play().catch(() => { status.textContent = 'Bấm nút phát để bắt đầu nghe.'; });
   }
   select.onchange = () => load(true);
@@ -75,18 +91,33 @@ export function audioPlayer(ctx, root, items, { selected, onBlind } = {}) {
       count++; player.currentTime = a ?? 0; player.play().catch(() => {});
       status.textContent = `Lượt nghe ${count}${target ? `/${target}` : ''}`;
     } else if (playlist) {
-      const index = items.findIndex(i => i.id === select.value);
-      if (index + 1 < items.length) { select.value = items[index + 1].id; load(true); }
+      const index = items.findIndex(i => key(i) === select.value);
+      if (index + 1 < items.length) { select.value = key(items[index + 1]); load(true); }
       else status.textContent = 'Đã nghe hết danh sách.';
     }
   };
-  player.onerror = () => { status.textContent = 'Audio đã hết hạn, bị xóa hoặc trình duyệt không đọc được định dạng này.'; };
+  player.onerror = () => {
+    status.textContent = 'Audio đã hết hạn, bị xóa hoặc trình duyệt không đọc được định dạng này.';
+    if (playlist) {
+      const index = items.findIndex(item => key(item) === select.value);
+      if (index + 1 < items.length) { select.value = key(items[index + 1]); load(true); }
+      else status.textContent += ' Đã hết danh sách phát.';
+    }
+  };
   if (onBlind) $('[data-blind]', root).onclick = e => {
     blind = !blind; onBlind(blind); e.target.setAttribute('aria-pressed', String(blind));
     e.target.textContent = blind ? 'Hiện transcript' : 'Ẩn chữ để nghe';
   };
-  ctx.signal.addEventListener('abort', () => { player.pause(); player.removeAttribute('src'); player.load(); }, { once: true });
-  load();
+  function cleanup() {
+    ctx.signal.removeEventListener('abort', cleanup);
+    player.onerror = player.onended = player.ontimeupdate = null;
+    player.pause(); player.removeAttribute('src'); player.load();
+    if (playerCleanup.get(root) === cleanup) playerCleanup.delete(root);
+  }
+  playerCleanup.set(root, cleanup);
+  ctx.signal.addEventListener('abort', cleanup, { once: true });
+  $('[data-playlist]', root).setAttribute('aria-pressed', String(playlist));
+  load(autoplay);
 }
 
 export async function audioLibrary(ctx, header) {

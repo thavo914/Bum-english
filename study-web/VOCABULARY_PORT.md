@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Chuyển **chức năng**, không nhập học liệu/dữ liệu cá nhân của Miscellaneous. Tích hợp từ nhánh `integrate/platform-v2-local`, giữ cơ chế đồng bộ cũ. Người dùng đã phê duyệt phát hành ứng dụng 18+ cùng Helium mặc định qua GitHub `main` → Workers Builds.
+Chuyển **chức năng**, không nhập học liệu/dữ liệu cá nhân của Miscellaneous. Tích hợp từ nhánh `integrate/platform-v2-local`, giữ cơ chế đồng bộ cũ. Người dùng đã phê duyệt phát hành cùng Helium mặc định qua GitHub `main` → Workers Builds.
 
 Nguồn tham khảo: Miscellaneous commit `a184e1b`. Không sao chép nguyên ứng dụng hoặc tạo thêm một hệ thống D1/FSRS song song.
 
@@ -30,7 +30,7 @@ Nguồn tham khảo: Miscellaneous commit `a184e1b`. Không sao chép nguyên �
 - `cut down on [something]` vẫn có thể là **Từ vựng · Cụm động từ**. Có `[...]` không tự động thành Cấu trúc.
 - `If + present simple, + will + verb` là một khung Cấu trúc; ví dụ là câu hoàn chỉnh thay slot.
 - Nhóm không dựa vào tên file nguồn. Không tự quét tiêu đề, câu in đậm hoặc nội dung đề thi thành thẻ.
-- Không chạy lại pipeline Gemini hay nhập các quyết định CEFR/phân loại chưa được duyệt từ Miscellaneous. Theo yêu cầu mới nhất, ứng dụng dành cho người từ 18 tuổi; Gemini chủ động có cho người đã đăng nhập, không còn grant riêng theo hồ sơ Bum. Xem [ADULT_ANALYSIS.md](ADULT_ANALYSIS.md). Không tự gửi nội dung.
+- Không chạy lại pipeline Gemini hay nhập các quyết định CEFR/phân loại chưa được duyệt từ Miscellaneous. Gemini chủ động có cho người đã đăng nhập, không còn grant riêng theo hồ sơ Bum. Xem [GEMINI_ANALYSIS.md](GEMINI_ANALYSIS.md). Không tự gửi nội dung.
 - Ví dụ thêm thẻ là `after school`, liên quan trường học/bóng đá; không dùng ví dụ công sở làm mặc định cho Bum.
 
 ## Các tệp chính
@@ -88,7 +88,7 @@ Nguồn lấy từ bài/transcript hiện tại, không phải URL/đường d�
 
 - Bộ 1.514 thẻ/notes tiếng Anh công sở của người lớn.
 - Snapshot cá nhân, owner/email, review log, D1 ID, secret, file `.env` hoặc báo cáo riêng của Miscellaneous.
-- Pipeline Gemini enrichment hàng loạt, pipeline deploy hoặc hạ tầng của repo kia. Chức năng phân tích chủ động 18+ được tích hợp riêng theo [phạm vi mới](ADULT_ANALYSIS.md), không nhập dữ liệu/quyết định phân loại cũ.
+- Pipeline Gemini enrichment hàng loạt, pipeline deploy hoặc hạ tầng của repo kia. Chức năng phân tích chủ động được tích hợp riêng theo [phạm vi mới](GEMINI_ANALYSIS.md), không nhập dữ liệu/quyết định phân loại cũ.
 - Các đề xuất đổi loại hàng loạt chưa được duyệt.
 
 Smart Review/FSRS 90%, thẻ đến hạn trước và 10 thẻ mới/ngày Việt Nam đã có ở Bum, được **tái sử dụng**, không tạo engine thứ hai. Xóa không hoàn lại hạn mức đã học trong ngày; lịch sử vẫn là lịch sử thật.

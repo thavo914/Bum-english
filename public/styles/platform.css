@@ -86,9 +86,6 @@ audio[hidden] { display: none; }
 @media (max-width: 480px) {
   .brand-name { display: none; }
 }
-.audience-badge { font-size: .65em; padding: 2px 5px; border-radius: 6px; background: #edf5f3; color: #376c63; vertical-align: middle; }
-.audience-notice { padding-top: 18px; padding-bottom: 24px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
-.audience-notice a { color: var(--teal); text-decoration: underline; }
 .gemini-tools p { font-size: .87rem; color: var(--muted); margin-bottom: 0; }
 .gemini-model { display: grid; gap: 6px; margin-block: 12px; }
 .gemini-model select { width: 100%; min-width: 0; max-width: 100%; }

@@ -26,7 +26,7 @@ V2 là một nhánh phát triển độc lập, không phải bản kế tiếp 
 | Audio | V2 dùng R2 và hạn 90 ngày; kiểm tra upload chủ yếu theo header. | Kho filesystem riêng khi chạy Node; adapter R2 tùy chọn cho Worker. 15 MB, kiểm tra số byte thật; prefix theo tài khoản, GET/HEAD/Range 206/416, xóa riêng, lọc hết hạn và dọn file. Có playlist, tốc độ, âm lượng, lặp và A–B. |
 | DailyDictation | V2 có lịch Short Stories riêng; không thể đọc điểm của iframe. | Giữ trải nghiệm và thống kê độc lập của main, thêm lịch tự đánh dấu chép mới/chép lại/nghe lại. Số Story là số người học tự theo dõi, không phải catalog lấy từ nguồn. |
 | Pomodoro | V2 tự đánh dấu ngày học khi đồng hồ chạy hết và lưu chung localStorage. | Đồng hồ tập trung/nghỉ lưu theo tài khoản, chạy qua chuyển trang/reload; không biến thời gian hẹn giờ thành thời gian hoạt động hay chuỗi ngày học. |
-| Gemini/STT/chấm kể lại | Có trong v2 và có thể gửi dữ liệu người học ra ngoài. | Theo yêu cầu mới nhất, ứng dụng chuyển sang chỉ dành cho người 18+. Gemini text chủ động mở cho người dùng đã đăng nhập, không cần hồ sơ/allowlist riêng; xem [ADULT_ANALYSIS.md](ADULT_ANALYSIS.md). Không chuyển chat/STT/TTS/live voice hoặc chấm kể lại sang nhiệm vụ này. |
+| Gemini/STT/chấm kể lại | Có trong v2 và có thể gửi dữ liệu người học ra ngoài. | Gemini text chủ động mở cho người dùng đã đăng nhập, không cần hồ sơ/allowlist riêng; xem [GEMINI_ANALYSIS.md](GEMINI_ANALYSIS.md). Không chuyển chat/STT/TTS/live voice hoặc chấm kể lại sang nhiệm vụ này. |
 | Editor Markdown trên web | V2 cho sửa/tạo bài qua API không kiểm tra vai trò người soạn. | Không bật. Giữ IDE/Git là nguồn học liệu chuẩn cùng 15 workflow đã sửa của main. |
 | Giao diện | V2 là bộ HTML/CSS toàn cục khác main. | Giữ một giao diện và router của main; đưa các công cụ mới vào tab Tiếng Anh và lối tắt Hôm nay, không dựng hai app cạnh nhau. |
 
@@ -35,7 +35,7 @@ V2 là một nhánh phát triển độc lập, không phải bản kế tiếp 
 - Theo yêu cầu bổ sung, chuỗi ngày học cần **10 phút tương tác/ngày**, cộng dồn theo giờ Việt Nam, tách khỏi mục tiêu 60 phút và Pomodoro. Thanh tiến độ đầu trang và chỉ báo 🔥 ở góc phải dùng cùng phép tính. Pomodoro 🍅 nằm ngay cạnh chỉ báo 🔥, không còn nút nổi che nội dung.
 
 - Không sửa/xóa DB hay localStorage hiện có để làm app chạy được. Các khóa mới là `workout`, `pron`, `speech`, `focus`, `listen-plan` và `transcript-meta`; vẫn lưu ở `learning_progress` theo tài khoản với revision.
-- Cache `analysis:<transcript>:<index>` nằm trong cùng bảng, có parent/part CAS và kiểm tra metadata AI. Ứng dụng chỉ cho người 18+, không chặn riêng hồ sơ; thiếu key thì không gọi Gemini. Helium mặc định, bộ chọn model đồng bộ theo tài khoản. Validation nhập tay là chính sách tùy chọn. Test bằng mock, không dùng quota; phát hành được phê duyệt qua Workers Builds.
+- Cache `analysis:<transcript>:<index>` nằm trong cùng bảng, có parent/part CAS và kiểm tra metadata AI. Không chặn riêng hồ sơ; thiếu key thì không gọi Gemini. Helium mặc định, bộ chọn model đồng bộ theo tài khoản. Validation nhập tay là chính sách tùy chọn. Test bằng mock, không dùng quota; phát hành được phê duyệt qua Workers Builds.
 - **Đồng bộ nhiều thiết bị:** Worker lưu tiến độ vào D1 qua binding `DB`; localStorage chỉ giữ hàng đợi chưa gửi, không phải nguồn tiến độ chính. Mở/tải lại trang hoặc bấm đám mây để nhận dữ liệu mới từ cùng tài khoản. Đã kiểm thử hai phiên Worker trên D1 tạm (đọc trực tiếp bảng để xác nhận), hai browser context không chung localStorage, phục hồi sau mất mạng và xóa cache sau khi lưu. Không dùng các kiểm thử này để khẳng định schema/binding production hiện tại đã khớp; local vẫn dùng SQLite riêng.
 - Không có bản sao dữ liệu v2 được cung cấp để di chuyển. Nếu từng học ở v2, cần bản sao riêng và bước kiểm kê/chuyển đổi có xem trước; không trỏ DB main vào schema v2 hoặc tự gán email sang `owner`.
 - Không thay D1, audience/issuer, lịch dọn nhật ký mỗi phút, binding, secrets hay production. Không gọi dịch vụ Azure thật để kiểm thử.
@@ -56,7 +56,7 @@ npm run test:browser
 git -c core.safecrlf=false diff --check
 ```
 
-`test:browser` chạy bộ cũ của main, `browser-platform-check.js`, `browser-vocabulary-check.js` và `browser-analysis-check.js`. Các bộ dùng DB/audio tạm, fake micro, WAV im lặng làm fixture, Azure/Gemini mock; không gọi provider thật. Bảo vệ nháp, FSRS, đồng hồ, chuỗi, quyền quản trị và các công cụ audio; bộ 18+ kiểm tra quyền/validation/CAS/retry/cache/outbox ở desktop và 320/375px. Chất lượng Azure/Gemini live chưa được kiểm định khi chưa cấu hình/cho phép.
+`test:browser` chạy bộ cũ của main, `browser-platform-check.js`, `browser-vocabulary-check.js` và `browser-analysis-check.js`. Các bộ dùng DB/audio tạm, fake micro, WAV im lặng làm fixture, Azure/Gemini mock; không gọi provider thật. Bảo vệ nháp, FSRS, đồng hồ, chuỗi, quyền quản trị và các công cụ audio; bộ Gemini kiểm tra quyền/validation/CAS/retry/cache/outbox ở desktop và 320/375px. Chất lượng Azure/Gemini live chưa được kiểm định khi chưa cấu hình/cho phép.
 
 ## Mở local
 

@@ -26,6 +26,17 @@ try {
   assert.equal((await(await page.request.get(`${origin}/api/learning-materials`)).json()).origin,'d1');
   assert.equal(db.prepare('SELECT COUNT(*) n FROM learning_progress').get().n,0);
   await open('#english/lessons?week=1');
+  assert.equal(await page.innerText('.brand-name'),'Study Hub');
+  assert.equal(await page.getAttribute('.brand','aria-label'),'Study Hub · Hôm nay');
+  assert.equal(await page.locator('.audience-badge,.audience-notice').count(),0);
+  assert.equal(await page.locator('#navigation a[href="#english"],#navigation a[href="#math"]').count(),2);
+  await page.click('#profile');
+  assert.equal(await page.innerText('#modal-title'),'Study Hub');
+  assert.doesNotMatch(await page.innerText('#modal'),/tuổi|trưởng thành/);
+  await page.click('#choose');
+  assert.equal(await page.locator('#modal select[name="english"],#modal select[name="math"]').count(),2);
+  await page.keyboard.press('Escape');
+  await page.screenshot({path:'.generated/study-hub-neutral-branding.png'});
   assert.equal(await page.locator('.filters [data-week]').count(),4);
   for(const week of [1,2,3,4]) assert.ok(await page.locator(`.filters [data-week="${week}"]`).count());
   assert.equal(await page.locator('#navigation a[href="#progress"],#study-streak').count(),0);

@@ -173,7 +173,7 @@ Câu nguồn: **${pattern.example}** Thay một chi tiết thành chuyện game,
 
 **Learner:** Let me try. I will say my own sentence.
 
-Leo ở đây là vai luyện đọc/nói và các câu hỏi có sẵn; không cần AI để học bài. Phân tích Gemini là công cụ tùy chọn trong ứng dụng dành cho người từ 18 tuổi, chỉ gửi nội dung khi người dùng chủ động xác nhận.`;
+Leo ở đây là vai luyện đọc/nói và các câu hỏi có sẵn; không cần AI để học bài. Phân tích Gemini là công cụ tùy chọn, chỉ gửi nội dung khi người dùng chủ động xác nhận.`;
     weekCards.push(...cards);
     out(knowledgeFile, fm({ ...numbering, date: date(week.week,day), minutes:20, courseId, cardMetadata },
       `# Tuần ${displayWeek} · Ngày ${day}: ${title}\n\n**Ngày học: ${date(week.week,day)} · ${friday ? '0' : '6'} thẻ mới.** Hai phiên độc lập; Input không cần chờ Output.\n\n${input(globalIndex,friday)}\n${summary}\n\n[Chuyển sang Output](02-exercises.md)`));

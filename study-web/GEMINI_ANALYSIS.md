@@ -1,20 +1,20 @@
-# Gemini: phân tích transcript và metadata trong Study Hub 18+
+# Gemini: phân tích transcript và metadata trong Study Hub
 
-Tên tệp giữ để không làm hỏng liên kết cũ. Theo yêu cầu mới, toàn bộ ứng dụng chuyển sang phục vụ người từ 18 tuổi; không còn hồ sơ Bum hoặc danh sách grant riêng quyết định quyền AI. Dữ liệu/ID/FSRS cũ không bị xóa.
+Tài liệu chức năng Gemini cho việc học tiếng Anh. Không có hồ sơ Bum hoặc danh sách grant riêng quyết định quyền AI. Dữ liệu/ID/FSRS cũ không bị xóa; bỏ nhãn tuổi không thay đổi Access hoặc điều kiện sử dụng dịch vụ.
 
 ## Phạm vi và trạng thái
 
-- Mọi người dùng đã đăng nhập trong **ứng dụng dành cho người từ 18 tuổi** đều thấy nút Gemini. Xác thực Access, cách ly owner/scope, FSRS, audio và chuỗi ngày học giữ nguyên.
+- Mọi người dùng đã đăng nhập đều thấy nút Gemini. Xác thực Access, cách ly owner/scope, FSRS, audio và chuỗi ngày học giữ nguyên.
 - Thiếu key thì **tắt/chưa cấu hình**; mặc định model là Helium. Kiểm thử chỉ dùng model mock, không dùng quota hoặc lấy/sao chép secret. Bản phát hành được người dùng phê duyệt qua GitHub `main` → Workers Builds.
 - Tham khảo chức năng trong working tree `thangvo-miscellaneous`: `card-validation.js`, `study.js`, `transcript-lesson.js`, `learning.js`, UI và tests tương ứng. Không sao chép dữ liệu, DB, tài khoản, hạ tầng hoặc `.env`; không mang theo chat, live voice, TTS/STT hay fallback provider.
 
-## Đối tượng 18+, xác thực và cấu hình
+## Xác thực và cấu hình
 
-Server đọc `GEMINI_MODEL`, `GEMINI_API_KEY` và chính sách nhập tay tùy chọn `REQUIRE_COMPLETE_CARD_METADATA`. `GEMINI_ADULT_ACCOUNTS` cũ không còn được dùng. Xem `.env.example`.
+Server đọc `GEMINI_MODEL`, `GEMINI_API_KEY` và chính sách nhập tay tùy chọn `REQUIRE_COMPLETE_CARD_METADATA`. Không cần allowlist theo hồ sơ. Xem `.env.example`.
 
-1. Điều khoản Gemini API ngày 23/03/2026 không cho dùng trong ứng dụng hướng tới/có khả năng được người dưới 18 tuổi truy cập. Trước phát hành, người vận hành phải chuyển đối tượng và chính sách Access sang chỉ người trưởng thành; không tiếp tục cấp quyền trẻ vị thành niên vào cùng client Gemini.
-2. Giao diện ghi 18+ và xác nhận phí/quyền riêng tư không phải hệ thống xác minh tuổi. Việc chọn người được truy cập thuộc quy trình vận hành/Access, không phải một hồ sơ Bum trong ứng dụng.
-3. Không còn ngoại lệ theo vai trò admin/learner hoặc tên tài khoản. Các API vẫn bắt buộc danh tính đã xác thực và đúng account scope. Khóa schema `study_roles.role='bum'` chỉ được giữ cho liên kết báo cáo tương thích, không là hồ sơ tuổi hay điều kiện dùng Gemini.
+1. Việc vận hành Gemini phải tuân thủ [điều khoản dịch vụ của Google](https://ai.google.dev/gemini-api/terms). Thay đổi câu chữ giao diện không thay đổi các yêu cầu của nhà cung cấp.
+2. Giữ nguyên chính sách Access hiện có; việc cấp/thu hồi quyền là thao tác vận hành riêng, không tự thực hiện khi đổi nhãn hoặc nội dung giới thiệu.
+3. Không có ngoại lệ theo vai trò admin/learner hoặc tên tài khoản. Các API vẫn bắt buộc danh tính đã xác thực và đúng account scope. Khóa schema `study_roles.role='bum'` chỉ được giữ cho liên kết báo cáo tương thích, không quyết định quyền Gemini.
 4. Mặc định `gemini-helium`, kể cả khi không khai báo `GEMINI_MODEL`. Có thể đổi mặc định bằng biến Text này; API key thiếu thì UI báo chưa cấu hình. Không tự dò model bằng lượt gọi có phí hay fallback.
 5. Ô **Model Gemini** trên Transcript/form thẻ cho chọn Helium, 3.5 Flash-Lite, Neon hoặc Carbon. Lựa chọn ở `settings:gemini-model` đồng bộ riêng theo tài khoản; `null` nghĩa là theo mặc định server. API giới hạn ID vào danh sách hỗ trợ và model mặc định hợp lệ, không nhận endpoint tùy ý. Lượt transcript pin model lúc bắt đầu; cache lưu đúng model đã trả kết quả. Đổi lựa chọn không gọi model hay thay lịch sử.
 6. Trên Worker dùng secret/binding phía server; trên Node dùng biến môi trường riêng của máy. Không tự xuất secret Cloudflare về local. Phát hành theo GitHub `main` → Workers Builds sau kiểm thử; không live deploy từ local.
@@ -44,7 +44,7 @@ Kết quả AI luôn được kiểm tra chặt. Form nhập tay giữ tương t
 - Bản cũ không bị xóa trước. Chỉ thay phần sau khi JSON đủ và lệnh ghi D1 thành công; phần còn lại giữ bản Gemini trước hoặc chỉ hiển thị lời thoại gốc nếu chưa phân tích.
 - Kết quả đã nhận nhưng chưa lưu được giữ **trong bộ nhớ phiên**, theo scope + transcript. Bấm **Tiếp tục** chỉ thử lưu lại phần đang giữ; không gọi lại Gemini vì lỗi ghi DB hoặc mất response. Đóng/reload tab sẽ mất phần chưa lưu này; UI nói rõ giới hạn, không khẳng định đã lưu cache khi chưa commit.
 - Có thể **Bỏ lượt chưa xong** sau xác nhận; không xóa các phần đã commit. Các lần mới chủ động “Phân tích lại” có thể tốn quota lại.
-- Câu chữ/JSON của transcript và model luôn được coi là dữ liệu, render bằng escape/textContent. Không đảm bảo tuyệt đối chất lượng/ngữ nghĩa chỉ bằng validation; người trưởng thành cần kiểm tra nội dung trước khi lưu thẻ.
+- Câu chữ/JSON của transcript và model luôn được coi là dữ liệu, render bằng escape/textContent. Không đảm bảo tuyệt đối chất lượng/ngữ nghĩa chỉ bằng validation; người học cần kiểm tra nội dung trước khi lưu thẻ.
 
 ## D1, CAS và tương thích
 
@@ -87,16 +87,16 @@ Chạy `npm run build:ci`, `npm run test:browser`, `git -c core.safecrlf=false d
 - **Model hiện tại:** chỉ mock trong test; môi trường local/production chưa được cấp cấu hình/grant mới bởi nhiệm vụ này. Chưa kiểm định chất lượng phản hồi Gemini live, chưa bật cho tài khoản thật và chưa phát hành.
 - **Giới hạn còn lại:** kết quả chưa commit chỉ giữ trong bộ nhớ phiên, không phục hồi qua reload; không nhập backup/schema Miscellaneous hoặc tự di chuyển dữ liệu v2; không tự động xác minh tuổi hay cấp quyền. Những thao tác vận hành này cần người dùng/người vận hành quyết định riêng.
 
-## Cập nhật quyền dùng chung trong ứng dụng 18+
+## Cập nhật quyền dùng chung
 
-- Người dùng đã xác nhận chuyển sản phẩm sang **chỉ dành cho người từ 18 tuổi**. Giao diện hiện là **Study Hub · 18+**, tài khoản local dùng tên chung, không còn lời chào/hồ sơ riêng của Bum.
+- Giao diện là **Study Hub**, tập trung vào học tập, không gắn nhãn tuổi; tài khoản local dùng tên chung, không có lời chào/hồ sơ riêng của Bum. Môn học và chức năng hiện có được giữ nguyên.
 - Owner local vẫn là `local`; giữ nguyên namespace lưu trữ, ID thẻ và lịch sử. Tên khóa role `bum` trong schema cũ không bị xóa/di chuyển; nó chỉ là liên kết báo cáo tương thích, không quyết định quyền Gemini.
 - Cả người học và admin đã đăng nhập đều có `analysis.eligible=true`. Nút từ vựng nằm trong form thêm/sửa; nút transcript hiển thị ngay trên trang, không chỉ ở lịch sử.
 - `configured=false` nếu thiếu `GEMINI_API_KEY` hoặc cấu hình model không hợp lệ: thấy nút nhưng bị vô hiệu hóa. Đã xác nhận tên secret `GEMINI_API_KEY` tồn tại trên Worker, không đọc giá trị. Local không tự nhận secret Cloudflare; chưa gọi Gemini live.
 - Key ở `.env` local hoặc Secret phía server, không đưa vào JavaScript/Git/tin nhắn. Tên model không nhạy cảm và có trong capability/UI. `REQUIRE_COMPLETE_CARD_METADATA=false` mặc định giữ cách nhập tay cũ; AI response luôn được kiểm tra đủ metadata/schema.
 - API vẫn từ chối khách chưa đăng nhập, scope khác tài khoản, nguồn không hợp lệ và transcript/phiên bản đã đổi. Không tự gọi model khi mở lịch sử, lật thẻ, đổi tuần, tải trang hay hover tiến độ.
 - Sao lưu trước thay đổi: `.data/backups/pre-general-gemini-2026-12-28/` (mã/cấu hình cũ và SQLite). Không migration/xóa bảng, không ghi rating hay đổi điểm/streak.
-- Ngày 28/12/2026, người dùng phê duyệt gỡ hai liên kết chính sách Access của Bum và thu hồi phiên ứng dụng trước phát hành. Đã thực hiện, kiểm tra chỉ còn **Cloudflare account members**, giữ nguyên audience/identity providers/quyền admin D1. Không xóa chính sách reusable hay dữ liệu học. Người vận hành tiếp tục chỉ cấp quyền thành viên cho người từ 18 tuổi; badge tuổi không thay kiểm soát truy cập.
+- Ngày 28/12/2026, người dùng phê duyệt gỡ hai liên kết chính sách Access của Bum và thu hồi phiên ứng dụng trước phát hành. Đã thực hiện, kiểm tra chỉ còn **Cloudflare account members**, giữ nguyên audience/identity providers/quyền admin D1. Không xóa chính sách reusable hay dữ liệu học. Việc bỏ nhãn tuổi sau đó không đổi cấu hình Access này.
 
 ### Xác minh phiên bản hiện tại
 

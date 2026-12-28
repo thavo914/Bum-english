@@ -27,7 +27,7 @@
 - Thứ Sáu: 8 trắc nghiệm + 4 tự luận trong 15 phút, sau đó 5 phút viết 50–60 từ. Điểm tự động là **/8**; người học phải tự cộng 4 câu viết để có **/12**.
 - Không tự tạo review, điểm, streak hay trạng thái Mastered. `MISTAKE_LOG.md` được đọc để chọn Rematch nhưng giữ nguyên dữ liệu. Không tự biến lỗi chưa phát sinh thành thẻ cá nhân.
 - Smart Review vẫn ưu tiên thẻ đến hạn; trần server là 8 thẻ mới/ngày. Hàng chờ giáo trình chặn thẻ tương lai, giới hạn 6 thẻ giáo trình/ngày và không giới thiệu mới Thứ Sáu–Chủ Nhật. Ôn tự do vẫn không ghi rating FSRS.
-- Leo là ba câu hỏi có sẵn, tự đọc/gõ; bài học không tự gọi AI. Theo yêu cầu chuyển sản phẩm sang đối tượng 18+, Gemini là công cụ tùy chọn cho người đã đăng nhập, chỉ gọi sau khi người dùng chủ động xác nhận. Xem [phạm vi hiện tại](ADULT_ANALYSIS.md).
+- Leo là ba câu hỏi có sẵn, tự đọc/gõ; bài học không tự gọi AI. Gemini là công cụ tùy chọn cho người đã đăng nhập, chỉ gọi sau khi người dùng chủ động xác nhận. Xem [phạm vi hiện tại](GEMINI_ANALYSIS.md).
 
 ## Nguồn và các ngoại lệ đã kiểm tra
 
@@ -84,7 +84,7 @@ Không chạy lại lệnh capture để ghi đè backup. Không dùng restore T
 
 ## Kiểm thử
 
-- `npm run build:ci`: **57 Node tests + cf build + Worker/D1 runtime qua** (gồm kiểm tra đổi số tuần không đổi ID/bookmark và quyền Gemini của ứng dụng 18+).
+- `npm run build:ci`: **58 Node tests + cf build + Worker/D1 runtime qua** (gồm kiểm tra đổi số tuần không đổi ID/bookmark và quyền Gemini).
 - `npm run test:browser`: **5 suite qua**, gồm suite mới kiểm tra D1 chung, 4 tuần, Input/Output độc lập, timer 20 phút, nộp/lưu bài, ảnh biển báo, Friday mini-test, 320/375px, không có AI/review giả.
 - `npm run study:audit`: **96 thẻ giáo trình không thiếu metadata**, 64/16/16. Audit tổng còn nhắc 6 thẻ grammar biên soạn sẵn từ công cụ luyện tập cũ thiếu Plain English/CEFR; không thuộc 96 thẻ nhập. Hai thẻ `garbage` có ngữ cảnh/pattern khác nhau được giữ độc lập, không gộp FSRS.
 - `git -c core.safecrlf=false diff --check`: qua. Build còn **20 cảnh báo nội dung có sẵn ở môn Toán**; không có cảnh báo mới của tiếng Anh.

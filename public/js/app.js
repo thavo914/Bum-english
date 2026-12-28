@@ -96,7 +96,7 @@ async function start() {
   }
   $('#search').onclick = () => searchBox(context());
   $('#profile').onclick = () => {
-    const dialog = modal('Study Hub · 18+', `<p>Tiếng Anh nền tảng · Toán · Dành cho người dùng từ 18 tuổi.</p><div class="stack">
+    const dialog = modal('Study Hub', `<p>Tiếng Anh nền tảng · Toán · Học và luyện tập mỗi ngày.</p><div class="stack">
       <button class="secondary" id="choose">${icon('sliders-horizontal')}Chọn tuần học</button>
       <button class="secondary" id="sync">${icon('refresh-cw')}Đồng bộ tiến độ</button>
       <button class="secondary" id="backup">${icon('download')}Xuất dữ liệu JSON</button></div>`);

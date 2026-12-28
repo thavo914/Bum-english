@@ -48,7 +48,13 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', r => { if (!r.url().startsWith(origin) && !r.url().startsWith('blob:')) external.push(r.url()); });
   let consent = true;
-  page.on('dialog', d => consent ? d.accept() : d.dismiss());
+  page.on('dialog', d => {
+    if (/Có thể tính phí API/.test(d.message())) {
+      assert.match(d.message(),/^Gửi /);
+      assert.doesNotMatch(d.message(),/tuổi|trưởng thành/);
+    }
+    return consent ? d.accept() : d.dismiss();
+  });
   const read = async (tab = page, base = origin) => (await tab.request.post(base + '/api/study/progress', { data: {} })).json();
   const write = async (key, value) => {
     const fresh = await read();

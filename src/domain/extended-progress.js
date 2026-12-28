@@ -16,6 +16,9 @@ export const validClock = v => fields(v, ['until', 'remaining']) &&
 export function validExtended(key, value) {
   const [type, id, step, index, extra] = key.split(':');
   if (extra !== undefined) return false;
+  if (key === 'settings:transcript-playlist') return fields(value, ['mode', 'ids']) &&
+    ['custom', 'review'].includes(value.mode) && Array.isArray(value.ids) && value.ids.length <= 200 &&
+    value.ids.every(uid) && new Set(value.ids).size === value.ids.length;
   if (type === 'settings') return id === 'gemini-model' && step === undefined && (value === null || validGeminiModel(value));
   if (type === 'workout') {
     if (!validDay(id)) return false;

@@ -1,14 +1,14 @@
-# Repository Agent Guidelines: Study Hub 18+ (English & Math)
+# Repository Agent Guidelines: Study Hub (English & Math)
 
 > [!IMPORTANT]
-> **Core Directive**: The operator has explicitly changed this application to **adults aged 18+ only**. Do not enroll minors in this Gemini API client. Existing foundational/entrance-exam materials and personal histories are retained, not deleted or reset. The two subjects remain:
+> **Core Directive**: Study Hub supports foundational English and math learning. Keep presentation focused on learning, without age labels or audience badges. Preserve existing Access enrollment and Gemini provider eligibility requirements; removing UI labels does not change either. Existing materials and personal histories are retained, not deleted or reset. The two subjects remain:
 > 1. **English (CEFR A1–A2)**: Foundational vocabulary, grammar, and speaking confidence.
 > 2. **Math (Toán Lớp 9 & Ôn Thi Vào 10)**: Core algebra & geometry mastery, anti-trap problem solving, and practice drills.
 
 ---
 
 ## 1. Target Persona & Pedagogical Principles
-- **Target Persona**: Adult Vietnamese learners rebuilding foundational English/math. Use simple, concrete examples from everyday life, games, technology, sports and study. Names in retained source exercises are not authenticated age profiles.
+- **Target Persona**: Vietnamese learners rebuilding foundational English/math. Use simple, concrete examples from everyday life, games, technology, sports and study. Names in retained source exercises are not authenticated profiles.
 - **Strictly Avoid**:
   - Kindergarten/toddler baby talk (*"the cute little teddy bear"*).
   - Adult corporate clichés (*"synergy"*, *"bring to the table"*, *"exceed expectations"*).

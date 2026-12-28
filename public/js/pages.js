@@ -181,7 +181,7 @@ export function library(ctx, subject, tab = 'lessons', params) {
     practice: 'Luyện 25 phút', pronunciation: 'Phát âm', audio: 'Audio' }),
     resources: 'Tài liệu', exams: 'Luyện đề' };
   const tool = english && ['listening', 'vocabulary', 'transcript', 'practice', 'pronunciation', 'audio'].includes(tab);
-  const title = tool ? (tab === 'transcript' ? 'Phân tích transcript' : tabs[tab]) : subjects[subject];
+  const title = tool ? (tab === 'transcript' ? 'Transcript & Audio' : tabs[tab]) : subjects[subject];
   const symbol = tool ? { listening: 'headphones', vocabulary: 'wallet-cards', transcript: 'file-text',
     practice: 'zap', pronunciation: 'audio-lines', audio: 'headphones' }[tab] :
     english ? 'languages' : 'calculator';

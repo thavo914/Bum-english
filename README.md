@@ -1,8 +1,8 @@
-# 🚀 Study Hub · 18+ (Tiếng Anh nền tảng & Toán)
+# 🚀 Study Hub (Tiếng Anh nền tảng & Toán)
 
-**Study Hub hiện chỉ dành cho người dùng từ 18 tuổi**, theo yêu cầu chuyển đối tượng sử dụng. Giao diện và quyền Gemini không còn gắn với hồ sơ Bum. Bộ bài học Tiếng Anh nền tảng, Toán và đề thi được giữ lại từ nguồn cũ; không xóa dữ liệu hoặc lịch sử FSRS.
+**Study Hub** hỗ trợ học tiếng Anh nền tảng, luyện nghe, từ vựng, transcript và Toán. Giao diện và quyền Gemini không gắn với hồ sơ Bum. Giữ nguyên bộ học liệu, đề thi, dữ liệu học và lịch sử FSRS.
 
-Trước khi bật Gemini thật trên production, người vận hành phải giới hạn đối tượng/Cloudflare Access cho người từ 18 tuổi. Thông báo tuổi trong giao diện không phải hệ thống xác minh tuổi. Xem [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms#age-requirements).
+Gemini là công cụ tùy chọn, chỉ gửi nội dung khi người dùng chủ động xác nhận. Việc vận hành tuân thủ [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms); bỏ nhãn tuổi không thay đổi chính sách Access đang áp dụng.
 
 ---
 
@@ -44,7 +44,7 @@ nephew-study/
 
 ## Học trên web
 
-Ứng dụng ở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev), chỉ dành cho người từ 18 tuổi có quyền Access. Sau khi thu hồi phiên cũ, thành viên tài khoản Cloudflare đăng nhập lại qua **Cloudflare**. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại/máy tính và bấm đám mây để đồng bộ.
+Ứng dụng ở [studyhub.thangvo.workers.dev](https://studyhub.thangvo.workers.dev), đăng nhập bằng tài khoản có quyền Access. Thành viên tài khoản Cloudflare dùng nút **Cloudflare**. Mỗi danh tính có tiến độ riêng; dùng cùng tài khoản trên điện thoại/máy tính và bấm đám mây để đồng bộ.
 
 1. Tiếng Anh dùng **Tuần 1–4**, bắt đầu 28/12/2026; tuần mặc định là **Tuần 1**. Toán giữ nguyên. Đường dẫn kỹ thuật 7–10 giữ nguyên để bảo toàn ID, nhưng bài học, bộ lọc và nguồn thẻ đều hiển thị 1–4. Bấm số tuần trong **Bài học** hoặc vào **Hôm nay → Chọn tuần** để đổi; không ghi đè lựa chọn đã lưu của tài khoản.
 2. Chọn môn → **Bài học**, **Tài liệu** hoặc **Luyện đề**. Có thể tìm không dấu bằng `Ctrl+K`. Bài tập về nhà nằm dưới phần trên lớp.
@@ -96,17 +96,22 @@ nephew-study/
 - Có **Sửa thẻ / Xóa thẻ** ngay trong lượt ôn; nút Xóa cũng dùng được với thẻ gốc trong Kho thẻ. Xác nhận rồi chuyển vào **Đã xóa**, có thể **Khôi phục thẻ**. Giữ học liệu gốc, ID và log FSRS; thẻ đã gỡ không tự xuất hiện lại sau build. Các bản trùng tuyệt đối được nêu rõ số lượng trước khi gỡ; cùng từ khác nghĩa/ví dụ vẫn độc lập.
 - **Kiểm tra thẻ thiếu thông tin và cụm lặp** trong Kho thẻ chỉ gợi ý, không tự sửa/xóa. Từ khóa tìm không dấu và các bộ lọc được giữ khi tải lại hoặc quay về từ **Ôn tự do**; lượt ôn tự do chỉ dùng đúng những thẻ đang khớp, không đổi lịch FSRS. `npm run study:audit` rà học liệu nguồn mà không gọi AI. Xem [tài liệu chuyển chức năng từ Miscellaneous](study-web/VOCABULARY_PORT.md) về mô hình, các tệp thay đổi, đồng bộ và kiểm thử.
 
-### Phân tích transcript
+### Transcript & Audio
 
 Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.000 ký tự tiếng Anh hoặc bấm **Dùng ví dụ**, chọn model rồi bấm **Phân tích transcript**. Đây là một thao tác dùng **Gemini**: sau khi bạn xác nhận, ứng dụng tự lưu lời thoại, chờ đồng bộ thành công rồi mới gọi model. Không còn bước/nút phân tích cục bộ hay fallback giải thích tự tạo. Hủy xác nhận không lưu bài mới hoặc gọi API; lỗi lưu không gọi model và giữ bản nhập để thử lại. Mở lịch sử chỉ đọc lời thoại/kết quả Gemini đã lưu, không tự gọi model. Văn bản, vị trí, thẻ và lịch sử ôn đồng bộ theo tài khoản và có trong **🔥 → Xuất JSON**.
+
+- **Kho bài nghe**: tìm không dấu theo tiêu đề/mã bài/lời thoại, lọc nhóm hoặc bài có audio, sắp theo lần cập nhật. C1/C2/N1/N2 trong danh sách là bốn dấu **Chép lần 1/2, Nghe lại lần 1/2**, không phải trình độ CEFR.
+- **Playlist**: chọn nhiều audio hoặc tối đa bốn bài học chưa đủ N1/N2. Lựa chọn đồng bộ theo tài khoản; lọc thư viện không làm đổi hàng đợi đang phát. Audio lỗi được bỏ qua khi bật phát nối tiếp. Trình phát ghim trong trang transcript; chuyển sang trang khác sẽ dừng và giải phóng audio.
+- **Thêm bài**: nhập tên/nhóm/mã, chọn audio đã lưu hoặc đính kèm tệp riêng. Audio tối đa 15 MB, giữ 90 ngày, không gửi sang Gemini. Tải lỗi giữ bản nhập và dùng lại ID tệp khi thử lại; có thể lưu/gắn audio riêng cho bài đã có.
+- **Đọc và luyện nói**: hai cột **Bản gốc / Plain English**, tô màu cụm từ theo metadata thật, lưu thẻ từ vùng chọn, **Chunked Transcript** và nháp **Storytelling** theo bốn gợi ý. Bài cũ chưa có kết quả Gemini chỉ hiện nguyên văn, không tự tạo bản giải thích.
 
 Mỗi phần cho phép tối đa **30 câu hoặc 3.000 ký tự nội dung** (trước đây 6 câu/1.200 ký tự), giúp hội thoại ngắn như bài TOEIC mẫu giữ trong một phần. Bài dài hơn vẫn được chia và giữ đủ nội dung. Transcript cũ tự hiển thị theo giới hạn mới; nếu vị trí đã lưu vượt số phần mới thì hiển thị phần cuối hợp lệ, không sửa/xóa văn bản hoặc lịch sử đã lưu.
 
 Bôi đen từ/cụm trong phần phân tích sẽ hiện pop-up **Lưu từ/cụm từ** ngay phía trên vùng chọn (nếu sát đầu màn hình thì hiện bên dưới). Pop-up bám theo chữ khi cuộn, không tràn mép màn hình; bấm ra ngoài hoặc `Esc` để ẩn. Có thể dùng `Tab` để chọn nút, rồi `Enter` để mở form lưu. Cụm được lưu kèm ngữ cảnh và dùng chung cơ chế đồng bộ D1 theo tài khoản.
 
-### Gemini tùy chọn · Ứng dụng dành cho người 18+
+### Gemini tùy chọn
 
-Xem [phạm vi, cấu hình, validation, D1/CAS và kiểm thử](study-web/ADULT_ANALYSIS.md). Mọi người dùng đã đăng nhập trong ứng dụng 18+ đều thấy nút, không cần danh sách cấp quyền theo hồ sơ. Thiếu API key thì nút bị vô hiệu hóa và báo rõ **Gemini chưa cấu hình**. Không xóa bảng người dùng hay dữ liệu cũ.
+Xem [phạm vi, cấu hình, validation, D1/CAS và kiểm thử](study-web/GEMINI_ANALYSIS.md). Mọi người dùng đã đăng nhập đều thấy nút, không cần danh sách cấp quyền theo hồ sơ. Thiếu API key thì nút bị vô hiệu hóa và báo rõ **Gemini chưa cấu hình**. Không xóa bảng người dùng hay dữ liệu cũ.
 
 - Có **Phân tích từ vựng bằng Gemini** trong form thêm/sửa thẻ, nút **Phân tích transcript** ở trang transcript và **Phân tích lại · Gemini** trong lịch sử. Chỉ gọi sau bấm/xác nhận nội dung và phí; thiếu key thì nút bị vô hiệu hóa, không dùng phân tích cục bộ thay thế. Không tự tạo thẻ hàng loạt, không chat/TTS/STT.
 - **Model mặc định: `gemini-helium`**. Đổi tại ô **Model Gemini** ở trang Transcript hoặc form thẻ: Helium, 3.5 Flash-Lite, Neon, Carbon. Lựa chọn đồng bộ riêng theo tài khoản; chọn **Mặc định** để quay về cấu hình server. Đổi lựa chọn không gọi API hay sửa kết quả/lịch ôn cũ. Một lượt nhiều phần giữ nguyên model lúc bắt đầu, kể cả khi tiếp tục sau lỗi.
@@ -156,7 +161,7 @@ Bản xuất JSON chứa nháp, metadata và lịch chấm mới, **không chứ
 
 ## Chạy local
 
-Dùng Node.js 24 LTS và npm từ thư mục gốc. Học bình thường không cần `.env`, Python, dịch vụ cloud hoặc repo khác; `.env` chỉ cần nếu tự cấu hình Azure Speech hoặc Gemini cho ứng dụng 18+.
+Dùng Node.js 24 LTS và npm từ thư mục gốc. Học bình thường không cần `.env`, Python, dịch vụ cloud hoặc repo khác; `.env` chỉ cần nếu tự cấu hình Azure Speech hoặc Gemini.
 
 ```bash
 npm ci
@@ -254,9 +259,9 @@ Chỉ khi `$sha` đúng là commit cần phát hành và chưa có build cho SHA
 
 Worker `studyhub` sử dụng D1 `studyhub-progress`. Mọi request đi qua Worker trước Static Assets; Worker xác minh JWT, hostname và tài khoản. Preview URL bị tắt. `ACCESS_AUD` trong `cloudflare.config.ts` phải khớp với ứng dụng Cloudflare Access **Study Hub** trên đúng hostname `studyhub.thangvo.workers.dev`. Khi chuyển ứng dụng Access, phối hợp đổi hostname với lần phát hành Worker tương ứng; khác audience sẽ trả về 403.
 
-Để vào [Study Hub](https://studyhub.thangvo.workers.dev), dùng tài khoản người trưởng thành đã được cấp Access. Người vận hành phải kiểm tra tuổi trước khi cấp quyền; badge 18+ không thay cho quy trình này.
+Để vào [Study Hub](https://studyhub.thangvo.workers.dev), dùng tài khoản đã được cấp Access. Việc cấp quyền tuân thủ quy trình vận hành và điều khoản dịch vụ liên quan, không phụ thuộc nhãn trên giao diện.
 
-Trước lần phát hành 18+, theo phê duyệt của người vận hành, gỡ hai liên kết chính sách **Study Hub - Bum (Google)** / **Study Hub - Bum** khỏi ứng dụng và thu hồi phiên ứng dụng; chỉ giữ **Cloudflare account members** hiện có. Không xóa chính sách reusable toàn tài khoản, danh tính, bảng role hay lịch sử học. Người dùng cần đăng nhập lại; không thay quyền quản trị trong D1. Quản lý quyền nhập học/OAuth trong Access, không lưu email hoặc secret vào mã nguồn.
+Theo phê duyệt trước đó, đã gỡ hai liên kết chính sách **Study Hub - Bum (Google)** / **Study Hub - Bum** khỏi ứng dụng và thu hồi phiên; chỉ giữ **Cloudflare account members** hiện có. Không xóa chính sách reusable toàn tài khoản, danh tính, bảng role hay lịch sử học. Việc bỏ nhãn tuổi không đổi chính sách này hoặc quyền quản trị trong D1. Quản lý quyền truy cập/OAuth trong Access, không lưu email hoặc secret vào mã nguồn.
 
 Sau khi `npm ci`, dùng CLI `cf` (có thể thay `cf` bằng `npx cf`). Khi có migration mới, thử `cf d1 migrations apply <id-D1-trong-cloudflare.config.ts> --local` trước, rồi mới áp dụng cùng lệnh bỏ `--local` cho D1 thật. Không cần migration khi chỉ thêm bài.
 

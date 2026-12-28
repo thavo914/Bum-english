@@ -10,7 +10,7 @@
     "start": "node --env-file-if-exists=.env server.js",
     "content:check": "node scripts/content-check.js",
     "test": "node --test",
-    "test:browser": "node scripts/browser-check.js && node scripts/browser-platform-check.js && node scripts/browser-vocabulary-check.js && node scripts/browser-analysis-check.js && node scripts/browser-course-check.js",
+    "test:browser": "node scripts/browser-check.js && node scripts/browser-platform-check.js && node scripts/browser-vocabulary-check.js && node scripts/browser-analysis-check.js && node scripts/browser-course-check.js && node scripts/browser-transcript-check.js",
     "study:audit": "node scripts/vocabulary-audit.js",
     "test:worker": "node scripts/worker-check.js",
     "build": "cf build",

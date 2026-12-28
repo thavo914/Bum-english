@@ -108,7 +108,7 @@ export function saveWord(store, doc, word, { key, onSave, example, context } = {
     dialog.addEventListener('close', () => request?.abort(), { once: true });
     analyze.onclick = async () => {
       const model = selectedGeminiModel(store);
-      if (request || !confirm(`Study Hub chỉ dành cho người từ 18 tuổi. Gửi cụm từ và ngữ cảnh này cho Gemini (${model})? Có thể tính phí API; chỉ tiếp tục nếu bạn đủ tuổi và đồng ý gửi nội dung.`)) return;
+      if (request || !confirm(`Gửi cụm từ và ngữ cảnh này cho Gemini (${model})? Có thể tính phí API; chỉ tiếp tục nếu bạn đồng ý gửi nội dung.`)) return;
       const stamp = generation, term = form.elements.term.value.trim(), kind = form.elements.kind.value;
       request = new AbortController(); analyze.disabled = true;
       status.textContent = 'Gemini đang phân tích…';

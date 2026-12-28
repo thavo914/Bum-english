@@ -5,7 +5,8 @@ import { selectionPopup } from './selection-popup.js';
 import { cachedLesson } from './analysis-model.js';
 import { transcriptAnalysis } from './transcript-analysis.js';
 import { plainQuote } from './card-validation.js';
-import { audioItems, audioPlayer, transcriptMeta } from './audio-library.js';
+import { audioItems, audioPlayer, transcriptMeta, uploadAudio } from './audio-library.js';
+import { transcriptLibrary, transcriptSteps } from './transcript-library.js';
 import { recorder, recordingControls } from './recording.js';
 import { bindGeminiModel, geminiModelSelect } from './gemini-controls.js';
 
@@ -34,48 +35,12 @@ export function openTranscript(ctx, input, source) {
   else location.hash = link;
 }
 
-function historyList(ctx, id, onSaved, onChange) {
-  const filter = $('#lesson-filter'), list = $('#lesson-saved');
-  const tools = ctx.store.analysis?.eligible ? transcriptAnalysis(ctx, () => render(), onSaved) : null;
-  function render() {
-    const category = $('#lesson-category-filter')?.value;
-    const items = ctx.store.entries('transcript').filter(r => {
-      const meta = transcriptMeta(ctx.store, r.key.split(':')[1]);
-      return fold([r.value.text, meta.title, meta.lesson].join(' ')).includes(fold(filter.value.trim())) &&
-        (!category || meta.category === category);
-    })
-      .sort((a,b) => b.updated - a.updated);
-    list.innerHTML = items.map(({ key, value, updated }, i) => {
-      const item = key.split(':')[1];
-      // A saved cursor can exceed the new part count after increasing limits.
-      // Match the displayed part without rewriting the original saved record.
-      const part = Math.min(value.part, Math.max(0, transcriptParts(value.text).length - 1));
-      return `<div class="history-row"><a href="${route}?id=${item}"${item === id ? ' aria-current="page"' : ''}>
-        <strong>${esc(transcriptMeta(ctx.store, item).title || value.text.slice(0, 85))}${!transcriptMeta(ctx.store, item).title && value.text.length > 85 ? '…' : ''}</strong>
-          <small>${new Date(updated).toLocaleDateString('vi-VN')} · Phần ${part + 1}</small></a>
-          ${tools ? `<button class="secondary small" data-reanalyze="${i}"${tools.busy() || !ctx.store.analysis.configured ? ' disabled' : ''}>${tools.label(item)}</button>` : ''}
-          <button class="round" data-delete="${i}" aria-label="Xóa bản phân tích">${icon('trash-2')}</button></div>`;
-    }).join('') || `<p>${filter.value ? 'Không tìm thấy lời thoại.' : 'Bài đã phân tích sẽ hiện ở đây.'}</p>`;
-    all('[data-delete]', list).forEach(b => b.onclick = () => {
-      if (!confirm('Xóa bản phân tích này? Các thẻ đã lưu vẫn có trong kho từ vựng.')) return;
-      const { key } = items[b.dataset.delete];
-      ctx.store.set(key, null);
-      if (key === `transcript:${id}`) location.hash = route;
-      else render();
-    });
-    all('[data-reanalyze]', list).forEach(b => b.onclick = () => tools.run(items[b.dataset.reanalyze].key.split(':')[1]));
-    onChange();
-  }
-  filter.oninput = render;
-  if ($('#lesson-category-filter')) $('#lesson-category-filter').onchange = render;
-  render();
-  return { render, run: (...args) => tools?.run(...args), restore: item => tools?.restore(item), busy: () => tools?.busy() ?? false };
-}
-
 function highlight({ original, hits }) {
   let text = '', cursor = 0;
   for (const { index, quote, number } of hits) {
-    text += `${esc(original.slice(cursor, index))}<button class="phrase" data-term="${number}">${esc(quote)}</button>`;
+    const word = hits.find(hit => hit.number === number)?.word;
+    const label = word?.kind === 'vocab' ? word.level : word?.kind;
+    text += `${esc(original.slice(cursor, index))}<button class="phrase term-${esc(label || 'vocab')}" data-term="${number}" title="${esc([word?.level, word?.meaningVi].filter(Boolean).join(' · '))}">${esc(quote)}</button>`;
     cursor = index + quote.length;
   }
   return text + esc(original.slice(cursor));
@@ -103,25 +68,26 @@ function renderAnalysis(ctx, record, id, parts, capture, refreshHistory) {
       <small>${cached ? `Gemini · bản ${cached.version} · đã lưu · ${esc(cached.model)}` : 'Lời thoại gốc · chưa có phân tích Gemini cho phần này'}</small>
       <p>${cached ? 'Chọn cụm tô màu để xem nghĩa, hoặc bôi đen cụm khác để lưu thành thẻ.' :
         'Bấm “Phân tích transcript” để dùng Gemini. Phần này chỉ hiển thị lời thoại đã lưu, không tự tạo giải thích hoặc đáp án.'}</p>
-      ${lines.map(line => `<div class="lesson-line">
-        <div class="line-original" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${highlight(line)}</span>${audioButton(line.original, 'Nghe câu')}</div>
-        ${cached && line.simple !== line.original ? `<div class="line-simple"><small>Plain English</small><span lang="en" data-line>${esc(line.simple)}</span></div>` : ''}
-      </div>`).join('')}
+      <div class="transcript-compare">
+        <section class="transcript-column"><h3>Bản gốc</h3>${lines.map(line => `<div class="lesson-line line-original" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${highlight(line)}</span>${audioButton(line.original, 'Nghe câu')}</div>`).join('')}</section>
+        ${cached ? `<section class="transcript-column plain-column"><h3>Plain English · Dễ hiểu</h3>${lines.map(line => `<div class="lesson-line line-simple" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${esc(line.simple)}</span>${audioButton(line.simple, 'Nghe bản đơn giản')}</div>`).join('')}</section>` : ''}
+      </div>
       ${cached ? `<button class="text-link" id="copy-plain">${icon('files')}Sao chép bản đơn giản</button>
       <div class="line-tip"><strong>Câu hỏi từ Gemini</strong>
         <b lang="en">${esc(cached.lesson.question)}</b>${audioButton(cached.lesson.question, 'Nghe câu hỏi')}</div>
-      <details class="shadowing"><summary>Đọc theo cụm · Sound blocks</summary>
-        <p>Nghỉ nhẹ ở dấu /, sau đó nghe lại và nói theo.</p>
-        ${lines.map(line => `<p lang="en">${esc(line.label)}<span data-line>${esc(line.chunked)}</span>${audioButton(line.original, 'Nghe lại câu')}</p>`).join('')}
-      </details>
-      <h3>Từ và cụm từ · ${glossary.length}</h3>
+      <h3>Từ vựng & cách diễn đạt · ${glossary.length}</h3>
+      <p class="fine-print">Bấm cụm tô màu để xem nghĩa. Nhãn CEFR là ước lượng theo ngữ cảnh, không phải mọi từ đều khó.</p>
       ${glossary.map(({ quote, word: w, number, original }, i) => `<details class="lesson-term" data-entry="${number}">
         <summary><b lang="en">${esc(quote)}</b> · ${esc(w.meaningVi)}</summary>
         ${wordInfo(w)}
         ${w.plain ? `<p>Nói đơn giản: <b lang="en">${esc(w.plain)}</b></p>` : ''}
         <p lang="en">${esc(w.example || original)}${audioButton(w.example || original, 'Nghe ví dụ')}</p>
         <button class="secondary small" data-keep="${i}">${icon('bookmark')}Lưu vào kho thẻ</button>
-      </details>`).join('') || '<p>Gemini không chọn cụm từ cho phần này. Bạn có thể bôi đen một cụm để lưu thẻ.</p>'}` : ''}
+      </details>`).join('') || '<p>Gemini không chọn cụm từ cho phần này. Bạn có thể bôi đen một cụm để lưu thẻ.</p>'}
+      <details class="shadowing"><summary>🧱 Chunked Transcript · Luyện nói theo cụm</summary>
+        <p>Nghỉ nhẹ ở dấu /, sau đó nghe lại và nói theo.</p>
+        ${lines.map(line => `<p lang="en">${esc(line.label)}<span data-line>${esc(line.chunked)}</span>${audioButton(line.original, 'Nghe lại câu')}</p>`).join('')}
+      </details>` : ''}
     </section>`;
     const move = offset => {
       ctx.speech.stop();
@@ -161,13 +127,37 @@ export async function transcript(ctx, params, header) {
   const id = params.get('id'), record = id && store.get(`transcript:${id}`);
   const source = record?.source ?? ctx.daily.find(d => d.id === params.get('daily'))?.id;
   const back = source ? `?daily=${source}` : '';
-  main.innerHTML = `${header}<div class="study-grid transcript">
-    <div class="stack" data-study="english">
-       <div class="heading"><a class="text-link" href="#english/listening${back}">${icon('arrow-left')}Luyện nghe</a>
-         ${record ? `<a class="secondary small" href="${route}">${icon('plus')}Bài mới</a>` : ''}
+  main.innerHTML = `${header}<div class="transcript-workspace transcript stack" data-study="english">
+      <section class="panel block transcript-sticky-player" id="transcript-audio" hidden></section>
+      <div class="heading transcript-desk-head"><div><a class="text-link" href="#english/listening${back}">${icon('arrow-left')}Luyện nghe</a>
+        <p>Kho transcript & audio của bạn. Nghe ngay, mở phân tích hoặc luyện nói từ bài đã lưu.</p></div>
+        <a class="primary small" id="lesson-new" href="${route}">${icon('plus')}Thêm bài mới</a></div>
+      <section class="panel block transcript-library" aria-label="Kho Transcript và Audio">
+        <div class="library-toolbar"><div class="library-tabs">
+          <button class="secondary small" data-library-category="exam" aria-pressed="false">🎯 TOEIC / Bài học <span>0</span></button>
+          <button class="secondary small" data-library-category="other" aria-pressed="false">🎙️ Nguồn khác <span>0</span></button>
+          <button class="secondary small" data-library-category="" aria-pressed="true">Tất cả <span>0</span></button></div>
+          <label class="field">Nhóm<select id="lesson-category-filter"><option value="">Tất cả</option><option value="exam">TOEIC / Bài học</option><option value="other">Nguồn khác</option></select></label>
+          <input type="search" id="lesson-filter" aria-label="Tìm transcript" placeholder="Tìm tiêu đề, mã bài, lời thoại…">
+          <select id="lesson-sort" aria-label="Sắp xếp transcript"><option value="newest">Mới cập nhật → Cũ hơn</option><option value="oldest">Cũ hơn → Mới cập nhật</option></select>
+          <button class="secondary small" id="lesson-audio-only" aria-pressed="false">♫ Có audio</button></div>
+        <div class="library-playlist-controls">
+          <select id="lesson-playlist-mode" aria-label="Nguồn playlist"><option value="custom">Tự chọn nhiều audio</option><option value="review">Bài học cần nghe lại · tối đa 4</option></select>
+          <button class="secondary small" id="lesson-playlist-select">Chọn audio đang lọc</button>
+          <button class="secondary small" id="lesson-playlist-clear">Bỏ chọn</button>
+          <button class="primary small" id="lesson-playlist-start">${icon('play')}Phát nối tiếp</button></div>
+        <p id="lesson-playlist-info" class="fine-print" role="status"></p>
+        <div id="lesson-saved"></div>
+      </section>
+      <section class="panel block transcript-composer" id="lesson-composer">
+        <div class="heading"><h2>✍️ Thêm / Phân tích bài</h2><button class="text-link" id="lesson-composer-close" aria-expanded="true">Thu gọn</button></div>
+        <div id="lesson-composer-body">
+        <div id="transcript-settings">
+          <label class="field">Tiêu đề<input id="transcript-title" maxlength="160" placeholder="Ví dụ: Short Talk 64 · City Council"></label>
+          <label class="field">Nhóm<select id="transcript-category"><option value="exam">TOEIC / Bài học</option><option value="other">Nguồn khác · YouTube / Podcast</option></select></label>
+          <label class="field">Mã bài (tùy chọn)<input id="transcript-code" maxlength="60" placeholder="Short Talk 64, Story 1…"></label>
         </div>
-      ${record ? '<section class="panel block" id="transcript-audio"></section>' : ''}
-      <section class="panel block lesson-input">
+      <section class="lesson-input">
         <h2>Hội thoại gốc <small id="lesson-count"></small></h2>
         <p>Dán lời thoại tiếng Anh, chọn model rồi bấm <b>Phân tích transcript</b>. Gemini giải thích câu, gợi ý ngắt nhịp và từ vựng. Mỗi phần tối đa ${transcriptPartSentences} câu hoặc 3.000 ký tự.</p>
         <textarea id="lesson-input" rows="7" lang="en" aria-label="Lời thoại tiếng Anh" spellcheck="false"
@@ -182,37 +172,88 @@ export async function transcript(ctx, params, header) {
             !store.analysis.configured ? 'Gemini chưa cấu hình trên máy chủ. Lời thoại và kết quả Gemini đã lưu vẫn đọc được.' :
               'Dùng Gemini · Chỉ gửi sau khi bạn xác nhận; có thể tính phí API. Lời thoại được lưu tự động trước khi phân tích.'}</p>
         </div>
+        <div class="transcript-attachments">
+          <label class="field">Audio đã lưu<select id="transcript-attachment"><option value="">Không có audio</option></select></label>
+          <label class="field">Đính kèm MP3 / audio · tối đa 15 MB, giữ 90 ngày<input type="file" id="transcript-upload" accept="audio/mpeg,audio/mp4,audio/wav,audio/webm,audio/ogg,audio/x-m4a"></label>
+          <button class="secondary small" id="transcript-upload-save" disabled>Lưu và gắn audio</button>
+          <p id="transcript-audio-status" role="status"></p>
+          <a class="text-link" href="#english/audio">Mở kho audio riêng</a>
+        </div>
       </section>
+      </div></section>
+      <div id="transcript-analysis-job" aria-live="polite"></div>
       <div id="lesson-results"></div>
       <button class="primary" id="phrase-save" type="button" aria-haspopup="dialog" aria-controls="modal" hidden>${icon('bookmark')}Lưu từ/cụm từ</button>
-      ${record ? `<section class="panel block" id="transcript-retell"><h2>Kể lại bằng lời của mình</h2>
-        <p>Nêu ý chính, một chi tiết và kết quả. Có thể nói trực tiếp hoặc tự gõ, không gọi dịch vụ AI.</p>
+      ${record ? `<details class="panel block" id="transcript-retell" open><summary>🎬 Kể lại câu chuyện · 3–4 câu (Storytelling)</summary>
+        <p>Ai / Ở đâu → Vấn đề / Nhu cầu → Cách xử lý → Cảm nhận của bạn. Dùng câu ngắn và chi tiết thật trong bài.</p>
+        <div class="story-scenes"><span>1. Who & Where</span><span>2. Problem</span><span>3. Next step</span><span>4. My take</span></div>
         <textarea id="retell-draft" aria-label="Nháp kể lại" maxlength="3000" lang="en"></textarea>
-        ${recordingControls()}<button class="text-link" id="retell-pron">Đưa bài nói sang luyện phát âm</button></section>` : ''}
-    </div>
-    <aside class="stack">
-      ${record ? `<section class="panel block" id="transcript-settings"><h2>Bài của mình</h2>
-        <label class="field">Tiêu đề<input id="transcript-title" maxlength="160"></label>
-        <label class="field">Nhóm<select id="transcript-category"><option value="exam">Bài học / Luyện đề</option><option value="other">Nguồn khác</option></select></label>
-        <label class="field">Mã bài (tùy chọn)<input id="transcript-code" maxlength="60"></label>
-        <div id="transcript-checks"></div>
-        <label class="field">Audio đính kèm<select id="transcript-attachment"><option value="">Không có audio</option></select></label>
-        <p id="transcript-audio-status"></p><a class="text-link" href="#english/audio">Tải audio vào kho riêng</a>
-      </section>` : ''}
-      <section class="panel block"><h2>Lịch sử phân tích</h2>
-        ${store.analysis?.eligible ? `<p>Gemini chỉ gọi khi bạn bấm Phân tích lại và xác nhận gửi nội dung; có thể tính phí API.</p>
-          ${store.analysis.configured ? '' : '<p>Gemini chưa cấu hình. Lời thoại và kết quả Gemini đã lưu vẫn đọc được.</p>'}
-          <div id="transcript-analysis-job" aria-live="polite"></div>` : ''}
-        <label class="field">Nhóm<select id="lesson-category-filter"><option value="">Tất cả</option><option value="exam">Bài học / Luyện đề</option><option value="other">Nguồn khác</option></select></label>
-        <input type="search" id="lesson-filter" aria-label="Tìm transcript" placeholder="Tìm theo lời thoại…">
-        <div id="lesson-saved"></div>
-      </section>
+        ${recordingControls()}<button class="text-link" id="retell-pron">Đưa bài nói sang luyện phát âm</button></details>` : ''}
+      ${record ? '<section class="panel block"><h2>Tự đánh dấu buổi học</h2><div id="transcript-checks"></div></section>' : ''}
       <a class="secondary" href="#english/vocabulary?deck=transcript">${icon('wallet-cards')}Thẻ từ transcript</a>
-    </aside>
   </div>`;
   if ($('#transcript-model')) bindGeminiModel(store, $('#transcript-model'));
   const input = $('#lesson-input'), save = $('#input-save'), run = $('#transcript-gemini'), pick = $('#phrase-save');
   input.value = record?.text ?? '';
+  const title = $('#transcript-title'), category = $('#transcript-category'), code = $('#transcript-code');
+  const attachment = $('#transcript-attachment'), fileInput = $('#transcript-upload'), uploadButton = $('#transcript-upload-save');
+  const meta = () => transcriptMeta(store, id);
+  title.value = record ? meta().title : ''; category.value = record ? meta().category : 'exam'; code.value = record ? meta().lesson : '';
+  let audios = [], pendingFile = null, pendingAudioId = null, uploadedId = null, uploading = false, library;
+  const formMeta = () => ({ title: title.value.trim(),
+    category: category.value, lesson: code.value.trim(), audio: uploadedId || attachment.value });
+  function saveMeta(change) {
+    if (record) store.set(`transcript-meta:${id}`, { ...meta(), ...change });
+  }
+  function blind(hidden) {
+    for (const root of [$('#lesson-results'), $('#lesson-composer'), $('#transcript-retell'), $('.lesson-input')]) {
+      if (root) root.hidden = hidden;
+    }
+  }
+  function play(entries, continuous, autoplay = true) {
+    if (!entries.length) return notify('Chưa có audio phát được trong lựa chọn này. Hãy gắn audio vào bài trước.');
+    blind(false);
+    const root = $('#transcript-audio'); root.hidden = false;
+    audioPlayer(ctx, root, entries.map(item => ({ ...item.audio, title: item.title, transcriptId: item.id })),
+      { continuous, autoplay, onBlind: blind, onTrack: item => library?.playing(item.transcriptId) });
+  }
+  function mountAttached() {
+    blind(false);
+    const audio = audios.find(audio => audio.id === attachment.value);
+    if (audio) play([{ id, title: title.value || audio.title, audio }], false, false);
+    else {
+      const root = $('#transcript-audio');
+      audioPlayer(ctx, root, []); root.replaceChildren(); root.hidden = true;
+    }
+  }
+  fileInput.onchange = () => {
+    pendingFile = fileInput.files[0] ?? null; uploadedId = null;
+    pendingAudioId = pendingFile ? crypto.randomUUID() : null;
+    if (pendingFile && (!pendingFile.size || pendingFile.size > 15 * 1024 * 1024)) {
+      $('#transcript-audio-status').textContent = 'Chọn audio lớn hơn 0 và tối đa 15 MB.';
+      pendingFile = null; fileInput.value = '';
+    } else $('#transcript-audio-status').textContent = pendingFile ? `${pendingFile.name} · Chưa tải lên. Audio không gửi sang Gemini.` : '';
+    update();
+  };
+  async function uploadPending() {
+    if (!pendingFile) return;
+    uploading = true; update();
+    try {
+      uploadedId = await uploadAudio(pendingFile, title.value || pendingFile.name, signal, pendingAudioId);
+      pendingFile = null; fileInput.value = '';
+      audios = await audioItems(signal);
+      attachment.innerHTML = '<option value="">Không có audio</option>' + audios.map(a => `<option value="${a.id}">${esc(a.title)}</option>`).join('');
+      attachment.value = uploadedId;
+      $('#transcript-audio-status').textContent = 'Đã lưu audio trong kho riêng · tự hết hạn sau 90 ngày.';
+    } finally { uploading = false; if (!signal.aborted) update(); }
+  }
+  uploadButton.onclick = async () => {
+    if (!record || !pendingFile || uploading || !confirm('Lưu tệp audio đã chọn trong kho riêng và gắn vào transcript này? Tối đa 15 MB, giữ 90 ngày; không gửi audio sang Gemini.')) return;
+    try {
+      await uploadPending(); if (signal.aborted) return;
+      saveMeta({ audio: uploadedId }); mountAttached(); library.render();
+    } catch (error) { if (!signal.aborted) $('#transcript-audio-status').textContent = error.message; }
+  };
   let words = store.entries('word').filter(r => !store.get(`archive:${r.value.cardId || r.key.split(':')[2]}`)).map(r => r.value);
   function capture(phrase, match) {
     if (!phrase) return;
@@ -240,7 +281,7 @@ export async function transcript(ctx, params, header) {
   }
   let historyTools;
   function update() {
-    const text = input.value.trim(), tooLong = text.length > 8000, busy = !!historyTools?.busy();
+    const text = input.value.trim(), tooLong = text.length > 8000, busy = !!historyTools?.busy() || uploading;
     const count = text.match(/\S+/g)?.length ?? 0;
     $('#lesson-count').textContent = tooLong ? 'Tối đa 8.000 ký tự' : count ? `${count} từ · ${transcriptParts(text).length} phần` : '';
     run.disabled = !store.analysis?.eligible || !store.analysis.configured || !text || tooLong || busy ||
@@ -250,6 +291,9 @@ export async function transcript(ctx, params, header) {
     $('#transcript-model').disabled = busy;
     $('#lesson-sample').disabled = !!text || busy;
     $('#lesson-clear').disabled = !input.value || busy;
+    for (const control of [title, category, code, attachment, fileInput]) control.disabled = busy;
+    uploadButton.disabled = !record || !pendingFile || busy;
+    for (const control of all('[data-transcript-step]')) control.checked = !!meta().steps[control.dataset.transcriptStep];
     save.disabled = true;
   }
   input.oninput = update;
@@ -261,8 +305,14 @@ export async function transcript(ctx, params, header) {
     const origin = source ?? '';
     const existing = store.entries('transcript').find(row => row.value.text === text && (!origin || row.value.source === origin));
     const target = existing?.key.split(':')[1] ?? crypto.randomUUID(), key = `transcript:${target}`;
-    const started = await historyTools.run(target, { prepare: () => {
+    const started = await historyTools.run(target, {
+      consentDetails: pendingFile ? ' Tệp audio đã chọn cũng sẽ được lưu trong kho riêng (90 ngày); chỉ văn bản được gửi sang Gemini.' : '',
+      prepare: async () => {
       if (!existing) store.set(key, { text, source: origin, part: 0 });
+      await uploadPending();
+      if (!existing || target !== id || uploadedId) {
+        store.set(`transcript-meta:${target}`, { ...transcriptMeta(store, target), ...formMeta() });
+      }
     } });
     if (started && !signal.aborted && target !== id && store.get(key) && store.isSaved(key)) location.hash = `${route}?id=${target}`;
   };
@@ -273,25 +323,33 @@ export async function transcript(ctx, params, header) {
   selectionPopup(main, pick, { signal, onPick: capture });
   update();
   let redraw;
-  historyTools = historyList(ctx, id, savedId => { if (savedId === id) redraw?.(); }, update);
+  const tools = store.analysis?.eligible ? transcriptAnalysis(ctx, () => library?.render(), savedId => { if (savedId === id) redraw?.(); }) : null;
+  historyTools = { run: (...args) => tools?.run(...args), restore: item => tools?.restore(item), busy: () => tools?.busy() ?? false };
+  library = transcriptLibrary(ctx, { id, tools, audios: () => audios, play, changed: update });
   if (id) historyTools.restore(id);
   update();
-  const refreshHistory = historyTools.render;
+  const refreshHistory = library.render;
+  $('#lesson-composer-close').onclick = e => {
+    const body = $('#lesson-composer-body'); body.hidden = !body.hidden;
+    e.currentTarget.textContent = body.hidden ? 'Mở rộng' : 'Thu gọn';
+    e.currentTarget.setAttribute('aria-expanded', String(!body.hidden));
+  };
+  $('#lesson-new').onclick = e => {
+    if (!id) { e.preventDefault(); $('#lesson-composer-body').hidden = false; $('#lesson-composer-close').setAttribute('aria-expanded', 'true'); input.focus(); }
+  };
   const bank = await wordBank(signal);
   if (signal.aborted) return;
   words = [...bank.map(({ word, practice }) => ({ ...word, plain: practice?.plain, pattern: practice?.pattern })), ...words];
   if (record) {
     const parts = transcriptParts(record.text);
     if (parts.length) redraw = renderAnalysis(ctx, record, id, parts, capture, refreshHistory);
-    const meta = () => transcriptMeta(store, id);
-    const saveMeta = change => { store.set(`transcript-meta:${id}`, { ...meta(), ...change }); refreshHistory(); };
-    const title = $('#transcript-title'), category = $('#transcript-category'), code = $('#transcript-code'), retell = $('#retell-draft');
-    title.value = meta().title; category.value = meta().category; code.value = meta().lesson; retell.value = meta().retell;
+    const retell = $('#retell-draft');
+    retell.value = meta().retell;
     title.oninput = () => saveMeta({ title: title.value });
     category.onchange = () => saveMeta({ category: category.value });
     code.oninput = () => saveMeta({ lesson: code.value });
     retell.oninput = () => saveMeta({ retell: retell.value });
-    $('#transcript-checks').innerHTML = ['Chép lần 1', 'Chép lần 2', 'Nghe lại lần 1', 'Nghe lại lần 2'].map((label, i) =>
+    $('#transcript-checks').innerHTML = transcriptSteps.map((label, i) =>
       `<label><input type="checkbox" data-transcript-step="${i}"${meta().steps[i] ? ' checked' : ''}>${label}</label>`).join('');
     all('[data-transcript-step]').forEach(box => box.onchange = () => {
       const steps = [...meta().steps]; steps[box.dataset.transcriptStep] = box.checked; saveMeta({ steps });
@@ -302,22 +360,18 @@ export async function transcript(ctx, params, header) {
       if (!text) return notify('Gõ bài nói trước khi chuyển sang luyện phát âm nhé.');
       store.set('speech:reference', text.slice(0, 1500)); location.hash = '#english/pronunciation';
     };
-    try {
-      const audios = await audioItems(signal);
-      if (signal.aborted) return;
-      const attachment = $('#transcript-attachment');
-      attachment.innerHTML = '<option value="">Không có audio</option>' + audios.map(a => `<option value="${a.id}">${esc(a.title)}</option>`).join('');
-      attachment.value = meta().audio;
-      if (meta().audio && !audios.some(a => a.id === meta().audio)) $('#transcript-audio-status').textContent = 'Audio đính kèm đã hết hạn hoặc bị xóa.';
-      const mount = () => audioPlayer(ctx, $('#transcript-audio'), audios.filter(a => a.id === meta().audio), { onBlind: hidden => {
-        $('#lesson-results').hidden = hidden; $('.lesson-input').hidden = hidden; $('#transcript-retell').hidden = hidden;
-      } });
-      attachment.onchange = () => {
-        saveMeta({ audio: attachment.value });
-        $('#lesson-results').hidden = $('.lesson-input').hidden = $('#transcript-retell').hidden = false;
-        mount();
-      };
-      mount();
-    } catch (e) { if (!signal.aborted) $('#transcript-audio-status').textContent = e.message; }
   }
+  try {
+    audios = await audioItems(signal);
+    if (signal.aborted) return;
+    attachment.innerHTML = '<option value="">Không có audio</option>' + audios.map(a => `<option value="${a.id}">${esc(a.title)}</option>`).join('');
+    attachment.value = record ? meta().audio : '';
+    if (record && meta().audio && !audios.some(a => a.id === meta().audio)) $('#transcript-audio-status').textContent = 'Audio đính kèm đã hết hạn hoặc bị xóa.';
+    attachment.onchange = () => {
+      saveMeta({ audio: attachment.value });
+      uploadedId = null; mountAttached();
+    };
+    if (record) mountAttached();
+    library.render();
+  } catch (e) { if (!signal.aborted) $('#transcript-audio-status').textContent = e.message; }
 }

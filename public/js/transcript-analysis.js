@@ -28,11 +28,11 @@ export function transcriptAnalysis(ctx, changed, saved) {
     changed();
   };
   signal.addEventListener('abort', () => active?.abort(), { once: true });
-  async function run(id, { prepare } = {}) {
+  async function run(id, { prepare, consentDetails = '' } = {}) {
     if (active || signal.aborted || !store.analysis?.eligible || !store.analysis.configured) return;
     let job = get(id);
     const model = job && !job.done ? job.model : selectedGeminiModel(store);
-    if ((!job || job.done) && !confirm(`Study Hub chỉ dành cho người từ 18 tuổi. Gửi từng phần transcript này cho Gemini (${model})? Có thể tính phí API. Chỉ tiếp tục nếu bạn đủ tuổi và đồng ý gửi nội dung. Bản cũ chỉ thay khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn và metadata không đổi.`)) return;
+    if ((!job || job.done || consentDetails) && !confirm(`Gửi từng phần transcript này cho Gemini (${model})? Có thể tính phí API. Chỉ tiếp tục nếu bạn đồng ý gửi nội dung. Bản cũ chỉ thay khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn và metadata không đổi.${consentDetails}`)) return;
     active = new AbortController();
     changed();
     try {

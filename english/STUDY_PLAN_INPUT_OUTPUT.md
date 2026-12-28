@@ -1,5 +1,5 @@
 # 🗓️ Kế Hoạch Học Tiếng Anh 5 Ngày / Tuần – Chuẩn 2 Session (20p Input + 20p Output)
-> **Đối tượng hiện tại**: Người học từ 18 tuổi – CEFR A2 $\rightarrow$ A2+/B1; giữ nguồn bài luyện thi lớp 10 từ kế hoạch gốc.
+> **Mục tiêu**: CEFR A2 $\rightarrow$ A2+/B1; giữ nguồn bài luyện thi lớp 10 từ kế hoạch gốc.
 >
 > **Nguồn học liệu gốc**: **100% bóc tách từ 9 đề thi vào lớp 10 chính thức** trong [`question-registry.json`](exams/question-registry.json) *(391 câu hỏi từ Hà Nội 2025–2026, TP.HCM 2025–2026, Cần Thơ 2024–2026, Thừa Thiên Huế 2023–2026)*
 > **Nhịp học cố định**: **5 ngày / tuần** (Thứ 2 $\rightarrow$ Thứ 6), mỗi ngày đúng **40 phút** chia làm **2 phiên độc lập**: **20 phút INPUT** + **20 phút OUTPUT**.
