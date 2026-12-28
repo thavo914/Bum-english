@@ -107,6 +107,9 @@ try {
   await page.click('#modal [aria-label="Đóng"]');
   await page.goto(`${origin}/#english/transcript`);
   await page.waitForSelector('#transcript-gemini');
+  assert.equal(await page.locator('#lesson-run').count(),0);
+  assert.doesNotMatch(await page.innerText('#main'),/phân tích cục bộ/i);
+  await page.click('#lesson-sample');
   assert.equal(await page.isDisabled('#transcript-gemini'),true);
   assert.match(await page.innerText('.gemini-tools'),/chưa cấu hình/);
   assert.deepEqual(aiCalls,[]);

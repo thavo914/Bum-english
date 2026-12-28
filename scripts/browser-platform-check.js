@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createApp } from '../server.js';
 import { grammarCards } from '../public/js/practice-data.js';
+import { mockTranscriptGemini } from './fixtures/gemini-transcript.js';
 
 fs.mkdirSync('.generated', { recursive: true });
 const dir = fs.mkdtempSync('.generated/platform-browser-');
 let speechCalls = 0;
 const common = { database: `${dir}/study.sqlite`, audioDir: `${dir}/audio` };
-const learner = createApp({ ...common, dir: `${dir}/learner`,
+const learner = createApp({ ...common, dir: `${dir}/learner`, ...mockTranscriptGemini,
   speechEnv: { AZURE_SPEECH_KEY: 'test-only-not-a-secret', AZURE_SPEECH_REGION: 'southeastasia' },
   sendSpeech: async (url, init) => {
     speechCalls++;
@@ -192,7 +193,9 @@ try {
   await page.click('#navigation a[href="#english"]');
   await page.click('.tabs a[href="#english/transcript"]');
   await page.click('#lesson-sample');
-  await page.click('#lesson-run');
+  page.once('dialog', dialog => dialog.accept());
+  await page.click('#transcript-gemini');
+  await page.waitForFunction(() => location.hash.includes('?id='));
   await page.waitForSelector(`#transcript-attachment option[value="${first}"]`, { state: 'attached' });
   await page.fill('#transcript-title', 'My private transcript');
   await page.selectOption('#transcript-category', 'exam');
@@ -442,7 +445,8 @@ try {
   await toeicPage.waitForSelector('#lesson-input');
   await toeicPage.fill('#lesson-input', toeicText);
   assert.match(await toeicPage.innerText('#lesson-count'), /· 1 phần$/);
-  await toeicPage.click('#lesson-run');
+   toeicPage.once('dialog', dialog => dialog.accept());
+   await toeicPage.click('#transcript-gemini');
   await toeicPage.waitForSelector('.lesson-part');
   assert.equal(await toeicPage.innerText('.lesson-part h2'), 'Phần 1/1');
   const afterOpening = await (await toeicPage.request.post(origin + '/api/study/progress', { data: {} })).json();

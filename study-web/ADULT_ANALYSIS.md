@@ -36,11 +36,12 @@ Kết quả AI luôn được kiểm tra chặt. Form nhập tay giữ tương t
 
 ## Phân tích lại transcript
 
-- Mọi người dùng đăng nhập thấy nút **Phân tích transcript bằng Gemini** và **Phân tích lại · Gemini** trong lịch sử. Lời thoại mới/sửa cần **Phân tích cục bộ / Lưu transcript** trước để có parent/version đáng tin cậy. Mở bài chỉ đọc cache/cục bộ, không gọi model. Nút chưa có key/model bị vô hiệu hóa với thông báo rõ.
+- Trang transcript chỉ có một hành động chính **Phân tích transcript**, dùng Gemini. Sau xác nhận, tự lưu lời thoại mới/sửa và flush/pull để có parent/version đáng tin cậy trước khi gọi model; không cần thao tác “Lưu transcript” riêng. Hủy không lưu bài mới/gọi API, lỗi ghi parent không gọi model. Bài sửa được giữ thành bản riêng, không ghi đè bài/metadata cũ.
+- Mở bài chỉ đọc cache Gemini hoặc hiển thị nguyên văn lời thoại; không tự tạo Plain English, sound blocks, câu hỏi hay gợi ý phân tích bằng heuristic. Thiếu key/model hợp lệ thì nút vô hiệu hóa với thông báo rõ; không fallback cục bộ. **Phân tích lại · Gemini** trong lịch sử giữ nguyên cơ chế xác nhận/dừng/tiếp tục.
 - Có xác nhận phí/quyền riêng tư, khóa gửi lặp, trạng thái từng phần và **Dừng**. Dừng chặn phần tiếp theo và yêu cầu hủy request đang chạy; không bảo đảm nhà cung cấp hoàn quota đã tiêu.
 - Giữ giới hạn 30 câu hoặc 3.000 ký tự mỗi phần, tối đa 8.000 ký tự bài gốc.
 - Kết quả từng phần chứa câu gốc, bản đơn giản, sound blocks, câu hỏi và tối đa 8 mục có quote, nhóm, loại chi tiết, nghĩa Việt, Plain English, CEFR, ví dụ, pattern. JSON thiếu enum/trường, quote không có nguyên vẹn trong câu, sound blocks thay chữ, quote chồng nhau hoặc thêm ID/source đều bị từ chối.
-- Bản cũ không bị xóa trước. Chỉ thay phần sau khi JSON đủ và lệnh ghi D1 thành công; phần còn lại giữ bản trước hoặc phân tích cục bộ.
+- Bản cũ không bị xóa trước. Chỉ thay phần sau khi JSON đủ và lệnh ghi D1 thành công; phần còn lại giữ bản Gemini trước hoặc chỉ hiển thị lời thoại gốc nếu chưa phân tích.
 - Kết quả đã nhận nhưng chưa lưu được giữ **trong bộ nhớ phiên**, theo scope + transcript. Bấm **Tiếp tục** chỉ thử lưu lại phần đang giữ; không gọi lại Gemini vì lỗi ghi DB hoặc mất response. Đóng/reload tab sẽ mất phần chưa lưu này; UI nói rõ giới hạn, không khẳng định đã lưu cache khi chưa commit.
 - Có thể **Bỏ lượt chưa xong** sau xác nhận; không xóa các phần đã commit. Các lần mới chủ động “Phân tích lại” có thể tốn quota lại.
 - Câu chữ/JSON của transcript và model luôn được coi là dữ liệu, render bằng escape/textContent. Không đảm bảo tuyệt đối chất lượng/ngữ nghĩa chỉ bằng validation; người trưởng thành cần kiểm tra nội dung trước khi lưu thẻ.
@@ -60,7 +61,7 @@ API phân tích/save dùng owner từ Access, scope, revision transcript gốc v
 
 Mutation ID và giá trị khớp cho phép nhận lại kết quả đã commit sau mất response; bản cũ không thể ghi đè revision mới hơn. Title, category, audio, retell, dấu đã học và thẻ/log FSRS ở khóa khác, không bị thao tác phân tích sửa.
 
-Cache đã lưu có trong snapshot, đồng bộ cùng tài khoản và Xuất JSON. Generic sync không được ghi khóa analysis; endpoint chuyên biệt kiểm tra parent/lesson. Legacy chỉ có text/source/part vẫn đọc cục bộ được; không nhập hoặc chuyển đổi schema Miscellaneous. Local dùng SQLite riêng; Worker dùng binding D1 `DB`.
+Cache đã lưu có trong snapshot, đồng bộ cùng tài khoản và Xuất JSON. Generic sync không được ghi khóa analysis; endpoint chuyên biệt kiểm tra parent/lesson. Legacy chỉ có text/source/part vẫn đọc nguyên văn được, nhưng không tự tạo phân tích; không nhập hoặc chuyển đổi schema Miscellaneous. Local dùng SQLite riêng; Worker dùng binding D1 `DB`.
 
 ## Tệp chính và kiểm thử
 

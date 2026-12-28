@@ -17,7 +17,7 @@ export function transcriptAnalysis(ctx, changed, saved) {
     if (!box) return;
     box.innerHTML = `<p role="status">${esc(job.message)}</p>
       <ol>${job.parts.map((_, index) => `<li>Phần ${index + 1}: ${index < job.index ? 'Mới · đã lưu' :
-        index === job.index && job.running ? 'Đang xử lý' : 'Giữ bản trước / cục bộ'}</li>`).join('')}</ol>
+        index === job.index && job.running ? 'Đang xử lý' : 'Giữ bản Gemini trước / chưa phân tích'}</li>`).join('')}</ol>
       ${job.running ? '<button class="secondary small" id="analysis-stop">Dừng</button>' :
         !job.done ? '<button class="secondary small" id="analysis-forget">Bỏ lượt chưa xong</button>' : ''}`;
     if ($('#analysis-stop', box)) $('#analysis-stop', box).onclick = () => active?.abort();
@@ -28,16 +28,20 @@ export function transcriptAnalysis(ctx, changed, saved) {
     changed();
   };
   signal.addEventListener('abort', () => active?.abort(), { once: true });
-  async function run(id) {
-    if (active || !store.analysis?.eligible) return;
+  async function run(id, { prepare } = {}) {
+    if (active || signal.aborted || !store.analysis?.eligible || !store.analysis.configured) return;
     let job = get(id);
     const model = job && !job.done ? job.model : selectedGeminiModel(store);
     if ((!job || job.done) && !confirm(`Study Hub chỉ dành cho người từ 18 tuổi. Gửi từng phần transcript này cho Gemini (${model})? Có thể tính phí API. Chỉ tiếp tục nếu bạn đủ tuổi và đồng ý gửi nội dung. Bản cũ chỉ thay khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn và metadata không đổi.`)) return;
     active = new AbortController();
+    changed();
     try {
+      await prepare?.();
+      active.signal.throwIfAborted();
       if (!job || job.done) {
         if (!await store.flush()) throw Error('Còn dữ liệu chưa lưu. Đồng bộ trước khi phân tích.');
         await store.pull();
+        active.signal.throwIfAborted();
         const row = store.row(`transcript:${id}`);
         if (!row?.value) throw Error('Transcript đã bị xóa.');
         job = { id, model, index: 0, parts: transcriptParts(row.value.text), parentRevision: row.revision,
@@ -72,13 +76,16 @@ export function transcriptAnalysis(ctx, changed, saved) {
     } catch (error) {
       if (job) job.message = `${active.signal.aborted ? 'Đã dừng.' : error.message} ${job.pending ?
         'Kết quả đã nhận vẫn được giữ trong phiên này; bấm Tiếp tục để thử lưu, không gọi lại Gemini cho phần đó.' : 'Các phần chưa thay vẫn giữ bản cũ.'}`;
-      else if (!signal.aborted && $('#transcript-analysis-job')) $('#transcript-analysis-job').textContent = error.message;
+      else if (!signal.aborted && $('#transcript-analysis-job')) $('#transcript-analysis-job').textContent =
+        `${error.message} Chưa gọi Gemini; lời thoại vẫn được giữ để thử lại.`;
     } finally {
       active = null;
       if (job) { job.running = false; update(job); }
+      else if (!signal.aborted) changed();
     }
+    return !!job;
   }
-  return { run, busy: () => !!active, label: id => {
+  return { run, restore: id => { const job = get(id); if (job) update(job); }, busy: () => !!active, label: id => {
     const job = get(id);
     return job?.running ? 'Gemini đang phân tích…' : job && !job.done ? 'Tiếp tục · Gemini' : 'Phân tích lại · Gemini';
   } };

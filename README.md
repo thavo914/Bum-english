@@ -98,7 +98,7 @@ nephew-study/
 
 ### Phân tích transcript
 
-Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.000 ký tự tiếng Anh hoặc bấm **Dùng ví dụ**. **Phân tích cục bộ / Lưu transcript** không gọi AI. Sau khi lưu, có nút riêng **Phân tích transcript bằng Gemini**; mở lịch sử và ôn thông thường không gọi model. Văn bản, vị trí, thẻ và lịch sử ôn đồng bộ theo tài khoản và có trong **🔥 → Xuất JSON**.
+Mở **Tiếng Anh → Transcript** (`#english/transcript`), dán tối đa 8.000 ký tự tiếng Anh hoặc bấm **Dùng ví dụ**, chọn model rồi bấm **Phân tích transcript**. Đây là một thao tác dùng **Gemini**: sau khi bạn xác nhận, ứng dụng tự lưu lời thoại, chờ đồng bộ thành công rồi mới gọi model. Không còn bước/nút phân tích cục bộ hay fallback giải thích tự tạo. Hủy xác nhận không lưu bài mới hoặc gọi API; lỗi lưu không gọi model và giữ bản nhập để thử lại. Mở lịch sử chỉ đọc lời thoại/kết quả Gemini đã lưu, không tự gọi model. Văn bản, vị trí, thẻ và lịch sử ôn đồng bộ theo tài khoản và có trong **🔥 → Xuất JSON**.
 
 Mỗi phần cho phép tối đa **30 câu hoặc 3.000 ký tự nội dung** (trước đây 6 câu/1.200 ký tự), giúp hội thoại ngắn như bài TOEIC mẫu giữ trong một phần. Bài dài hơn vẫn được chia và giữ đủ nội dung. Transcript cũ tự hiển thị theo giới hạn mới; nếu vị trí đã lưu vượt số phần mới thì hiển thị phần cuối hợp lệ, không sửa/xóa văn bản hoặc lịch sử đã lưu.
 
@@ -108,7 +108,7 @@ Bôi đen từ/cụm trong phần phân tích sẽ hiện pop-up **Lưu từ/c�
 
 Xem [phạm vi, cấu hình, validation, D1/CAS và kiểm thử](study-web/ADULT_ANALYSIS.md). Mọi người dùng đã đăng nhập trong ứng dụng 18+ đều thấy nút, không cần danh sách cấp quyền theo hồ sơ. Thiếu API key thì nút bị vô hiệu hóa và báo rõ **Gemini chưa cấu hình**. Không xóa bảng người dùng hay dữ liệu cũ.
 
-- Có **Phân tích từ vựng bằng Gemini** trong form thêm/sửa thẻ, nút **Phân tích transcript bằng Gemini** ở trang transcript và **Phân tích lại · Gemini** trong lịch sử. Chỉ gọi sau bấm/xác nhận nội dung và phí; không tự tạo thẻ hàng loạt, không chat/TTS/STT.
+- Có **Phân tích từ vựng bằng Gemini** trong form thêm/sửa thẻ, nút **Phân tích transcript** ở trang transcript và **Phân tích lại · Gemini** trong lịch sử. Chỉ gọi sau bấm/xác nhận nội dung và phí; thiếu key thì nút bị vô hiệu hóa, không dùng phân tích cục bộ thay thế. Không tự tạo thẻ hàng loạt, không chat/TTS/STT.
 - **Model mặc định: `gemini-helium`**. Đổi tại ô **Model Gemini** ở trang Transcript hoặc form thẻ: Helium, 3.5 Flash-Lite, Neon, Carbon. Lựa chọn đồng bộ riêng theo tài khoản; chọn **Mặc định** để quay về cấu hình server. Đổi lựa chọn không gọi API hay sửa kết quả/lịch ôn cũ. Một lượt nhiều phần giữ nguyên model lúc bắt đầu, kể cả khi tiếp tục sau lỗi.
 - `GEMINI_MODEL` là biến Text phía server (có thể đổi mặc định); `GEMINI_API_KEY` là Secret, không gửi về trình duyệt. Server chỉ chấp nhận model trong danh sách hỗ trợ hoặc model mặc định hợp lệ do người vận hành cấu hình; không nhận URL/provider tùy ý và không tự fallback khi lỗi/quota.
 - Kết quả Gemini luôn phải đủ cụm, nhóm, nghĩa Việt, Plain English, CEFR, loại chi tiết, ví dụ và nguồn; grammar/structure cần pattern. Form nhập tay giữ tương thích mặc định. Muốn bắt buộc metadata đầy đủ khi lưu/sửa thủ công, đặt `REQUIRE_COMPLETE_CARD_METADATA=true` phía server, độc lập với quyền dùng Gemini.

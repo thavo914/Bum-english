@@ -263,6 +263,66 @@ try {
   assert.equal((await read()).rows.find(r => r.key === badKey).value.level, 'A1');
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);
+  // New/edited transcripts use one explicit Gemini action: cancel has no
+  // side effects, a failed parent write calls no model, and errors never
+  // fabricate a local explanation.
+  const primary = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  primary.setDefaultTimeout(12000);
+  let acceptPrimary = false;
+  primary.on('dialog', dialog => acceptPrimary ? dialog.accept() : dialog.dismiss());
+  primary.on('pageerror', error => errors.push(error.message));
+  const primaryRead = () => read(primary, learnerOrigin);
+  await primary.goto(`${learnerOrigin}/#english/transcript`);
+  await primary.waitForSelector('#transcript-gemini');
+  assert.equal(await primary.locator('#lesson-run').count(), 0);
+  assert.equal(await primary.innerText('#transcript-gemini'), 'Phân tích transcript');
+  assert.doesNotMatch(await primary.innerText('#main'), /phân tích cục bộ/i);
+  const draft = `${sentence}\nWe might go home.`, beforePrimary = transcriptCalls;
+  await primary.fill('#lesson-input', 'https://example.invalid/transcript');
+  assert.equal(await primary.isDisabled('#transcript-gemini'), true);
+  await primary.fill('#lesson-input', draft);
+  assert.equal(await primary.isEnabled('#transcript-gemini'), true);
+  await primary.click('#transcript-gemini');
+  assert.equal(transcriptCalls, beforePrimary);
+  assert.equal((await primaryRead()).rows.filter(row => row.key.startsWith('transcript:')).length, 0);
+  assert.equal(await primary.inputValue('#lesson-input'), draft);
+  acceptPrimary = true;
+  await primary.route('**/api/study/sync', route => route.request().postDataJSON().key.startsWith('transcript:')
+    ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Parent unavailable (mock)' }) })
+    : route.continue());
+  await primary.click('#transcript-gemini');
+  await primary.waitForFunction(() => document.querySelector('#transcript-analysis-job').textContent.includes('Chưa gọi Gemini'));
+  assert.equal(transcriptCalls, beforePrimary);
+  assert.equal(await primary.inputValue('#lesson-input'), draft);
+  assert.equal(await primary.locator('.line-simple,.shadowing,.lesson-term').count(), 0);
+  await primary.unroute('**/api/study/sync');
+  await primary.click('#transcript-gemini');
+  await primary.waitForFunction(() => location.hash.includes('?id=') && document.querySelector('.lesson-part')?.textContent.includes('Gemini · bản'));
+  assert.equal(transcriptCalls, beforePrimary + 1);
+  let primarySnapshot = await primaryRead();
+  const firstTranscript = primarySnapshot.rows.find(row => row.key.startsWith('transcript:'));
+  assert.equal(firstTranscript.value.text, draft);
+  assert.equal(primarySnapshot.rows.find(row => row.key === `analysis:${firstTranscript.key.split(':')[1]}:0`).value.model, 'gemini-helium');
+  await primary.reload();
+  await primary.waitForSelector('.lesson-part');
+  assert.equal(transcriptCalls, beforePrimary + 1); // History reads never re-analyze.
+  const edited = `${draft}\nWe will call a friend.`;
+  await primary.fill('#lesson-input', edited);
+  await primary.click('#transcript-gemini');
+  await primary.waitForFunction(old => location.hash !== old && document.querySelector('.lesson-part')?.textContent.includes('Gemini · bản'),
+    `#english/transcript?id=${firstTranscript.key.split(':')[1]}`);
+  primarySnapshot = await primaryRead();
+  assert.equal(primarySnapshot.rows.filter(row => row.key.startsWith('transcript:')).length, 2);
+  assert.deepEqual(primarySnapshot.rows.find(row => row.key === firstTranscript.key), firstTranscript);
+  assert.equal(transcriptCalls, beforePrimary + 2);
+  for (const width of [1280, 375, 320]) {
+    await primary.setViewportSize({ width, height: 850 });
+    await primary.evaluate(() => window.scrollTo(0, 0));
+    assert.ok(await primary.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `single Gemini action overflow ${width}`);
+    await primary.screenshot({ path: `.generated/transcript-gemini-only-${width}.png` });
+  }
+  await primary.close();
+  assert.deepEqual(errors, []);
   console.log('PASS signed-in Gemini (mock): access for learner/admin, metadata policy/errors/focus, visible transcript action, stale results, no background calls, part CAS/retry without repeat model calls, legacy outbox recovery, cross-device cache/backup and 320/375px.');
 } finally {
   await browser.close();

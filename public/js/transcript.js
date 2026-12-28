@@ -1,6 +1,6 @@
 import { $, all, esc, fold, icon, notify } from './common.js';
 import { audioButton, saveWord, wordBank, wordInfo, wordOrigin } from './words.js';
-import { analyzePart, glossary, selectedPhrase, transcriptParts, transcriptPartSentences } from './language.js';
+import { glossary, selectedPhrase, transcriptParts, transcriptPartSentences } from './language.js';
 import { selectionPopup } from './selection-popup.js';
 import { cachedLesson } from './analysis-model.js';
 import { transcriptAnalysis } from './transcript-analysis.js';
@@ -34,7 +34,7 @@ export function openTranscript(ctx, input, source) {
   else location.hash = link;
 }
 
-function historyList(ctx, id, onSaved) {
+function historyList(ctx, id, onSaved, onChange) {
   const filter = $('#lesson-filter'), list = $('#lesson-saved');
   const tools = ctx.store.analysis?.eligible ? transcriptAnalysis(ctx, () => render(), onSaved) : null;
   function render() {
@@ -64,19 +64,12 @@ function historyList(ctx, id, onSaved) {
       else render();
     });
     all('[data-reanalyze]', list).forEach(b => b.onclick = () => tools.run(items[b.dataset.reanalyze].key.split(':')[1]));
-    const primary = $('#transcript-gemini');
-    if (primary && tools) {
-      const current = id && ctx.store.get(`transcript:${id}`);
-      primary.disabled = tools.busy() || !ctx.store.analysis.configured || !current ||
-        $('#lesson-input').value.trim() !== current.text;
-      primary.textContent = tools.busy() ? 'Gemini đang phân tích…' : 'Phân tích transcript bằng Gemini';
-      primary.onclick = () => tools.run(id);
-    }
+    onChange();
   }
   filter.oninput = render;
   if ($('#lesson-category-filter')) $('#lesson-category-filter').onchange = render;
   render();
-  return { render, busy: () => tools?.busy() ?? false };
+  return { render, run: (...args) => tools?.run(...args), restore: item => tools?.restore(item), busy: () => tools?.busy() ?? false };
 }
 
 function highlight({ original, hits }) {
@@ -88,13 +81,12 @@ function highlight({ original, hits }) {
   return text + esc(original.slice(cursor));
 }
 
-function renderAnalysis(ctx, record, id, parts, words, capture, refreshHistory) {
+function renderAnalysis(ctx, record, id, parts, capture, refreshHistory) {
   const root = $('#lesson-results');
   let current = Math.min(record.part, parts.length - 1);
   function draw() {
     const cached = cachedLesson(ctx.store, id, current, record, parts[current]);
-    const result = analyzePart(parts[current], words);
-    let { lines, glossary, ideas, tip, question } = result;
+    let lines = parts[current].map(line => ({ ...line, hits: [] })), glossary = [];
     if (cached) {
       glossary = cached.lesson.terms.map((term, number) => ({
         ...term, number, original: parts[current][term.line].original,
@@ -102,23 +94,22 @@ function renderAnalysis(ctx, record, id, parts, words, capture, refreshHistory) 
       }));
       lines = lines.map((line, i) => ({ ...line, simple: cached.lesson.lines[i].simple, chunked: cached.lesson.lines[i].chunked,
         hits: glossary.filter(term => term.line === i).sort((a, b) => a.index - b.index) }));
-      question = cached.lesson.question;
     }
     root.innerHTML = `<section class="panel block lesson-part">
       <div class="heading"><h2>Phần ${current+1}/${parts.length}</h2>
         <div class="tools"><button class="round" id="part-back" aria-label="Phần trước" ${current ? '' : 'disabled'}>${icon('chevron-left')}</button>
         <button class="round" id="part-next" aria-label="Phần tiếp" ${current + 1 < parts.length ? '' : 'disabled'}>${icon('chevron-right')}</button></div>
       </div>
-      <small>${cached ? `Gemini · bản ${cached.version} · đã lưu · ${esc(cached.model)}` : 'Phân tích cục bộ · không gọi AI'}</small>
-      <p>Chọn cụm tô màu để xem nghĩa gợi ý, hoặc bôi đen cụm khác để lưu thành thẻ.</p>
+      <small>${cached ? `Gemini · bản ${cached.version} · đã lưu · ${esc(cached.model)}` : 'Lời thoại gốc · chưa có phân tích Gemini cho phần này'}</small>
+      <p>${cached ? 'Chọn cụm tô màu để xem nghĩa, hoặc bôi đen cụm khác để lưu thành thẻ.' :
+        'Bấm “Phân tích transcript” để dùng Gemini. Phần này chỉ hiển thị lời thoại đã lưu, không tự tạo giải thích hoặc đáp án.'}</p>
       ${lines.map(line => `<div class="lesson-line">
         <div class="line-original" lang="en">${line.label ? `<b>${esc(line.label)}</b>` : ''}<span data-line>${highlight(line)}</span>${audioButton(line.original, 'Nghe câu')}</div>
-        ${line.simple !== line.original ? `<div class="line-simple"><small>Plain English</small><span lang="en" data-line>${esc(line.simple)}</span></div>` : ''}
+        ${cached && line.simple !== line.original ? `<div class="line-simple"><small>Plain English</small><span lang="en" data-line>${esc(line.simple)}</span></div>` : ''}
       </div>`).join('')}
-       <button class="text-link" id="copy-plain">${icon('files')}Sao chép bản đơn giản</button>
-      <div class="line-tip"><strong>Linearthinking</strong><p>${esc(tip)}</p>
-        ${ideas.map(([role, text]) => `<p><b>${esc(role)}:</b> <span lang="en" data-line>${esc(text)}</span></p>`).join('')}
-        <b lang="en">${esc(question)}</b>${audioButton(question, 'Nghe câu hỏi')}</div>
+      ${cached ? `<button class="text-link" id="copy-plain">${icon('files')}Sao chép bản đơn giản</button>
+      <div class="line-tip"><strong>Câu hỏi từ Gemini</strong>
+        <b lang="en">${esc(cached.lesson.question)}</b>${audioButton(cached.lesson.question, 'Nghe câu hỏi')}</div>
       <details class="shadowing"><summary>Đọc theo cụm · Sound blocks</summary>
         <p>Nghỉ nhẹ ở dấu /, sau đó nghe lại và nói theo.</p>
         ${lines.map(line => `<p lang="en">${esc(line.label)}<span data-line>${esc(line.chunked)}</span>${audioButton(line.original, 'Nghe lại câu')}</p>`).join('')}
@@ -130,7 +121,7 @@ function renderAnalysis(ctx, record, id, parts, words, capture, refreshHistory) 
         ${w.plain ? `<p>Nói đơn giản: <b lang="en">${esc(w.plain)}</b></p>` : ''}
         <p lang="en">${esc(w.example || original)}${audioButton(w.example || original, 'Nghe ví dụ')}</p>
         <button class="secondary small" data-keep="${i}">${icon('bookmark')}Lưu vào kho thẻ</button>
-      </details>`).join('') || '<p>Chưa có cụm khớp với kho từ. Em có thể bôi đen một cụm trong câu và tự điền nghĩa.</p>'}
+      </details>`).join('') || '<p>Gemini không chọn cụm từ cho phần này. Bạn có thể bôi đen một cụm để lưu thẻ.</p>'}` : ''}
     </section>`;
     const move = offset => {
       ctx.speech.stop();
@@ -153,7 +144,7 @@ function renderAnalysis(ctx, record, id, parts, words, capture, refreshHistory) 
       const { original, quote, index, word } = glossary[btn.dataset.keep];
       capture(selectedPhrase(original, index, index + quote.length), word);
     });
-    $('#copy-plain').onclick = async () => {
+    if ($('#copy-plain')) $('#copy-plain').onclick = async () => {
       const text = lines.map(l => l.label + l.simple).join('\n');
       try {
         await navigator.clipboard.writeText(text);
@@ -175,24 +166,23 @@ export async function transcript(ctx, params, header) {
        <div class="heading"><a class="text-link" href="#english/listening${back}">${icon('arrow-left')}Luyện nghe</a>
          ${record ? `<a class="secondary small" href="${route}">${icon('plus')}Bài mới</a>` : ''}
         </div>
-      ${store.analysis?.eligible ? `<section class="panel block gemini-tools">
-        ${geminiModelSelect(store, 'transcript-model')}
-        <button class="secondary" id="transcript-gemini" type="button" disabled>${icon('sparkles')}Phân tích transcript bằng Gemini</button>
-        <p>${!store.analysis.configured ? 'Gemini chưa cấu hình trên máy chủ. Bạn vẫn có thể phân tích cục bộ bên dưới.' :
-          record ? 'Chỉ gửi bài đã lưu sau khi bạn bấm và xác nhận; có thể tính phí API. Nếu sửa lời thoại, hãy lưu lại trước.' :
-            'Dán lời thoại, bấm “Phân tích cục bộ / Lưu transcript”, sau đó chọn Gemini để phân tích bài đã lưu.'}</p>
-      </section>` : ''}
       ${record ? '<section class="panel block" id="transcript-audio"></section>' : ''}
-      <details class="panel block lesson-input" ${record ? '' : 'open'}>
-        <summary>Hội thoại gốc <small id="lesson-count"></small></summary>
-        <p>Dán lời thoại tiếng Anh từ <b>Full Audio &amp; Plain Transcript</b> hoặc phụ đề. Mỗi phần chứa tối đa ${transcriptPartSentences} câu hoặc 3.000 ký tự để giữ hội thoại ngắn liền mạch. Study Hub gợi ý ngắt nhịp và tra cụm từ trong kho đã học.</p>
+      <section class="panel block lesson-input">
+        <h2>Hội thoại gốc <small id="lesson-count"></small></h2>
+        <p>Dán lời thoại tiếng Anh, chọn model rồi bấm <b>Phân tích transcript</b>. Gemini giải thích câu, gợi ý ngắt nhịp và từ vựng. Mỗi phần tối đa ${transcriptPartSentences} câu hoặc 3.000 ký tự.</p>
         <textarea id="lesson-input" rows="7" lang="en" aria-label="Lời thoại tiếng Anh" spellcheck="false"
           placeholder="Alex: Can we play one more game?&#10;Leo: Sure, but I need to charge my controller."></textarea>
         <div class="actions"><button class="text-link" id="lesson-sample">Dùng ví dụ</button>
           <button class="text-link" id="input-save" disabled>${icon('bookmark')}Lưu cụm đã chọn</button>
           <button class="text-link" id="lesson-clear">Xóa nội dung</button></div>
-        <button class="primary" id="lesson-run">${icon('sparkles')}Phân tích cục bộ / Lưu transcript</button>
-      </details>
+        <div class="gemini-tools">
+          ${geminiModelSelect(store, 'transcript-model')}
+          <button class="primary" id="transcript-gemini" type="button" disabled>${icon('sparkles')}Phân tích transcript</button>
+          <p id="transcript-gemini-status" role="status">${!store.analysis?.eligible ? 'Đăng nhập để dùng Gemini.' :
+            !store.analysis.configured ? 'Gemini chưa cấu hình trên máy chủ. Lời thoại và kết quả Gemini đã lưu vẫn đọc được.' :
+              'Dùng Gemini · Chỉ gửi sau khi bạn xác nhận; có thể tính phí API. Lời thoại được lưu tự động trước khi phân tích.'}</p>
+        </div>
+      </section>
       <div id="lesson-results"></div>
       <button class="primary" id="phrase-save" type="button" aria-haspopup="dialog" aria-controls="modal" hidden>${icon('bookmark')}Lưu từ/cụm từ</button>
       ${record ? `<section class="panel block" id="transcript-retell"><h2>Kể lại bằng lời của mình</h2>
@@ -211,7 +201,7 @@ export async function transcript(ctx, params, header) {
       </section>` : ''}
       <section class="panel block"><h2>Lịch sử phân tích</h2>
         ${store.analysis?.eligible ? `<p>Gemini chỉ gọi khi bạn bấm Phân tích lại và xác nhận gửi nội dung; có thể tính phí API.</p>
-          ${store.analysis.configured ? '' : '<p>Gemini chưa cấu hình. Các bản đã lưu và phân tích cục bộ vẫn đọc được.</p>'}
+          ${store.analysis.configured ? '' : '<p>Gemini chưa cấu hình. Lời thoại và kết quả Gemini đã lưu vẫn đọc được.</p>'}
           <div id="transcript-analysis-job" aria-live="polite"></div>` : ''}
         <label class="field">Nhóm<select id="lesson-category-filter"><option value="">Tất cả</option><option value="exam">Bài học / Luyện đề</option><option value="other">Nguồn khác</option></select></label>
         <input type="search" id="lesson-filter" aria-label="Tìm transcript" placeholder="Tìm theo lời thoại…">
@@ -221,7 +211,7 @@ export async function transcript(ctx, params, header) {
     </aside>
   </div>`;
   if ($('#transcript-model')) bindGeminiModel(store, $('#transcript-model'));
-  const input = $('#lesson-input'), save = $('#input-save'), run = $('#lesson-run'), pick = $('#phrase-save');
+  const input = $('#lesson-input'), save = $('#input-save'), run = $('#transcript-gemini'), pick = $('#phrase-save');
   input.value = record?.text ?? '';
   let words = store.entries('word').filter(r => !store.get(`archive:${r.value.cardId || r.key.split(':')[2]}`)).map(r => r.value);
   function capture(phrase, match) {
@@ -250,20 +240,32 @@ export async function transcript(ctx, params, header) {
   }
   let historyTools;
   function update() {
-    const text = input.value.trim(), tooLong = text.length > 8000;
+    const text = input.value.trim(), tooLong = text.length > 8000, busy = !!historyTools?.busy();
     const count = text.match(/\S+/g)?.length ?? 0;
     $('#lesson-count').textContent = tooLong ? 'Tối đa 8.000 ký tự' : count ? `${count} từ · ${transcriptParts(text).length} phần` : '';
-    run.disabled = !text || tooLong;
-    $('#lesson-sample').disabled = !!text;
-    $('#lesson-clear').disabled = !input.value;
+    run.disabled = !store.analysis?.eligible || !store.analysis.configured || !text || tooLong || busy ||
+      /^https?:\/\/\S+$/i.test(text) || !/[a-z]/i.test(text) || !transcriptParts(text).length;
+    run.textContent = busy ? 'Gemini đang phân tích…' : 'Phân tích transcript';
+    input.disabled = busy;
+    $('#transcript-model').disabled = busy;
+    $('#lesson-sample').disabled = !!text || busy;
+    $('#lesson-clear').disabled = !input.value || busy;
     save.disabled = true;
-    const gemini = $('#transcript-gemini');
-    if (gemini) gemini.disabled = !store.analysis.configured || !record || text !== record.text || !!historyTools?.busy();
   }
   input.oninput = update;
   $('#lesson-sample').onclick = () => { input.value = sample; update(); input.focus(); };
   $('#lesson-clear').onclick = () => { input.value = ''; update(); input.focus(); };
-  run.onclick = () => openTranscript(ctx, input.value, source);
+  run.onclick = async () => {
+    if (run.disabled) return;
+    const text = input.value.trim().replace(/\r\n?/g, '\n');
+    const origin = source ?? '';
+    const existing = store.entries('transcript').find(row => row.value.text === text && (!origin || row.value.source === origin));
+    const target = existing?.key.split(':')[1] ?? crypto.randomUUID(), key = `transcript:${target}`;
+    const started = await historyTools.run(target, { prepare: () => {
+      if (!existing) store.set(key, { text, source: origin, part: 0 });
+    } });
+    if (started && !signal.aborted && target !== id && store.get(key) && store.isSaved(key)) location.hash = `${route}?id=${target}`;
+  };
   const selected = () => selectedPhrase(input.value, input.selectionStart, input.selectionEnd);
   input.onselect = input.onselectionchange = () => { save.disabled = !selected(); };
   save.onmousedown = e => e.preventDefault();
@@ -271,15 +273,16 @@ export async function transcript(ctx, params, header) {
   selectionPopup(main, pick, { signal, onPick: capture });
   update();
   let redraw;
-  historyTools = historyList(ctx, id, savedId => { if (savedId === id) redraw?.(); });
+  historyTools = historyList(ctx, id, savedId => { if (savedId === id) redraw?.(); }, update);
+  if (id) historyTools.restore(id);
+  update();
   const refreshHistory = historyTools.render;
   const bank = await wordBank(signal);
   if (signal.aborted) return;
   words = [...bank.map(({ word, practice }) => ({ ...word, plain: practice?.plain, pattern: practice?.pattern })), ...words];
   if (record) {
     const parts = transcriptParts(record.text);
-    if (parts.length) redraw = renderAnalysis(ctx, record, id, parts, words, capture, refreshHistory);
-    else $('.lesson-input').open = true;
+    if (parts.length) redraw = renderAnalysis(ctx, record, id, parts, capture, refreshHistory);
     const meta = () => transcriptMeta(store, id);
     const saveMeta = change => { store.set(`transcript-meta:${id}`, { ...meta(), ...change }); refreshHistory(); };
     const title = $('#transcript-title'), category = $('#transcript-category'), code = $('#transcript-code'), retell = $('#retell-draft');
