@@ -281,3 +281,43 @@ test('thinking-model thought parts, thoughtSignature and smart apostrophes parse
   assert.match(notFoundBody, /model không khả dụng/);
   assert.ok(!notFoundBody.includes('secret-key-must-never-leak'));
 });
+
+test('abbreviations like Mrs. stay intact in transcriptParts and soft term quirks do not discard a valid transcript', async t => {
+  const { call, transcript } = setup(t);
+  const dialogue = [
+    "Hi, I'm Demi Geard.",
+    'Is Mrs. Hayley in?',
+    'Mrs. Hayley is traveling abroad until the end of next week.',
+    'I just came by to drop off these documents she asked me to sign.'
+  ].join('\n');
+  const parts = transcriptParts(dialogue);
+  assert.equal(parts.length, 1);
+  assert.equal(parts[0].length, 4);
+  assert.equal(parts[0][1].original, 'Is Mrs. Hayley in?');
+  assert.equal(parts[0][2].original, 'Mrs. Hayley is traveling abroad until the end of next week.');
+
+  const base = await transcript(dialogue);
+  const quirkyLesson = {
+    lines: parts[0].map(({ original }) => ({ original, simple: original, chunked: original })),
+    terms: [
+      {
+        line: 3, quote: 'drop off',
+        word: { term: 'drop off', kind: 'vocab', pos: 'phrasal verb', meaningVi: 'để lại / giao',
+          plain: 'Leave something for someone.', level: 'B1', example: 'I can drop off / the book today.', pattern: 'drop off + noun' }
+      },
+      {
+        line: 3, quote: 'came by',
+        // Example uses base verb "come by" instead of "came by" -> dropped cleanly instead of failing the whole part
+        word: { term: 'came by', kind: 'vocab', pos: 'phrasal verb', meaningVi: 'ghé qua',
+          plain: 'Visit briefly.', level: 'B1', example: 'My friend will come by / tonight.', pattern: 'come by' }
+      }
+    ],
+    question: 'Why did Demi visit?'
+  };
+  const ok = await call('transcript', { ...base, consent: true }, async () => response(quirkyLesson));
+  assert.equal(ok.status, 200);
+  const { lesson } = await ok.json();
+  assert.equal(lesson.lines.length, 4);
+  assert.equal(lesson.terms.length, 1);
+  assert.equal(lesson.terms[0].quote, 'drop off');
+});

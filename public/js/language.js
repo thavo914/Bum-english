@@ -71,6 +71,16 @@ export function selectedPhrase(text, start, end) {
   return { term, example: `${from ? '… ' : ''}${excerpt}${from + width < tokens.length ? ' …' : ''}`.slice(0, 1200) };
 }
 
+const abbreviationEnd = /\b(?:Mr|Mrs|Ms|Miss|Dr|Prof|Jr|Sr|St|vs|etc)\.\s*$/i;
+function splitSentences(text) {
+  const merged = [];
+  for (const { segment } of sentences.segment(text)) {
+    if (merged.length && abbreviationEnd.test(merged.at(-1))) merged[merged.length - 1] += segment;
+    else merged.push(segment);
+  }
+  return merged;
+}
+
 export function transcriptParts(text) {
   const turns = [];
   for (const raw of text.trim().split(/\r?\n/)) {
@@ -83,7 +93,7 @@ export function transcriptParts(text) {
   let length = 0;
   for (const turn of turns.filter(Boolean)) {
     const label = turn.match(speaker)?.[0] ?? '';
-    for (const { segment, index } of sentences.segment(turn.slice(label.length))) {
+    for (const [index, segment] of splitSentences(turn.slice(label.length)).entries()) {
       let rest = segment.trim();
       while (rest) {
         const space = rest.length > 1000 ? rest.lastIndexOf(' ', 1000) : -1;
