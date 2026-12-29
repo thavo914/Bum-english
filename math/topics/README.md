@@ -24,7 +24,7 @@
 | Thư Mục | Chuyên Đề | Tài Liệu Đã Tải (`pdf/` & `md/`) |
 | :--- | :--- | :--- |
 | [`09-hinh-khoi-thuc-te/`](09-hinh-khoi-thuc-te/) | **Hình học không gian thực tế**: Diện tích xung quanh, toàn phần và thể tích Hình trụ – Hình nón – Hình cầu. | `chuyen-de-hinh-thuc-te-non-tru-cau` |
-| [`10-hinh-hoc-phang-lop-9/`](10-hinh-hoc-phang-lop-9/) | **Hệ thức lượng tam giác vuông & Đường tròn, Tứ giác nội tiếp**: Tỉ số lượng giác, tiếp tuyến, góc với đường tròn, chứng minh tứ giác nội tiếp. | • `he-thuc-luong-tam-giac-vuong-toan-9`<br>• `chuyen-de-tu-giac-noi-tiep-on-thi-vao-10` |
+| [`10-hinh-hoc-phang-lop-9/`](10-hinh-hoc-phang-lop-9/) | **Hệ thức lượng tam giác vuông & Đường tròn, Tứ giác nội tiếp**: Tỉ số lượng giác, đường kính & dây cung, cung/quạt/vành khuyên, tiếp tuyến, 2 đường tròn, chứng minh tứ giác nội tiếp. | • `chuyen-de-duong-tron-toan-9`<br>• `he-thuc-luong-tam-giac-vuong-toan-9`<br>• `chuyen-de-tu-giac-noi-tiep-on-thi-vao-10` |
 
 ---
 

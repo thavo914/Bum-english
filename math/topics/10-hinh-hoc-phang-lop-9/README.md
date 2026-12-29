@@ -11,7 +11,12 @@ math/topics/10-hinh-hoc-phang-lop-9/
 ├── README.md               # 📖 Hệ thống định lý, 5 dấu hiệu tứ giác nội tiếp & kỹ thuật chứng minh hình học
 ├── pdf/                    # 📄 Tài liệu PDF chuyên đề gốc
 └── md/                     # 📝 Chuyên đề & bài tập Markdown đã số hóa
+    ├── chuyen-de-duong-tron-toan-9.md            # ⭐ Nền tảng Đường tròn (Lý thuyết + 12 bài chọn lọc)
+    ├── he-thuc-luong-tam-giac-vuong-toan-9.md    # Hệ thức lượng & tỉ số lượng giác tam giác vuông
+    └── chuyen-de-tu-giac-noi-tiep-on-thi-vao-10.md
 ```
+
+- Mở nhanh chuyên đề nền tảng mới bổ sung: [Chuyên Đề Đường Tròn Toán 9 (Lý thuyết, Bẫy & 12 Bài tập chọn lọc)](md/chuyen-de-duong-tron-toan-9.md).
 
 ---
 
