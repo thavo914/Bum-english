@@ -46,6 +46,8 @@ Khi đọc bài hình đường tròn mà chưa thấy hướng giải, hãy v�
 2. **Thấy dây cung (không phải đường kính)**: Kẻ $OH \perp AB$ từ tâm $O$ xuống dây $\implies H$ là trung điểm $AB$ và $\triangle OHA$ vuông tại $H$ ($HA = \sqrt{R^2 - OH^2}$, dây $AB = 2HA$).
 3. **Thấy đường kính**: Nối hai đầu đường kính $A, B$ với điểm $C$ trên đường tròn $\implies \widehat{ACB} = 90^\circ$ (góc nội tiếp chắn nửa đường tròn).
 
+![3 nét vẽ dựng hình phụ thường dùng nhất trong bài đường tròn](../images/duong-tron/01-ba-net-ve-phu.png)
+
 ---
 
 ## Phần 2: Hệ Thống Lý Thuyết 6 Dạng Bài Chuẩn SGK Toán 9 Mới
@@ -60,6 +62,8 @@ Khi đọc bài hình đường tròn mà chưa thấy hướng giải, hãy v�
 - **Hai cách kinh điển chứng minh 4 điểm cùng thuộc một đường tròn**:
   1. **Cách đều một điểm cố định**: Chứng minh $OA = OB = OC = OD = R \implies A, B, C, D \in (O; R)$.
   2. **Hai tam giác vuông chung cạnh huyền**: $\triangle MND$ vuông tại $D$ và $\triangle MNE$ vuông tại $E \implies M, N, D, E$ cùng thuộc đường tròn đường kính $MN$.
+
+![Góc ở tâm, góc nội tiếp và bẫy cung nhỏ – cung lớn](../images/duong-tron/02-goc-o-tam-goc-noi-tiep.png)
 
 ### Dạng 2: Đường Kính – Dây Cung & Vị Trí Tương Đối
 - **Đường kính & dây cung**:
@@ -79,6 +83,8 @@ Khi đọc bài hình đường tròn mà chưa thấy hướng giải, hãy v�
 | $d = R - r$ ($R > r$) | Tiếp xúc trong *(tiếp điểm thuộc tia $OO'$)* | $1$ |
 | $d < R - r$ ($R > r$) | Đựng nhau *(đồng tâm khi $d = 0$)* | $0$ |
 
+![5 vị trí tương đối của hai đường tròn (O; R) và (O'; r)](../images/duong-tron/06-vi-tri-tuong-doi-hai-duong-tron.png)
+
 ### Dạng 3: Tiếp Tuyến & Tính Chất Hai Tiếp Tuyến Cắt Nhau
 - **Cách chứng minh đường thẳng $a$ là tiếp tuyến của $(O; R)$**:
   - *Cách 1*: Chỉ ra đủ $2$ điều kiện — $a$ đi qua điểm $A \in (O)$ và $a \perp OA$ tại $A$.
@@ -89,6 +95,8 @@ Khi đọc bài hình đường tròn mà chưa thấy hướng giải, hãy v�
   3. $MO$ là đường trung trực của $AB$ ($MO \perp AB$ tại trung điểm $H$ của $AB$).
   4. Tứ giác $MAOB$ có $\widehat{MAO} = \widehat{MBO} = 90^\circ \implies \widehat{AMB} + \widehat{AOB} = 180^\circ$.
 
+![Tính chất hai tiếp tuyến cắt nhau tại M](../images/duong-tron/04-tiep-tuyen-va-hai-tiep-tuyen-cat-nhau.png)
+
 ### Dạng 4: Độ Dài Cung Tròn, Diện Tích Hình Quạt & Hình Vành Khuyên
 - Độ dài cung $n^\circ$: $l = \dfrac{n}{180}\pi R$ *(cùng đơn vị độ dài với $R$)*.
 - Diện tích hình quạt $n^\circ$: $S_{\text{quạt}} = \dfrac{n}{360}\pi R^2 = \dfrac{l \cdot R}{2}$.
@@ -97,6 +105,8 @@ Khi đọc bài hình đường tròn mà chưa thấy hướng giải, hãy v�
 ### Dạng 5: Hình Viên Phân & Diện Tích Hình Ghép / Phần Tô Đậm
 - **Nguyên tắc vàng**: Trước khi bấm máy, **luôn viết 1 dòng biểu thức cộng/trừ các hình quen thuộc** (VD: $S_{\text{tô đậm}} = S_{\text{hình vuông}} - S_{\text{hình tròn}}$ hoặc $S_{\text{viên phân}} = S_{\text{quạt}} - S_{\triangle OAB}$).
 - **Giữ nguyên ký hiệu $\pi$** xuyên suốt các bước biến đổi và chỉ thay $\pi \approx 3,14$ (hoặc bấm phím $\pi$) ở bước cuối cùng để tránh sai số làm tròn.
+
+![4 hình tròn hay gặp nhất: Cung, Hình quạt, Vành khuyên và Viên phân](../images/duong-tron/05-cung-quat-vanh-khuyen-vien-phan.png)
 
 ### Dạng 6: Đường Tròn Ngoại Tiếp – Nội Tiếp Tam Giác, Đa Giác Đều & Phép Quay
 - **Đường tròn ngoại tiếp tam giác**: Tâm là giao điểm $3$ đường trung trực của $3$ cạnh.
@@ -109,6 +119,8 @@ Khi đọc bài hình đường tròn mà chưa thấy hướng giải, hãy v�
   - Mỗi cạnh chắn một cung có số đo $\dfrac{360^\circ}{n}$ (góc ở tâm $\alpha = \dfrac{360^\circ}{n}$).
   - Mỗi góc trong của đa giác đều $n$ cạnh bằng $\dfrac{(n-2)\cdot 180^\circ}{n}$.
   - **Phép quay thuận chiều / ngược chiều tâm $O$ góc quay $k \cdot \dfrac{360^\circ}{n}$** biến đa giác đều thành chính nó (VD: lục giác đều có góc quay cơ bản $60^\circ$, tam giác đều $120^\circ$, hình vuông $90^\circ$).
+
+![Đường tròn ngoại tiếp, nội tiếp và lục giác đều](../images/duong-tron/07-ngoai-tiep-noi-tiep-luc-giac.png)
 
 ---
 
@@ -308,6 +320,8 @@ Cho $\triangle ABC$ cân tại $A$, các đường cao $AD$ và $BE$ cắt nhau 
 
 #### Bài 4 (Khoảng cách giữa hai dây song song — Bẫy 2 trường hợp!)
 Cho đường tròn $(O; 5\text{ cm})$. Hai dây $AB$ và $CD$ song song với nhau. Tính khoảng cách giữa $AB$ và $CD$ biết $AB = 6\text{ cm}$, $CD = 8\text{ cm}$.
+
+![Bẫy đề thi (Bài 4): Hai dây song song phải xét 2 trường hợp](../images/duong-tron/03-hai-day-song-song-2-truong-hop.png)
 
 <details>
 <summary>Xem lời giải chi tiết Bài 4</summary>
